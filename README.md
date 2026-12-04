@@ -197,3 +197,8 @@ Questions, bug reports, and examples from other paper types are welcome in [GitH
 ## Maintainer notes
 
 This README is the English source for the default [project website](https://xiaofengshi.github.io/paper-reading-skill/); [README.zh-CN.md](README.zh-CN.md) is the source for the [Chinese page](https://xiaofengshi.github.io/paper-reading-skill/zh.html). Run `npm ci` and `npm run build:docs` after editing either language, and commit generated HTML and CSS together with their sources. The site generator is [scripts/build-docs.cjs](scripts/build-docs.cjs); the homepage uses BoardUI components rendered at build time, with layout in [styles/site.css](styles/site.css). See [website maintenance](CONTRIBUTING.md#3-register-the-reading) for the source and runtime boundaries.
+
+## Author & Related Work
+
+Maintained by [Xiaofeng Shi](https://xiaofengshi.com/) (Beijing Academy of Artificial Intelligence, BAAI).  
+More papers, code, open datasets, and agent tools: [Research Index](https://xiaofengshi.com/research/) · [GitHub](https://github.com/xiaofengShi) · [Hugging Face](https://huggingface.co/XiaofengAlg) · [Google Scholar](https://scholar.google.com/citations?user=DJLXJtAAAAAJ&hl=en)

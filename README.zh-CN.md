@@ -195,3 +195,8 @@ npm test
 ## 维护说明
 
 本文是[中文主页](https://xiaofengshi.github.io/paper-reading-skill/zh.html)的内容源；[README.md](README.md)是默认[英文主页](https://xiaofengshi.github.io/paper-reading-skill/)的内容源。修改任一语言后运行 `npm ci` 和 `npm run build:docs`，将生成的 HTML、CSS 与源文件一同提交。主页生成器见 [scripts/build-docs.cjs](scripts/build-docs.cjs)；首页使用在构建时渲染的 BoardUI 组件，布局源为 [styles/site.css](styles/site.css)。构建与运行时边界见[维护说明](CONTRIBUTING.md#3-register-the-reading)。
+
+## 作者与相关研究
+
+由[史晓峰（Xiaofeng Shi）](https://xiaofengshi.com/)（北京智源人工智能研究院，BAAI）维护。  
+更多论文、开源代码、数据集与科研智能体工具：[科研主页](https://xiaofengshi.com/research/) · [GitHub](https://github.com/xiaofengShi) · [Hugging Face](https://huggingface.co/XiaofengAlg) · [Google Scholar](https://scholar.google.com/citations?user=DJLXJtAAAAAJ&hl=en)
