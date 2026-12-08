@@ -59,11 +59,11 @@ Agent 完成阅读后，预期得到 `paper-readings/lora/reading.html` 及 Mark
 - **Attention Is All You Need** · English · Brief Reading · `Architecture` — 沿编码器与解码器追踪 token，算清注意力公式，再读翻译实验、消融和句法分析。 依据 [arXiv:1706.03762](https://arxiv.org/abs/1706.03762)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/attention-is-all-you-need-deep-read.html)
 - **MiMo-V2.6** · 中文 · Brief Reading · `Post-training` `RL` — 从训练主线读到 RL 目标、GRS/GAR、运行系统、MOPD2 与实验。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/mimo-v2.6-deep-read.html)
 - **LoRA** · 中文 · Brief Reading · `Post-training` — 改变输入，跟算低秩修正，再核对合并权重的输出。从初始化梯度读到二维子空间例子，完整实验与协议按需展开。附四道自测，包含换预算的迁移题。 依据 [arXiv:2106.09685v2](https://arxiv.org/abs/2106.09685v2)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/lora-deep-read.html)
+- **Claude｜从想法到生产：FDE 把智能体推过验收线的十三个步骤** · 中文 · Deep Reading · ZCode · `Agent` `Claude` — 沿 Anthropic 前沿部署团队的五阶段十三步，从用例筛选走到上线维护，并把定性建议写成可复算的算术：进度并行、每案投资回报线、评测集配比偏差、按代价加权的评分器、失败聚类排序、成对比较、运行次数的方差分解、Wilson 下限与三分律、按案型放量、随错误率递减的人审抽样。 来源：[原文](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/claude-fde-idea-to-prod-deep-read.html)
 - **让智能体独立值一个班：ORGWorld 用 56 个模拟工作日检验 18 个模型** · 中文 · Deep Reading · ZCode · `Agent` `Eval` — 拆解 ORGWorld 的双轨工作日与全有或全无的判分，复算 98% 的单条检查通过率为何只换到一半的完整工作日，连同 Wilson 区间、秩相关和成本前沿。把失败读成无人通知的工作被跳过、催办太晚和并发的代价，并核对加脚手架为何无效。 依据 [arXiv:2612.04464](https://arxiv.org/abs/2612.04464)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/orgworld-deep-read.html)
 - **点得准还要点得及时：用专家时间给 GUI 定位重新打分** · 中文 · Deep Reading · ZCode · `Agent` `Eval` `Multimodal` — 用正确性、延迟和专家时间复算逐题 H-GATE，再用准确率夹出它的上下界。把空间准确率与完整准确率之间的缺口读成时机失败，核对思考、放大、等待和视觉预算各自何时划算。 依据 [arXiv:2611.41659](https://arxiv.org/abs/2611.41659)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/timetoground-deep-read.html)
-- **自动科研如何找回失败的那一轮** · 中文 · Deep Reading · Codex · `Agent` `Eval` — 拆解逐轮实验折叠和候选技能管理。沿八个手算复核后期新高率、基准的分母与系统级对照。 依据 [arXiv:2611.28244](https://arxiv.org/abs/2611.28244)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/autoresearch-harness-deep-read.html)
 
-目前已发布 **46** 篇阅读文档——[浏览完整画廊 →](https://xiaofengshi.github.io/paper-reading-skill/zh.html#readings)
+目前已发布 **47** 篇阅读文档——[浏览完整画廊 →](https://xiaofengshi.github.io/paper-reading-skill/zh.html#readings)
 <!-- readings-index:end -->
 
 重构记录涵盖的 LoRA、ResNet 等本轮 11 篇样例已于 2026-10-27 按更新后的 Skill 重构。[重构与验证记录](docs/examples-rebuild-20261027.html)列出来源版本、教学算例、修正的主张和验证边界。

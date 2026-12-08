@@ -734,6 +734,22 @@
    ],
    "summaryEn": "Rebuild ORGWorld's two-track workday and its all-or-nothing scoring, then recompute why 98% per-check accuracy yields about half of the workdays, with Wilson intervals, rank correlation, and the cost frontier. Read failures as missed unannounced work, late follow-ups, and concurrency costs, and check why scaffolds do not help.",
    "summaryZh": "拆解 ORGWorld 的双轨工作日与全有或全无的判分，复算 98% 的单条检查通过率为何只换到一半的完整工作日，连同 Wilson 区间、秩相关和成本前沿。把失败读成无人通知的工作被跳过、催办太晚和并发的代价，并核对加脚手架为何无效。"
+  },
+  {
+   "slug": "claude-fde-idea-to-prod",
+   "title": "Claude｜从想法到生产：FDE 把智能体推过验收线的十三个步骤",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+   "date": "2026-12-08",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Walk Anthropic's forward-deployed-engineer playbook from use-case prioritization to sustainment, then turn its qualitative advice into worked arithmetic: parallel gates on the schedule, an ROI bar per case, eval-mixture bias, cost-weighted graders, failure-cluster ordering, paired hillclimb comparisons, a trial-count variance split, Wilson lower bounds with the rule of three, rollout by best case type, and review sampling as the error rate falls.",
+   "summaryZh": "沿 Anthropic 前沿部署团队的五阶段十三步，从用例筛选走到上线维护，并把定性建议写成可复算的算术：进度并行、每案投资回报线、评测集配比偏差、按代价加权的评分器、失败聚类排序、成对比较、运行次数的方差分解、Wilson 下限与三分律、按案型放量、随错误率递减的人审抽样。"
   }
  ]
 }
