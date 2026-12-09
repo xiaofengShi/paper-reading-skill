@@ -149,7 +149,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
 .toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, white); border-left-color: var(--teal); }
 .article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
-.article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; }
+.article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
 .article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
 .article h2:first-of-type { margin-top: 2.2rem; }
 .article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
@@ -302,6 +302,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
   .segment-legend { grid-template-columns: 1fr; }
   .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, white); }
   .paper-figure img { width: 900px; max-width: none; padding: .2rem; }
+  /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
+  .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
   .pair-delta { margin-left: 0; width: 100%; }
 }
 @media print {
