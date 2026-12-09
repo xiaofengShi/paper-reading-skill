@@ -4,18 +4,26 @@ This is the complete input contract for [render-reading.cjs](../scripts/render-r
 
 ## File header
 
-The first line declares the language; optional theme and mode markers follow immediately, in either order:
+The first line declares the language; optional theme, mode and minutes markers follow immediately, in any order:
 
 ```markdown
 <!-- paper-reading-lang: en -->
 <!-- paper-reading-theme: forest -->
 <!-- paper-reading-mode: brief -->
+<!-- paper-reading-minutes: 35 -->
 ```
 
 - Line 1 is required and must be exactly `<!-- paper-reading-lang: en -->` or `<!-- paper-reading-lang: zh-CN -->`. It sets the HTML `lang`, interface labels, and chart wording.
 - The theme marker is optional. Allowed themes: `forest`, `cobalt`, `plum`, `saffron`. The default is `forest`.
-- The mode marker selects `brief` (default) or `deep`. New reading sources must declare it explicitly; older unmarked sources render as Brief. Repeated theme/mode markers and unsupported values fail the build. The mode appears in the HTML title, hero, and `paper-reading-mode` metadata. This is a declaration, not an automated depth assessment; apply the selected mode's [quality gates](../evals/reading-quality.md).
+- The mode marker selects `brief` (default) or `deep`. New reading sources must declare it explicitly; older unmarked sources render as Brief. Repeated theme/mode/minutes markers and unsupported values fail the build. The mode appears in the HTML title, hero, and `paper-reading-mode` metadata. This is a declaration, not an automated depth assessment; apply the selected mode's [quality gates](../evals/reading-quality.md).
+- The minutes marker is optional. It replaces the estimated reading time beside the hero kicker with a whole number from 1 to 600; without it the renderer estimates the time from the page (see [Reading time](#reading-time)).
 - The page title is the text of the first `# h1`; the hero subtitle is the `thesis` of the first `paper-map` (or a generic line if absent). Put exactly one `# h1` at the top of the body — it is lifted out of the article and used in `<title>` and the hero.
+
+## Reading time
+
+The hero shows an estimated reading time beside the kicker: “约 N 分钟” or “N min read”. The renderer counts the visible prose of the hero and the article — Han characters at 300 per minute, Latin words at 200 per minute — and adds half a minute for each figure, display equation, embedded view and custom card, three seconds for each inline expression, and 0.4 for each table. Formulas are priced per expression rather than counted as words. Hidden source badges and embedded iframe documents are not counted. Below ten minutes the estimate goes to the nearest minute, above that to the nearest multiple of five. The rates live in [scripts/lib/reading-time.cjs](../scripts/lib/reading-time.cjs).
+
+This is an estimate for a reader who works through the page, not a measurement of comprehension. Leave it automatic for ordinary readings. Declare `<!-- paper-reading-minutes: N -->` when the page contains hands-on work the text count cannot see, or when the estimate clearly misleads.
 
 ## Headings and navigation
 

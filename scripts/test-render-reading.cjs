@@ -58,6 +58,7 @@ $$x=y+z$$
     assert.match(html, /class="hero-sub">One idea grounded in the source/);
     assert.match(html, /<body data-theme="forest">/);
     assert.match(html, /class="hero-map"[\s\S]*?A source fact/);
+    assert.match(html, /<div class="hero-kicker"><p class="eyebrow">论文导读 · BRIEF READING · 中文<\/p><p class="eyebrow-time">约 \d+ 分钟<\/p><\/div><h1>/);
     assert.match(html, /class="pair-track"[\s\S]*?left:60%[\s\S]*?left:70%/);
     assert.match(html, /<span class="figure-kicker">本文整理的数据图<\/span>/);
     assert.match(html, /\+10\.0 个百分点/);

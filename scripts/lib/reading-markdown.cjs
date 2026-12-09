@@ -8,12 +8,18 @@ function parseReadingHeader(source) {
   const seen = new Set();
   let body = source.slice(language[0].length);
   let marker;
-  while ((marker = body.match(/^<!-- paper-reading-(theme|mode): ([^\r\n]*?) -->\r?\n/))) {
+  while ((marker = body.match(/^<!-- paper-reading-(theme|mode|minutes): ([^\r\n]*?) -->\r?\n/))) {
     const [, key, value] = marker;
     if (seen.has(key)) throw new Error(`Repeated paper-reading ${key} marker`);
-    if (!choices[key].includes(value)) throw new Error(`Unknown paper-reading ${key}: ${value}`);
+    // An optional reading-time override: whole minutes from 1 to 600.
+    if (key === 'minutes') {
+      if (!/^[1-9]\d{0,2}$/.test(value) || Number(value) > 600) throw new Error(`Unknown paper-reading minutes: ${value}`);
+      header.minutes = Number(value);
+    } else {
+      if (!choices[key].includes(value)) throw new Error(`Unknown paper-reading ${key}: ${value}`);
+      header[key] = value;
+    }
     seen.add(key);
-    header[key] = value;
     body = body.slice(marker[0].length);
   }
   return { ...header, body };

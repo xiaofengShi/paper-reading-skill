@@ -5,6 +5,7 @@ const path = require('node:path');
 const katex = require('katex');
 const { auditHtml, auditCss, createAssets, assertDistinctOutput, policyMeta, withOfflinePolicy } = require('./lib/offline-assets.cjs');
 const { parseReadingHeader, renderReadingMarkdown, escapeMarkdownText } = require('./lib/reading-markdown.cjs');
+const { estimateReadingMinutes, roundReadingMinutes } = require('./lib/reading-time.cjs');
 
 async function main() {
 // Dynamic import supports Marked's ESM distribution on every supported Node 20.
@@ -20,7 +21,7 @@ const outputPath = path.resolve(outputArg);
 assertDistinctOutput(sourcePath, outputPath);
 const { localFile, imageData } = createAssets(sourcePath);
 const source = fs.readFileSync(sourcePath, 'utf8');
-const { lang, theme, mode, body: prepared } = parseReadingHeader(source);
+const { lang, theme, mode, minutes: declaredMinutes, body: prepared } = parseReadingHeader(source);
 const labels = {
   'zh-CN': {
     why: '为什么需要', last: '这一阶段留下什么', next: '交给下一阶段',
@@ -32,7 +33,7 @@ const labels = {
     skip: '跳到正文', topbar: '图解阅读 · 机制与证据', showSources: '显示资料标注', startReading: '开始阅读', inspectFigure: '↔ 横向滚动查看图内细节',
     defaultThesis: '从全局路径到关键机制与实验证据。', enter: '进入论文图谱', nav: '本文目录', route: '阅读路径',
     footer: '单文件阅读版', back: '返回顶部', pathKicker: '方法路径', contrastKicker: '机制对照', experimentKicker: '实验图谱', heroKicker: '论文深读图谱 · 中文',
-    checkKicker: '理解自测', checkAnswer: '展开参考答案', reader: '适合谁读', goals: '读完可以尝试',
+    checkKicker: '理解自测', checkAnswer: '展开参考答案', reader: '适合谁读', goals: '读完可以尝试', readingTime: n => `约 ${n} 分钟`,
   },
   en: {
     why: 'Why it matters', last: 'What this stage leaves behind', next: 'Passed to the next stage',
@@ -44,7 +45,7 @@ const labels = {
     skip: 'Skip to content', topbar: 'An illustrated, standalone reading', showSources: 'Show source locations', startReading: 'Start reading', inspectFigure: '↔ Scroll sideways to read the figure',
     defaultThesis: 'From the global path to mechanisms and experimental evidence.', enter: 'Enter the reading atlas', nav: 'Contents', route: 'Reading path',
     footer: 'Single-file reading page', back: 'Back to top', pathKicker: 'METHOD PATH', contrastKicker: 'MECHANISM COMPARISON', experimentKicker: 'EXPERIMENT ATLAS', heroKicker: 'DEEP READING ATLAS · ENGLISH',
-    checkKicker: 'CHECK YOUR UNDERSTANDING', checkAnswer: 'Reveal a grounded answer', reader: 'Who this is for', goals: 'After reading, try to',
+    checkKicker: 'CHECK YOUR UNDERSTANDING', checkAnswer: 'Reveal a grounded answer', reader: 'Who this is for', goals: 'After reading, try to', readingTime: n => `${n} min read`,
   },
 };
 const t = { ...labels[lang] };
@@ -222,12 +223,14 @@ const galleryLabel = lang === 'zh-CN' ? '深读画廊' : 'Gallery';
 const galleryAllLabel = lang === 'zh-CN' ? '全部深读画廊' : 'All readings';
 const heroVisual = heroMap ? `<div class="hero-map"><p class="hero-map-title">${t.wholeMap} <span>01 — ${String(heroMap.items.length).padStart(2, '0')}</span></p><ol>${heroMap.items.map(x => `<li><span class="hero-map-index">${esc(x.number)}</span><div><div class="hero-map-heading"><strong>${esc(x.label)}</strong>${x.signal ? `<b>${esc(x.signal)}</b>` : ''}</div><p>${esc(x.text)}</p>${sourceBadge(x.source)}</div></li>`).join('')}</ol>${heroMap.outcome ? `<div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>${esc(heroMap.outcome)}</strong>${heroMap.outcomeSource ? sourceBadge(heroMap.outcomeSource) : ''}</div></div>` : ''}</div>` : '';
 const readerGuide = `${heroMap?.reader ? `<p class="hero-reader"><strong>${t.reader}</strong> · ${esc(heroMap.reader)}</p>` : ''}${heroMap?.goals ? `<div class="hero-goals"><p>${t.goals}</p><ul>${heroMap.goals.map(goal => `<li>${esc(goal)}</li>`).join('')}</ul></div>` : ''}`;
+// The estimate covers the prose a reader sees, plus a fixed allowance per visual, formula and table.
+const minutes = declaredMinutes ?? roundReadingMinutes(estimateReadingMinutes([title, heroMap?.thesis || t.defaultThesis, readerGuide, heroVisual, body], { visuals: visualCount, tables: (body.match(/<table\b/g) || []).length, inlineMath: (body.match(/<span class="inline-math">/g) || []).length }));
 const output = `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8">${policyMeta}<meta name="paper-reading-mode" content="${mode}"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeMarkdownText(title, esc)}${lang === 'zh-CN' ? '：' : ': '}${t.description}"><title>${escapeMarkdownText(title, esc)} · ${t.titleSuffix}</title><style>${katexCss}\n${css}</style></head>
-<body data-theme="${theme}"><a class="skip-link" href="#content">${t.skip}</a><input class="source-toggle" id="show-sources" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>${t.topbar}</span><label class="source-toggle-label" for="show-sources">${t.showSources}</label><a class="gallery-link" href="${GALLERY_URL}">${galleryLabel} <span aria-hidden="true">↗</span></a><a href="#content">${t.startReading} ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><p class="eyebrow">${t.heroKicker}</p><h1>${escapeMarkdownText(title, esc)}</h1><p class="hero-sub">${esc(heroMap?.thesis || t.defaultThesis)}</p>${readerGuide}<a class="hero-link" href="#section-1">${t.enter} <span aria-hidden="true">↘</span></a></div>${heroVisual}</div></div><div class="reading-shell"><nav class="toc" aria-label="${t.nav}"><div class="toc-title">${t.route}</div>${nav}</nav><main id="content" class="article"><div class="article-inner">${body}</div></main></div><footer class="page-footer"><span><a href="https://github.com/xiaofengShi/paper-reading-skill">Paper Reading Skill</a> · <a href="${GALLERY_URL}">${galleryAllLabel}</a> · ${t.footer}</span><a href="#top">${t.back} ↑</a></footer></body></html>`;
+<body data-theme="${theme}"><a class="skip-link" href="#content">${t.skip}</a><input class="source-toggle" id="show-sources" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>${t.topbar}</span><label class="source-toggle-label" for="show-sources">${t.showSources}</label><a class="gallery-link" href="${GALLERY_URL}">${galleryLabel} <span aria-hidden="true">↗</span></a><a href="#content">${t.startReading} ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">${t.heroKicker}</p><p class="eyebrow-time">${t.readingTime(minutes)}</p></div><h1>${escapeMarkdownText(title, esc)}</h1><p class="hero-sub">${esc(heroMap?.thesis || t.defaultThesis)}</p>${readerGuide}<a class="hero-link" href="#section-1">${t.enter} <span aria-hidden="true">↘</span></a></div>${heroVisual}</div></div><div class="reading-shell"><nav class="toc" aria-label="${t.nav}"><div class="toc-title">${t.route}</div>${nav}</nav><main id="content" class="article"><div class="article-inner">${body}</div></main></div><footer class="page-footer"><span><a href="https://github.com/xiaofengShi/paper-reading-skill">Paper Reading Skill</a> · <a href="${GALLERY_URL}">${galleryAllLabel}</a> · ${t.footer}</span><a href="#top">${t.back} ↑</a></footer></body></html>`;
 const cleanOutput = output.replace(/[ \t]+$/gm, '');
 fs.writeFileSync(outputPath, cleanOutput);
-console.log(`Built ${outputPath} (${Buffer.byteLength(cleanOutput)} bytes, ${sections.length} sections, ${visualCount} visuals)`);
+console.log(`Built ${outputPath} (${Buffer.byteLength(cleanOutput)} bytes, ${sections.length} sections, ${visualCount} visuals, ~${minutes} min)`);
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
