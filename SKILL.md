@@ -35,6 +35,8 @@ Use a connected argument suited to this paper and reader. The problem, mechanism
 
 Apply [independent reading and sharing](references/standalone-delivery.md): write directly about the subject, explain essential content in place and collect bibliographic entries in a final Sources section. Keep decisive assumptions, study attribution and teaching-example labels visible; keep production history in audit records.
 
+The file may be shared beyond the person who asked. Keep that person's context out of it — names, projects, research directions, second-person address — and put any relevance note for them in the private reply.
+
 Read [visual reading](references/visual-reading.md) when selecting or embedding figures, diagrams or interactions. Use a view when it clarifies a relationship, and interaction when a reader action reveals something useful. Neither interactive controls nor a diagram quota is required. Consider paper-specific [understanding checks](references/learning-checks.md) when useful; they are aids, not measured comprehension.
 
 ## Write and render
@@ -48,6 +50,8 @@ node <skill-dir>/scripts/init-reading.cjs --out paper-readings/<slug> --title "P
 Use `--mode deep` for Deep. This creates unfinished inputs, not a reading. In a fresh installation run `npm ci`; `npm run doctor` checks the renderer using synthetic data.
 
 Before rendering, read the [input contract](references/renderer-format.md). Declare language on the first line (`en` or `zh-CN`) and mode in the header; optional themes are `forest`, `cobalt`, `plum` and `saffron`. Keep the document and interface in the chosen language. For another language, produce equivalent localized HTML.
+
+The page is read on phones. Keep inline math to short symbols and follow [narrow-screen layout](references/narrow-screen-layout.md) when writing equations and tables. The hero carries an estimated reading time; declare `<!-- paper-reading-minutes: N -->` when that estimate misleads.
 
 ```bash
 node <skill-dir>/scripts/render-reading.cjs paper-readings/<slug>/reading.md paper-readings/<slug>/reading.html

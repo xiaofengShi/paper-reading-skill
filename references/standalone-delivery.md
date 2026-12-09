@@ -8,6 +8,10 @@ Write directly about the subject. Avoid a running comparison between “the orig
 
 End with a **Sources / 资料出处** section containing titles, authors or organizations, exact versions/dates and URLs as available. Optional compact body citations should link to those entries in the same document. For example, `[1](#ref-1)` in the explanation and `<span id="ref-1">[1]</span>` beside the full entry at the end work with the renderer. Check every anchor. Source location badges remain optional audit detail; they do not replace the final bibliography. Put retrieval history, version checks, hashes, coverage and verification limits in audit comments or companion records rather than interrupting the lesson.
 
+## Personal context stays out of the document
+
+A reading is written for one reader but can be shared by anyone: its HTML, Markdown and derived summaries may be forwarded, published or indexed. Write it about the paper and its subject, not about the person who asked. Leave out names, affiliations, project names, research directions and other facts about the requester, and do not address the reader in the second person (“you”, “您”). A relevance note meant for that one reader belongs in the private reply that delivers the reading, not in the shareable file. If personal context is requested inside the document, confirm that it is meant to travel with it.
+
 ## Sharing contract when requested
 
 Use the existing authorized publication destination when appropriate. Keep one clear title, intended audience, short entry route and complete core explanation. Deliver a real hosted reading URL, not merely a repository blob URL or `file://` path. Make necessary code/data downloads available where the text refers to them; a command using `labs/...` is unusable without the corresponding files and a working-directory instruction. Distinguish a single offline reading file from a downloadable runnable experiment bundle. Pin the dependencies actually tested, and state numerical tolerance or platform limits when relevant.

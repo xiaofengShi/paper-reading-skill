@@ -160,7 +160,7 @@ Agent 完成科学阅读与 Markdown 撰写，渲染器再把 Markdown 生成 HT
 
 [Skill 指令](SKILL.md)引导 agent 依次建立全局认知、重建全文、编写解释并核对来源。[论文类型协议](references/paper-types.md)为实证、系统、基准、数据集、理论和综述论文选择合适图形；[可视化阅读规则](references/visual-reading.md)要求图示与解释、证据对应。[阅读模式](references/reading-modes.md)定义 Brief 与 Deep；[Deep Reading 协议](references/deep-reading.md)进一步规定覆盖、技术重建、推导和逐组实验解读要求。审稿与研究比较是可选视角。
 
-仓库附带的[渲染器](scripts/render-reading.cjs)把 Markdown 审计源与本地图形生成单文件 HTML，内嵌图片、图示、KaTeX 数学排版和字体。每份源文档都必须在首行写明 `<!-- paper-reading-lang: en -->` 或 `<!-- paper-reading-lang: zh-CN -->`，导航和图表标签也据此选择语种。可在第二行选择四种内置视觉主题之一：`<!-- paper-reading-theme: forest -->`、`cobalt`、`plum`、`saffron`；省略时使用 `forest`。在同一文件头声明 `<!-- paper-reading-mode: brief -->` 或 `<!-- paper-reading-mode: deep -->`，HTML 标题和首屏会显示对应模式；旧源文档省略模式时按 Brief 渲染。作者按论文内容选择主题，渲染器不猜测主题。
+仓库附带的[渲染器](scripts/render-reading.cjs)把 Markdown 审计源与本地图形生成单文件 HTML，内嵌图片、图示、KaTeX 数学排版和字体。每份源文档都必须在首行写明 `<!-- paper-reading-lang: en -->` 或 `<!-- paper-reading-lang: zh-CN -->`，导航和图表标签也据此选择语种。可在第二行选择四种内置视觉主题之一：`<!-- paper-reading-theme: forest -->`、`cobalt`、`plum`、`saffron`；省略时使用 `forest`。在同一文件头声明 `<!-- paper-reading-mode: brief -->` 或 `<!-- paper-reading-mode: deep -->`，HTML 标题和首屏会显示对应模式；旧源文档省略模式时按 Brief 渲染。首屏还会给出按正文、公式和表格估算的阅读时长，可用 `<!-- paper-reading-minutes: N -->` 标记覆盖。手机上三列、四列的表格会自动收窄，多数能完整显示。作者按论文内容选择主题，渲染器不猜测主题。
 
 Skill 会逐篇判断探索分支、状态变化或反馈环是否能增加理解；若不能，使用静态图。交互图可用 Archify 或自包含的 HTML/SVG 制作，关键解释仍须在无脚本时可读。构建不依赖 Archify 或其他本地 skill。[渲染器输入格式](references/renderer-format.md)给出 Markdown 契约，[从 PDF 抽取插图](references/figure-extraction.md)说明原图处理方法，[理解自测](references/learning-checks.md)说明如何用原生答案展开区辅助理解。
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — 2026-12-09
+
+- Show an estimated reading time beside the hero kicker on every reading page (“约 N 分钟” / “N min read”). The renderer counts the visible prose and adds a fixed allowance per figure, display equation, custom card, inline expression and table; an optional `paper-reading-minutes` header marker overrides the estimate. The rates live in `scripts/lib/reading-time.cjs`.
+- Narrow three- and four-column tables on phones so that most fit without sideways scrolling: at 390px, 45 of the 48 three-column and 35 of the 48 four-column tables in the gallery fit, where none did before. A table with long names in several columns keeps its scroll frame rather than breaking a name. An over-long token in the article now breaks instead of widening the page. Wider tables and figures keep their scroll frames.
+- Add a [narrow-screen layout](references/narrow-screen-layout.md) reference with measured width budgets, equation and table rules, and the four-width check; make that check and a personal-context check part of the delivery gates.
+- Document figure encoding and size, the Deep Reading floor for Chinese readings, a worked default for understanding checks, and the `tags` and `url` fields of `readings.json`.
+- Rebuild all 48 readings and the tutorial with the new hero. Apart from the label, its wrapper and the narrow-screen rules, each page is byte-identical to its previous build.
+
 ## Unreleased — 2026-10-29
 
 - Split reading depth into Brief Reading (default, preserving the existing examples' format) and Deep Reading (full technical reconstruction on request).

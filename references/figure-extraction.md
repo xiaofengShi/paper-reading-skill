@@ -42,6 +42,15 @@ Practical notes:
 - **Validate every crop before saving:** re-extract text on the clip (`page.get_text("text", clip=clip)`) to confirm the intended content is inside and the neighboring column's text is not; render at zoom 3–4 so line art stays readable in the HTML.
 - **Tables** are worth cropping when their numbers carry the evidence (`vista-table1-system-comparison.png`); keep column headers and footnotes inside the clip so the image is self-describing.
 
+## Encoding and size
+
+Every image is embedded in the single HTML file, so a few large crops decide the size of the page and of any attachment made from it.
+
+- **Flat-colour charts, diagrams and line art:** save as PNG with a small palette (256 colours). Downscaling a 600-DPI crop and keeping a full-colour PNG can leave it larger than the original; the palette version is usually a fraction of the size with no loss on line art.
+- **Photos and other continuous-tone content:** save as JPEG at quality near 90 with chroma subsampling disabled. A PNG of a photograph is several times larger for no gain.
+- Keep the long edge near 1400px. That stays legible at the 911px article width and in the phone figure frame.
+- Remove metadata and compare the byte size after each conversion. The goal is the smallest file in which the smallest label is still legible.
+
 ## When the text layer mislabels a chart
 
 PDF extraction returns bar labels and values as unordered words. A chart's value labels can therefore look like they belong to the wrong series. Do not guess. Resolve the mapping with coordinates, then record the mapping in the audit source:

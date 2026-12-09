@@ -50,6 +50,8 @@ Integrate relevant appendix protocols, additional controls, proofs, or extension
 
 Use as many connected chapters as the argument needs. The atlas layers are organizing aids, not fixed chapters or a length ceiling. Do not pad with repeated summaries, generic background, or speculative future work. Both modes keep the same scientific fidelity and offline delivery requirements.
 
+A draft that is markedly shorter than the argument needs is incomplete, not concise. As a floor rather than a target, a Chinese Deep Reading has run to roughly 9,000 or more characters, 12 or more `##` chapters, 10 or more display equations and 5 or more worked calculations; a draft well below that has usually skipped a mechanism, a derivation or an experiment family, and the coverage record shows which. Meeting the numbers proves nothing about depth — the ratings below decide that — and a paper without mathematical content uses its actual operations and protocols instead of equations.
+
 Apply [reading quality checks](../evals/reading-quality.md). Every applicable depth dimension must score **3**, with concrete passages as evidence, and the coverage record must have no unresolved core omission. Repair a dimension scored 0–2 before calling the output a completed Deep Reading. Word count, a successful render, or a declared `deep` marker cannot substitute for this review.
 
 Use paper-specific understanding checks when helpful to test reconstruction, a changed-input calculation, or the distinction between two evidence claims. Treat author or AI checks as author/AI checks; they do not establish independent human comprehension or experimental reproduction.
