@@ -750,6 +750,23 @@
    ],
    "summaryEn": "Walk Anthropic's forward-deployed-engineer playbook from use-case prioritization to sustainment, then turn its qualitative advice into worked arithmetic: parallel gates on the schedule, an ROI bar per case, eval-mixture bias, cost-weighted graders, failure-cluster ordering, paired hillclimb comparisons, a trial-count variance split, Wilson lower bounds with the rule of three, rollout by best case type, and review sampling as the error rate falls.",
    "summaryZh": "沿 Anthropic 前沿部署团队的五阶段十三步，从用例筛选走到上线维护，并把定性建议写成可复算的算术：进度并行、每案投资回报线、评测集配比偏差、按代价加权的评分器、失败聚类排序、成对比较、运行次数的方差分解、Wilson 下限与三分律、按案型放量、随错误率递减的人审抽样。"
+  },
+  {
+   "slug": "paraomniagent",
+   "title": "学会往哪里看：ParaOmniAgent 的主动取媒体、并行子智能体与联合策略优化",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "arxiv": "2612.10424",
+   "date": "2026-12-09",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Multimodal",
+    "RL"
+   ],
+   "summaryEn": "Rebuild ParaOmniAgent's Thought-Act-Observe loop, its three media tools with sampling-rate and resolution knobs, and parallel sub-agent delegation. Price each tool call from the system prompt, recompute the length bonus and group advantages behind JMS-GSPO, and recheck the headline gains, token savings and ablations against Table 1, including four places where Figure 1 and Table 1 disagree on labels.",
+   "summaryZh": "拆解 ParaOmniAgent 的思考、行动、观察循环，带采样率与分辨率旋钮的三种取媒体工具，以及并行的子智能体委派。按系统提示词给每次调用算 token 账，复算 JMS-GSPO 背后的长度奖励与组内优势，并用表 1 核对头条增益、token 节省与消融，包括图 1 与表 1 对不上的四处标签。"
   }
  ]
 }
