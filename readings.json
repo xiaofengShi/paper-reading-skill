@@ -1024,6 +1024,22 @@
    ],
    "summaryEn": "An Anthropic engineer explains what the effort setting in Claude Code actually buys. Across three self-built toy tasks, the same request at low and max effort differs by 44.7x in wall-clock time when the prompt is underspecified, but only 4.94x once a detailed spec is supplied; the spec raises the low end rather than lowering the top. On Terminal-Bench 3.0, 74 community tasks with five attempts each (370 attempts) show Fable 5.1's pass count rising from 140 to 214, with missed edge cases falling from 59 to 24 while wrong-approach failures fall only from 133 to 107, and picked-the-wrong-reading rises from 25 to 47. The page recomputes the pass-rate arithmetic, reconciles all 74 added passes across the nine failure kinds, reconstructs the seven category rates as integer attempt counts, and prices each added pass at roughly 745k tokens. It also flags the 70-task versus 74-task discrepancy between figures and the internal, safety-off conditions behind the numbers.",
    "summaryZh": "文章用三组自建玩具任务与 Terminal-Bench 3.0 的 370 次尝试回答 effort 买到了什么：主要是交稿前的验证与边界测试，不是更高的智力。欠规格任务的 max 用时是 low 的 44.7 倍，给足规格后压到 4.94 倍，变的是低档被抬高。Fable 5.1 的通过数从 140/370 到 214/370；漏掉边界从 59 降到 24，判断错从 133 只降到 107，选错读法反而从 25 升到 47。本页复算通过率、把 74 次新增通过逐桶对账、把七类百分比还原成整数次数，并算出每多一个通过约 745k token。数字来自内部复跑，Fable 5.1 的安全干预关闭。"
+  },
+  {
+   "slug": "claude-ai-3x-perf-sprint",
+   "title": "Claude｜两周提速到 3 倍：claude.ai 如何把毫秒换成可以一路下调的指标",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/how-we-made-claude-ai-faster/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Over two weeks Anthropic's claude.ai team cut p75 latency about threefold, taking a fresh page load from 3,085 to 550 milliseconds and desktop cold start from 6,310 to 3,328. The article attributes the sprint to a standing brief, about twenty hand-picked projects folded into thirteen targets, and a loop that measures first, changes one thing, and keeps a guardrail on everything already fixed. The page rebuilds the arithmetic: geometric mean across the thirteen targets, instruction and wall-clock cuts against the headline multiplier, the 8-millisecond frame budget, and what thousands of changes mean per engineer per day.",
+   "summaryZh": "两周里 claude.ai 团队把 p75 延迟压到约三分之一：全新加载 3,085→550 毫秒，桌面冷启动 6,310→3,328。文章把冲刺归功于一份常设职责书、约二十个手挑项目折成十三项目标，以及「先测量、一次改一处、给已修好的部分加护栏」的循环。本页复算这些数：十三项目标的几何平均、指令数与墙钟降幅对头条倍数的关系、8 毫秒的帧预算，以及三千多个改动摊到每名工程师每天是多少。"
   }
  ]
 }
