@@ -928,6 +928,22 @@
    ],
    "summaryEn": "Claude writes about 90 percent of Claude Code's own code, so the team turned review into layers rather than one gate: local tests and build, AI review with voting verifiers, security review, risk-tiered human approval, a merge queue and flags behind which changes land. Internal PRs that get substantive review comments rose from 16% to 54%, first-round pass rates from 65% to 78%, and human approvals per PR fell to about 0.71. The page rebuilds the arithmetic behind those numbers, including why a 40% drop in the revert rate still means more absolute reverts when volume doubles.",
    "summaryZh": "Claude 写了 Claude Code 自身约九成的代码，于是团队把评审做成分层而不是一道闸门：本地测试与构建、带投票验证者的 AI 评审、安全评审、按风险分档的人类审批、合并队列，以及藏在开关后面落地的改动。拿到实质评审意见的内部 PR 从 16% 升到 54%，首轮通过率 65% 升到 78%，每个 PR 的人类批准降到约 0.71 次。本页复算这些数字背后的算术，包括为什么回退率降四成、在变更量翻倍时绝对回退数仍会变多。"
+  },
+  {
+   "slug": "claude-prompt-caching-prefix",
+   "title": "Claude｜提示词缓存就是一切：前缀匹配如何定下 Claude Code 的 harness 规则",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Claude Code is built around prompt caching: a cache hit costs a tenth of the input price, so the whole harness is arranged to keep the prefix byte-identical — no model switch mid-session, no edited system prompt, compaction done in a forked call that reuses the cached prefix. The page prices those rules: a 100k session with a 40k mismatch, the fork versus naive compaction at 11k against 101k tokens, and why a 20k summary forces a compaction buffer. It also marks where the article gives a ratio rather than a price list, so the arithmetic stays inside what the text says.",
+   "summaryZh": "Claude Code 整套 harness 是围着提示词缓存搭的：命中一次只付输入价的十分之一，所以前缀必须逐字节不变——会话中途不换模型、不改系统提示词、压缩要在复用缓存前缀的 fork 调用里做。本页把这些规则算成钱：10 万 token 会话里 4 万失配的代价、fork 压缩 1.1 万对朴素 10.1 万 token、2 万 token 的摘要上限如何逼出压缩缓冲；也标出原文只给了比例而不是价目表的地方，让算术不越界。"
   }
  ]
 }
