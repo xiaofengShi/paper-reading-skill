@@ -28,7 +28,7 @@
 
 ## 深读对象
 
-[Flide: Accelerating Decision Inference with Exact State Forking](https://arxiv.org/abs/2610.42148)（Bobo Li、Jiajia Song、Wynnie Hsu、Mong Li Lee，新加坡国立大学；Hao Fei，牛津大学。arXiv 2610.42148v1，2026-10-30）。[点此打开原文 ↗](https://arxiv.org/abs/2610.42148)
+[Flide: Accelerating Decision Inference with Exact State Forking](https://arxiv.org/abs/2610.42148v1)（Bobo Li、Jiajia Song、Wynnie Hsu、Mong Li Lee，新加坡国立大学；Hao Fei，牛津大学。arXiv 2610.42148v1，2026-10-30）。[点此打开原文 ↗](https://arxiv.org/abs/2610.42148v1)
 
 一句话定位：为决策模型（decision model）量身打造的推理引擎——把一个请求「共享状态 + 多个问题」的逻辑树，压进一条扁平 token 流里一次算完，用 ForkAttention 保证每个问题的输出与单独提问时**逐位可证地一致**，同时把延迟压到 vLLM/SGLang 的 1/9.5。
 

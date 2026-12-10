@@ -370,7 +370,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 -->
 
 <h2 id="section-1">深读对象</h2>
-<p><a href="https://arxiv.org/abs/2611.12304">Evolving Infra: Agent-Adaptive LLM Serving at Scale</a>（Hao Kang 等，Georgia Tech / UIUC / UC Berkeley / NVIDIA / OpenAI / MIT，韩松组等。arXiv 2611.12304v1，2026-11-09）。<a href="https://arxiv.org/abs/2611.12304">点此打开原文 ↗</a></p>
+<p><a href="https://arxiv.org/abs/2611.12304v1">Evolving Infra: Agent-Adaptive LLM Serving at Scale</a>（Hao Kang 等，Georgia Tech / UIUC / UC Berkeley / NVIDIA / OpenAI / MIT，韩松组等。arXiv 2611.12304v1，2026-11-09）。<a href="https://arxiv.org/abs/2611.12304v1">点此打开原文 ↗</a></p>
 <p>一句话定位：把 PD 分离服务系统里「算力怎么分」和「KV 缓存怎么管」这两件被耦合了太久的事拆开，让服务集群能跟着 agent 负载的多样、漂移与上下文管理实时变形——阶段切换从 681 秒降到 6.2 秒、KV 复用损失从 55.5% 降到 0.3%、对 NVIDIA 生产框架 Dynamo 平均延迟最高 4.1 倍、P95 TTFT 最高 14 倍，而这一切纯在线完成、不需要任何离线画像。</p>
 <h2 id="section-2">总评</h2>
 <p>这篇是「agent 时代的第一个服务系统改版提案」该有的样子。它没有发明新算子或新调度算法，而是做了三件结构性的事：<strong>对称引擎</strong>让节点免重启换相位、<strong>共享宿主内存 KV 池</strong>让换相位不丢缓存、<strong>分支引用计数目录</strong>让「这块 KV 还有没有人要」变成一个可查询的数字而不是猜测。三个设计合起来才成立——只做对称引擎，KV 还是绑在节点上；只做共享池，取回延迟照样堵 prefill；只做计数驱逐，没有池和快取回就是空转。这种「机制互相解锁」的结构感是好系统论文的标志。</p>

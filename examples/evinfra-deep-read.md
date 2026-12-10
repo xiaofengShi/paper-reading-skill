@@ -33,7 +33,7 @@
 
 ## 深读对象
 
-[Evolving Infra: Agent-Adaptive LLM Serving at Scale](https://arxiv.org/abs/2611.12304)（Hao Kang 等，Georgia Tech / UIUC / UC Berkeley / NVIDIA / OpenAI / MIT，韩松组等。arXiv 2611.12304v1，2026-11-09）。[点此打开原文 ↗](https://arxiv.org/abs/2611.12304)
+[Evolving Infra: Agent-Adaptive LLM Serving at Scale](https://arxiv.org/abs/2611.12304v1)（Hao Kang 等，Georgia Tech / UIUC / UC Berkeley / NVIDIA / OpenAI / MIT，韩松组等。arXiv 2611.12304v1，2026-11-09）。[点此打开原文 ↗](https://arxiv.org/abs/2611.12304v1)
 
 一句话定位：把 PD 分离服务系统里「算力怎么分」和「KV 缓存怎么管」这两件被耦合了太久的事拆开，让服务集群能跟着 agent 负载的多样、漂移与上下文管理实时变形——阶段切换从 681 秒降到 6.2 秒、KV 复用损失从 55.5% 降到 0.3%、对 NVIDIA 生产框架 Dynamo 平均延迟最高 4.1 倍、P95 TTFT 最高 14 倍，而这一切纯在线完成、不需要任何离线画像。
 

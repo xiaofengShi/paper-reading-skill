@@ -63,6 +63,8 @@ The renderer embeds supported local visuals, math and fonts. Its blocks are opti
 
 Apply [reading quality checks](evals/reading-quality.md), including the audience walkthrough. Repair essential gaps and unnecessary background; for tutorials, inspect every chapter and the recommended route. Deep also requires a coverage record and all applicable depth dimensions at 3. Record unavailable checks as unknown, not passed.
 
+Before publishing a new reading or revising a published claim, complete the [headline evidence check](evals/reading-quality.md#headline-evidence-before-publication) in the Markdown audit source. Use it to reconcile the headline, evidence, and any public summaries before release.
+
 Check the actual HTML, source/HTML agreement, figures, math, links, narrow-screen layout and offline/no-script content; exercise any controls with pointer and keyboard. When publication is requested and authorized, follow the sharing checks and verify the deployed revision, real URL and downloads.
 
 Deliver links to the HTML and audit source, language/mode, source identity and material verification gaps. Distinguish author/AI review, automated interface checks, experimental reproduction and independent human evaluation; rendering alone does not establish scientific validity, reproduction or human comprehension.

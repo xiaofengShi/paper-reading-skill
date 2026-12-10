@@ -291,4 +291,4 @@ function createAssets(sourcePath) {
   return { localFile, imageData };
 }
 
-module.exports = { auditHtml, auditCss, createAssets, assertDistinctOutput, assertLocalAnchors, policyMeta, withOfflinePolicy };
+module.exports = { auditHtml, auditCss, createAssets, assertDistinctOutput, assertLocalAnchors, scanHtml, policyMeta, withOfflinePolicy };

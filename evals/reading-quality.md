@@ -19,6 +19,16 @@ This is the release check for a single-paper **Brief Reading or Deep Reading**. 
 
 If source coverage is insufficient, obtain the missing paper material or report the precise gap. A limited overview may be delivered as Brief only when it matches the user's request; retain the incomplete status of a requested Deep. A gate that fails in the generated document requires repair and another check. Do not replace source checking with a confident-sounding summary.
 
+## Headline evidence before publication
+
+For a new public reading or a substantive revision to a published claim, check the one to three findings the reader is most likely to take away. Keep a short Markdown comment headed `Headline evidence check` in the audit source. For each finding, record these details:
+
+- The claim, exact paper version or dated source, and the figure, table, equation, or proof step that supports it.
+- The comparator, metric, unit, denominator or assumptions where applicable, the observed result, and any material unknown or unreported result.
+- The matching locations in the rendered opening and body, figures and captions, answer disclosures, and both catalogue summaries where the claim appears. Record what was corrected or confirmed.
+
+Check the actual source and rendered wording. Repair mismatches or narrow the claim to what the source supports before publishing. If a headline cannot be grounded, hold it from publication. Record semantic review separately from the automated checks.
+
 ## Audience and independent reading
 
 Apply [reader calibration and walkthrough](../references/learner-experience.md#reader-calibration-and-walkthrough): default to a researcher new to this paper, inspect essential reasoning and remove redundant background. For tutorials check every chapter and the recommended route, including examples and instructions. Essential gaps for that audience fail reader completeness; omission of already-assumed foundations does not. Record substantive repairs or remaining gaps compactly; no term-by-term ledger is required.

@@ -367,7 +367,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 -->
 
 <h2 id="section-1">深读对象</h2>
-<p><a href="https://arxiv.org/abs/2611.16961">The Value of Thinking: Learning When to Reason in Hybrid Decision Models</a>（Zhengxu Yu 等，Huawei Noah&#39;s Ark Lab / University of Liverpool / UCL。arXiv 2611.16961v1，2026-11-12）。<a href="https://arxiv.org/abs/2611.16961">点此打开原文 ↗</a></p>
+<p><a href="https://arxiv.org/abs/2611.16961v1">The Value of Thinking: Learning When to Reason in Hybrid Decision Models</a>（Zhengxu Yu 等，Huawei Noah&#39;s Ark Lab / University of Liverpool / UCL。arXiv 2611.16961v1，2026-11-12）。<a href="https://arxiv.org/abs/2611.16961v1">点此打开原文 ↗</a></p>
 <p>一句话定位：不再问「想多长」，改问「该不该想」——一个冻结 LLM 骨干 + 几百 KB 的自路由块，在推理开始前从隐式思考的残余状态估计「思考的价值」，低于价格就零 token 直接拍板、高于价格才付 T 个 token 展开推理。JevBench 上 4B 模型以 −72.5% 延迟超 Jev；MiniWoB 上省 80% thinking token。</p>
 <h2 id="section-2">总评</h2>
 <p>这是本周决策模型线的<strong>理论收官</strong>。前面四篇各修一层：Drex 说「高频微决策用小模型便宜」、Flide 说「一状态多问题可以一次前向算完」、MMDM 说「单选准不等于概率准」、Gemini 昨天发了 Decisions API 产品化——但它们都隐含一个前提：<strong>这个问题确实该用决策模型（快思考）来答</strong>。谁来判这个前提？决策模型自己不能判（它是被路由的对象），通用 LLM 判又太贵（判断本身就要推理）。本文的答案是让骨干的<strong>隐式思考残余</strong>来判：一次前向已经把请求编码进隐藏状态了，这个状态里已经有足够信息判断「多花 T 个 token 想下去会不会改变答案」——再加一个小网络读出来就行。</p>

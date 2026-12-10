@@ -30,7 +30,7 @@
 
 ## 深读对象
 
-[The Value of Thinking: Learning When to Reason in Hybrid Decision Models](https://arxiv.org/abs/2611.16961)（Zhengxu Yu 等，Huawei Noah's Ark Lab / University of Liverpool / UCL。arXiv 2611.16961v1，2026-11-12）。[点此打开原文 ↗](https://arxiv.org/abs/2611.16961)
+[The Value of Thinking: Learning When to Reason in Hybrid Decision Models](https://arxiv.org/abs/2611.16961v1)（Zhengxu Yu 等，Huawei Noah's Ark Lab / University of Liverpool / UCL。arXiv 2611.16961v1，2026-11-12）。[点此打开原文 ↗](https://arxiv.org/abs/2611.16961v1)
 
 一句话定位：不再问「想多长」，改问「该不该想」——一个冻结 LLM 骨干 + 几百 KB 的自路由块，在推理开始前从隐式思考的残余状态估计「思考的价值」，低于价格就零 token 直接拍板、高于价格才付 T 个 token 展开推理。JevBench 上 4B 模型以 −72.5% 延迟超 Jev；MiniWoB 上省 80% thinking token。
 

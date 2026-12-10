@@ -365,7 +365,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 -->
 
 <h2 id="section-1">深读对象</h2>
-<p><a href="https://arxiv.org/abs/2610.42148">Flide: Accelerating Decision Inference with Exact State Forking</a>（Bobo Li、Jiajia Song、Wynnie Hsu、Mong Li Lee，新加坡国立大学；Hao Fei，牛津大学。arXiv 2610.42148v1，2026-10-30）。<a href="https://arxiv.org/abs/2610.42148">点此打开原文 ↗</a></p>
+<p><a href="https://arxiv.org/abs/2610.42148v1">Flide: Accelerating Decision Inference with Exact State Forking</a>（Bobo Li、Jiajia Song、Wynnie Hsu、Mong Li Lee，新加坡国立大学；Hao Fei，牛津大学。arXiv 2610.42148v1，2026-10-30）。<a href="https://arxiv.org/abs/2610.42148v1">点此打开原文 ↗</a></p>
 <p>一句话定位：为决策模型（decision model）量身打造的推理引擎——把一个请求「共享状态 + 多个问题」的逻辑树，压进一条扁平 token 流里一次算完，用 ForkAttention 保证每个问题的输出与单独提问时<strong>逐位可证地一致</strong>，同时把延迟压到 vLLM/SGLang 的 1/9.5。</p>
 <h2 id="section-2">总评</h2>
 <p>这篇论文处理的是 LLM agent 技术栈里一个正在成型的裂缝：决策模型（Jev、Open-Jev、StartLux 等）以「读长上下文、输出离散选项的概率分布」为工作形态，是路由、响应评估、agent 下一步选择这类高频微决策的专用件；但 vLLM 和 SGLang 这一代推理引擎是<strong>为文本生成设计的</strong>——它们的基本工作单元是单条线性序列，于是要么把每个问题当独立 prompt 反复计算共享上下文（慢，混合架构上前缀缓存只能在块边界恢复循环状态），要么把所有问题拼进一条序列加分隔符（快，但分隔符 token 进入每个问题的输入，污染概率分布）。作者把这两种失败的根因统一诊断为「请求的逻辑结构与物理执行的耦合」，然后给出一个同时解决效率与精确性的引擎。</p>

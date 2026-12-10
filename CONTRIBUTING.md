@@ -6,7 +6,7 @@ Use this checklist to add a reading to the gallery. [SKILL.md](SKILL.md) defines
 
 - Audit source: `examples/<slug>-deep-read.md`, beginning with `<!-- paper-reading-lang: … -->`, an optional theme line, and an explicit `<!-- paper-reading-mode: brief -->` or `<!-- paper-reading-mode: deep -->`. The legacy filename convention remains the same for both modes so published links stay stable. An optional `<!-- paper-reading-minutes: N -->` line replaces the reading time the renderer estimates for the hero, for a page whose hands-on work the text count cannot see.
 - Declare each gallery entry's actual depth. Deep entries must complete [references/deep-reading.md](references/deep-reading.md), keep a source-to-explanation coverage record in the audit source, and reach 3 in every applicable quality dimension. A mode marker alone does not establish depth. [Rollback](examples/rollback-deep-read.md) is a Deep example.
-- Record the exact paper title, version or date, source URL, and any missing coverage. Do not mix results from different versions without identifying them.
+- Record the exact paper title, version or date, source URL, and any missing coverage. Link the reading's own arXiv source to the audited version in the body as well as the catalogue. Identify results from other versions explicitly.
 - Original figures and redraws: keep inputs in `examples/assets/`, identify their source locations, and distinguish original excerpts from author-created teaching examples. See [references/figure-extraction.md](references/figure-extraction.md).
 - Record the interaction decision (why an interactive view helps, or why a static view suffices) in a Markdown comment in the audit source.
 - When useful, add a few paper-specific understanding checks: reconstruct a mechanism, apply it to a small example, or distinguish evidence claims. The native `paper-check` block reveals answers without JavaScript; see [references/learning-checks.md](references/learning-checks.md). Keep the main explanation available without answering questions. These are learning aids, not measured comprehension scores.
@@ -46,6 +46,7 @@ npm run build:docs
 
 ```bash
 npm test
+npm run check:readings
 npm run check:examples
 npm run check:docs
 npm run check:audit
@@ -54,6 +55,10 @@ npm run check:audit
 `check:audit` compares the HTML pages in `docs/` with the Markdown reports at the root of `reports/`; run `npm run build:audit` after changing those reports. Commit generated pages together with their inputs.
 
 Apply the reading-quality gates to the actual source and HTML: check equations, numeric claims, figure context, experiment conditions, claim-to-evidence links, and source coverage. Inspect the page in a browser at wide and narrow widths and with scripts disabled. Automated structural checks do not certify scientific correctness. Label AI-assisted source checks as such and record their coverage and unresolved discrepancies. Neither AI answers nor embedded answer disclosures constitute an independent human comprehension study.
+
+Before releasing a new reading or substantive claim revision, complete the [headline evidence check](evals/reading-quality.md#headline-evidence-before-publication). Commit the record in the Markdown audit source. Check the generated page and both summaries against it before publishing.
+
+When changing depth, source-access, or audience rules, replay the three [Skill run tests](evals/skill-runs.md) and inspect the resulting readings against their source and acceptance criteria.
 
 ## 5. Verify a lightweight installation
 

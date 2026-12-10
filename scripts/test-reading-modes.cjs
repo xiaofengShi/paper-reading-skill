@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
 const { parseReadingHeader } = require('./lib/reading-markdown.cjs');
+const { scanHtml } = require('./lib/offline-assets.cjs');
 
 const root = path.resolve(__dirname, '..');
 const render = (source, output) => spawnSync(process.execPath, [path.join(__dirname, 'render-reading.cjs'), source, output], { encoding: 'utf8' });
@@ -87,6 +88,26 @@ test('both catalogues use each reading’s declared mode, creation date, and aud
       const label = zh ? '生成于' : 'Created';
       assert.ok(item.split('<details>')[0].includes(`${label} <time datetime="${reading.date}">${date}</time>`), reading.slug);
       if (reading.arxiv) assert.ok(item.includes(`href="https://arxiv.org/abs/${reading.arxiv}"`), reading.slug);
+    }
+  }
+});
+
+test('published readings pin their own arXiv links to a version', () => {
+  const { readings } = JSON.parse(fs.readFileSync(path.join(root, 'readings.json'), 'utf8'));
+  for (const { slug, arxiv } of readings.filter(reading => reading.arxiv)) {
+    const base = arxiv.replace(/v\d+$/, '');
+    const html = fs.readFileSync(path.join(root, 'docs', `${slug}-deep-read.html`), 'utf8');
+    const linkedVersions = new Set();
+    scanHtml(html, ({ name, attrs }) => {
+      if (name !== 'a') return;
+      const href = attrs.get('href')?.value ?? '';
+      const id = /^https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf|html)\/([^?#]+?)(?:\.pdf)?(?:[?#]|$)/i.exec(href)?.[1];
+      if (id?.replace(/v\d+$/, '') !== base) return;
+      assert.notEqual(id, base, `${slug}: ${href} must specify a version (audited ${arxiv})`);
+      linkedVersions.add(id);
+    });
+    if (linkedVersions.size) {
+      assert.ok(linkedVersions.has(arxiv), `${slug}: links must include the audited version ${arxiv}`);
     }
   }
 });

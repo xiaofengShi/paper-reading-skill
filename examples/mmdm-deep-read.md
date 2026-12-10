@@ -32,7 +32,7 @@
 
 ## 深读对象
 
-[MMDM: Measuring Massive Multitask Decision Making](https://arxiv.org/abs/2611.14309)（Junhao Shen、Hong Cheng（香港中文大学），Qing Zong（HKUST），Yue Guo、Zhanqiu Zhang（LIGHTSPEED），Yiwen Guo（独立研究者）。arXiv 2611.14309v1，2026-11-10）。[点此打开原文 ↗](https://arxiv.org/abs/2611.14309)
+[MMDM: Measuring Massive Multitask Decision Making](https://arxiv.org/abs/2611.14309v1)（Junhao Shen、Hong Cheng（香港中文大学），Qing Zong（HKUST），Yue Guo、Zhanqiu Zhang（LIGHTSPEED），Yiwen Guo（独立研究者）。arXiv 2611.14309v1，2026-11-10）。[点此打开原文 ↗](https://arxiv.org/abs/2611.14309v1)
 
 一句话定位：给 System-1 决策模型做的「MMLU 式」大规模多任务评测——5,448 题、16 个任务类、选项空间 2 到 1,024、输入最长 64,817 token，覆盖单选/多选/软标签三种答案语义，评了 28 个决策模型。结论扎心：**单选准的概率不一定准，推理强的联合约束不一定强，而「把所有正确选项都找全」这件事，最好的模型也只有 36.81%**。
 

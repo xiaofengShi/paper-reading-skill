@@ -369,7 +369,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 -->
 
 <h2 id="section-1">深读对象</h2>
-<p><a href="https://arxiv.org/abs/2611.14309">MMDM: Measuring Massive Multitask Decision Making</a>（Junhao Shen、Hong Cheng（香港中文大学），Qing Zong（HKUST），Yue Guo、Zhanqiu Zhang（LIGHTSPEED），Yiwen Guo（独立研究者）。arXiv 2611.14309v1，2026-11-10）。<a href="https://arxiv.org/abs/2611.14309">点此打开原文 ↗</a></p>
+<p><a href="https://arxiv.org/abs/2611.14309v1">MMDM: Measuring Massive Multitask Decision Making</a>（Junhao Shen、Hong Cheng（香港中文大学），Qing Zong（HKUST），Yue Guo、Zhanqiu Zhang（LIGHTSPEED），Yiwen Guo（独立研究者）。arXiv 2611.14309v1，2026-11-10）。<a href="https://arxiv.org/abs/2611.14309v1">点此打开原文 ↗</a></p>
 <p>一句话定位：给 System-1 决策模型做的「MMLU 式」大规模多任务评测——5,448 题、16 个任务类、选项空间 2 到 1,024、输入最长 64,817 token，覆盖单选/多选/软标签三种答案语义，评了 28 个决策模型。结论扎心：<strong>单选准的概率不一定准，推理强的联合约束不一定强，而「把所有正确选项都找全」这件事，最好的模型也只有 36.81%</strong>。</p>
 <h2 id="section-2">总评</h2>
 <p>这篇论文出现的时间点很微妙：决策模型（Jev、OpenJev、Microsoft Decision-1、Intern-Decision……）刚经历一轮爆发，推理引擎侧上周刚有 Flide 把服务延迟压到 150ms 级，而今天 AIHOT 头条是 Google 发布 Gemini Decisions API——这个品类正在标准化。此时 MMDM 回答的问题是：<strong>这些模型到底行不行、行在哪、缺什么</strong>。</p>
