@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run doctor
+      - run: npm run check:readings
       - run: npm run check:docs
       - run: npm run check:audit
       - run: npm run check:examples

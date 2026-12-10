@@ -179,6 +179,8 @@ These are delivery checks, not an HTML sanitization service or a scientific-fide
 
 New readings collect full bibliographic entries and source URLs in a final Sources section. Use optional same-document links such as `[1](#ref-1)` with `<span id="ref-1">[1]</span>` beside the final entry. Keep the actual explanation in the body, including settings and caveats; the badges below are supplementary audit pointers. See [standalone delivery](standalone-delivery.md).
 
+The renderer checks fragment-only links and unique IDs in the assembled reading before writing its HTML. The hero button opens the first chapter or the main text when the reading has no chapters.
+
 Two mechanisms hide citations until the reader enables the source toggle:
 
 1. **Automatic** — these literal patterns are wrapped as hidden refs: `（PDF…）`, `(PDF…)`, `，PDF p./pp. N[-M]` before `。`, and bare `PDF p./pp. N[-M]` anywhere. The parenthesized forms work with any inner text containing `PDF` (including `PDF §3.2`); bare `§3.2` or `附录 A.3` without the word `PDF` is **not** auto-wrapped.
@@ -210,6 +212,7 @@ Figure identifiers (`Fig. 5`, `Table 1`) must stay visible even when page number
 | `Visual must stay beside source: …` | image/archify path escaping the source directory, including a symlink escape |
 | `Unsupported image: …` / `Unsupported image source: …` | unsupported image extension, MIME type, or remote image URL |
 | `Offline asset …` | unresolved image, CSS, script, iframe, or other unsupported asset request |
+| `Broken same-page link: …` / `Duplicate HTML id: …` | missing fragment target or reused ID in the assembled reading |
 | `Custom visual blocks and display math must be at the top level` | a custom block is nested in a list or blockquote |
 | `Output must not overwrite the source …` | output aliases the Markdown input, including symlinks or hard links |
 | KaTeX `ParseError` | invalid LaTeX |

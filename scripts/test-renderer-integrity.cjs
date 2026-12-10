@@ -80,6 +80,33 @@ test('Markdown entities display once in titles, navigation, and alt text while c
   assert.doesNotMatch(html, /&amp;amp;|&amp;lt;/);
 }));
 
+test('a reading without chapters links its hero to the main text', () => fixture(({ source, output }) => {
+  fs.writeFileSync(source, '<!-- paper-reading-lang: en -->\n# Brief note\n\nJust the main text.\n');
+  const result = spawnSync(process.execPath, [renderer, source, output], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const html = fs.readFileSync(output, 'utf8');
+  assert.match(html, /class="hero-link" href="#content"/);
+  assert.match(html, /<main id="content"/);
+}));
+
+test('the complete page resolves local links to generated and authored anchors before replacing output', () => fixture(({ render, output }) => {
+  const html = succeeds(render([
+    '[Citation](#ref-1) · [Chinese citation](#%E8%AF%81%E6%8D%AE) · [Chapter](#section-1) · [Page top](#)',
+    '<span title="a > b" id=ref-1>Reference</span> <span id=\'证据\'>Evidence</span>',
+    '<a href="&#35;old-reference">Legacy citation</a> <a name="old-reference"></a>',
+    '<a href="https://example.com/paper#appendix">External appendix</a>',
+  ].join('\n\n')));
+  for (const invalid of [
+    ['[Citation](#missing)', /Broken same-page link: "#missing"/],
+    ['[Citation](#hidden)\n\n<template><span id="hidden">Inert</span></template>', /Broken same-page link: "#hidden"/],
+    ['<span id="ref-1"></span> <span id="ref-1"></span>', /Duplicate HTML id: "ref-1"/],
+    ['<span id="section-1"></span>', /Duplicate HTML id: "section-1"/],
+  ]) {
+    fails(render(invalid[0]), invalid[1]);
+    assert.equal(fs.readFileSync(output, 'utf8'), html);
+  }
+}));
+
 test('raw HTML images embed regardless of attribute order, case, quoting, and optional alt', () => fixture(({ render }) => {
   const html = succeeds(render('<IMG width="1" ALT=Pixel SRC=\'pixel.png\' title="a > b">\n\n<img class="plain" src=pixel.png>\n'));
   assert.equal((html.match(/data:image\/png;base64,/g) || []).length, 2);

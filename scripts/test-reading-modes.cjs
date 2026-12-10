@@ -57,13 +57,13 @@ test('invalid or duplicate mode metadata fails without replacing an existing out
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('each gallery entry declares the same mode in its audit source, HTML, and both catalogues', () => {
+test('both catalogues use each reading’s declared mode, creation date, and audited arXiv version', () => {
   const { readings } = JSON.parse(fs.readFileSync(path.join(root, 'readings.json'), 'utf8'));
   const galleries = ['readings.html', 'readings-zh.html'].map(name => {
     const html = fs.readFileSync(path.join(root, 'docs', name), 'utf8');
     const items = html.match(/<li[^>]*data-reading-lang="[^"]+"[^>]*data-reading-mode="[^"]+"[^>]*>[\s\S]*?<\/li>/g) || [];
     assert.equal(items.length, readings.length, name);
-    return items;
+    return { items, zh: name === 'readings-zh.html' };
   });
   for (const reading of readings) {
     const source = fs.readFileSync(path.join(root, 'examples', `${reading.slug}-deep-read.md`), 'utf8');
@@ -73,11 +73,20 @@ test('each gallery entry declares the same mode in its audit source, HTML, and b
     assert.ok(html.includes(`<meta name="paper-reading-mode" content="${reading.mode}">`), reading.slug);
     const catalogue = reading.lang === 'en' ? 'readings.html' : 'readings-zh.html';
     assert.ok(html.includes(`class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/${catalogue}"`), reading.slug);
-    for (const gallery of galleries) {
-      const item = gallery.find(item => item.includes(`href="${reading.slug}-deep-read.html"`));
+    if (reading.arxiv) {
+      assert.match(reading.arxiv, /v[1-9]\d*$/, reading.slug);
+      assert.ok(source.includes(reading.arxiv), reading.slug);
+    }
+    const [year, month, day] = reading.date.split('-');
+    for (const { items, zh } of galleries) {
+      const item = items.find(item => item.includes(`href="${reading.slug}-deep-read.html"`));
       assert.ok(item, reading.slug);
       assert.ok(item.includes(`data-reading-mode="${reading.mode}"`), reading.slug);
       assert.ok(item.includes(reading.mode === 'deep' ? 'Deep Reading' : 'Brief Reading'), reading.slug);
+      const date = zh ? `${year}年${Number(month)}月${Number(day)}日` : reading.date;
+      const label = zh ? '生成于' : 'Created';
+      assert.ok(item.split('<details>')[0].includes(`${label} <time datetime="${reading.date}">${date}</time>`), reading.slug);
+      if (reading.arxiv) assert.ok(item.includes(`href="https://arxiv.org/abs/${reading.arxiv}"`), reading.slug);
     }
   }
 });

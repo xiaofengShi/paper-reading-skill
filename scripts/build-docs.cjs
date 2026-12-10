@@ -85,8 +85,11 @@ function readingsGallery(page) {
       if (!['brief', 'deep'].includes(r.mode)) throw new Error(`${r.slug}: mode must be brief or deep`);
       const modeLabel = r.mode === 'deep' ? 'Deep Reading' : 'Brief Reading';
       const badges = r.tags.map(tag => `<code>${esc(tag)}</code>`).join(' ');
-      const details = page.lang === 'en' ? 'About this reading' : '查看阅读简介';
-      items.set(r.slug, `<li data-reading-lang="${r.lang}" data-reading-mode="${r.mode}" data-primary-tag="${esc(key)}" data-tags="${esc(r.tags.join(' '))}"><div class="reading-meta"><span>${langLabel}</span><span class="mode-${r.mode}">${modeLabel}</span>${badges}</div><strong><a href="${esc(r.slug)}-deep-read.html">${esc(r.title)}</a></strong><details><summary>${details}</summary><p>${esc(summary)}${arxiv}${source}${tool}</p></details><a class="reading-open" href="${esc(r.slug)}-deep-read.html">${open}</a></li>`);
+      const details = zh ? '查看阅读简介' : 'About this reading';
+      const [year, month, day] = r.date.split('-');
+      const dateLabel = zh ? '生成于' : 'Created';
+      const date = zh ? `${year}年${Number(month)}月${Number(day)}日` : r.date;
+      items.set(r.slug, `<li data-reading-lang="${r.lang}" data-reading-mode="${r.mode}" data-primary-tag="${esc(key)}" data-tags="${esc(r.tags.join(' '))}"><div class="reading-meta"><span>${langLabel}</span><span class="mode-${r.mode}">${modeLabel}</span>${badges}</div><div><strong><a href="${esc(r.slug)}-deep-read.html">${esc(r.title)}</a></strong><p class="reading-date">${dateLabel} <time datetime="${esc(r.date)}">${esc(date)}</time></p></div><details><summary>${details}</summary><p>${esc(summary)}${arxiv}${source}${tool}</p></details><a class="reading-open" href="${esc(r.slug)}-deep-read.html">${open}</a></li>`);
     }
   }
   return `<ul id="reading-list">\n${[...enriched.map(r => items.get(r.slug)), ...headers].join('\n')}\n</ul>`;

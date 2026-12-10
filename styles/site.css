@@ -112,6 +112,7 @@
 .reading-meta { @apply text-caption-1-medium; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--color-text-secondary); }
 .reading-meta span, .reading-meta code { @apply text-caption-1-medium; padding: 4px 8px; border-radius: 8px; background: var(--color-background-secondary-default); color: var(--color-text-secondary); font-family: inherit; }
 .reading-meta .mode-deep { background: var(--color-button-ghost-background); color: var(--color-button-ghost-foreground); }
+.reading-date { @apply text-caption-1-regular; margin: 6px 0 0; color: var(--color-text-secondary); }
 .readings details { @apply text-body-regular; }
 .readings summary { color: var(--color-text-secondary); padding: 8px 0; }
 .readings details p { @apply text-body-regular; overflow-wrap: anywhere; }

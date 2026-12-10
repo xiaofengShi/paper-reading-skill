@@ -27,6 +27,7 @@ npm run check:examples
 ## 3. Register the reading
 
 - [readings.json](readings.json): append one entry (`slug`, `title`, `lang`, `mode`, `tool`, `arxiv`, or `url` for a source that is not on arXiv, `date`, `pinned`, `tags` for the catalogue topic filter, `summaryEn`, `summaryZh`) at the end of the chronological array. It is the single source of truth for the published readings. `mode` is `brief` or `deep` and must agree with the audit source's header; `build:readings` checks this.
+  Set `arxiv` to the versioned ID used in the audit source, such as `1706.03762v7`. Set `date` to the reading's creation date in `YYYY-MM-DD` format. Both catalogues display that date on the card.
 - [evals/reader-tasks.md](evals/reader-tasks.md): add paper-specific reader questions and an answer key following the existing entries. These evaluation tasks are separate from the optional checks embedded in the reading.
 - Do not hand-edit the reading lists in the READMEs. `npm run build:readings` regenerates the capped index (pinned entries plus the most recent, six bullets total) between the `readings-index` markers in both READMEs. The two catalogue pages render every entry from the same JSON.
 

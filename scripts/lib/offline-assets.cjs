@@ -8,15 +8,15 @@ const escapeAttribute = value => String(value).replace(/&/g, '&amp;').replace(/"
 const offlinePolicy = "default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline' data:; img-src data: blob:; font-src data:; media-src data: blob:; frame-src about: data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const policyMeta = `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(offlinePolicy)}">`;
 
-function decodeAttribute(value) {
-  const entities = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', colon: ':', sol: '/', bsol: '\\', Tab: '\t', NewLine: '\n', period: '.', semi: ';', equals: '=' };
+function decodeAttribute(value, rejectUnknown = true) {
+  const entities = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', colon: ':', sol: '/', bsol: '\\', Tab: '\t', NewLine: '\n', period: '.', semi: ';', equals: '=', num: '#' };
   return value.replace(/&(#x[\da-f]+|#\d+|[a-z][a-z\d]*);?/gi, (raw, name) => {
     if (name[0] === '#') {
       const number = name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1));
       return number > 0 && number <= 0x10ffff ? String.fromCodePoint(number) : '\ufffd';
     }
     if (Object.hasOwn(entities, name)) return entities[name];
-    if (!raw.endsWith(';')) return raw;
+    if (!rejectUnknown || !raw.endsWith(';')) return raw;
     throw new Error(`Offline asset has an unsupported HTML entity: ${raw}`);
   });
 }
@@ -90,6 +90,40 @@ function scanHtml(html, visit) {
       cursor = close.lastIndex;
     }
     visit(tag);
+  }
+}
+
+function assertLocalAnchors(html) {
+  const ids = new Set();
+  const names = new Set();
+  const fragments = new Set();
+  let templates = 0;
+  scanHtml(html, tag => {
+    if (tag.name === 'template' && tag.closing) templates = Math.max(templates - 1, 0);
+    if (tag.closing) return;
+    if (!templates) {
+      const read = name => decodeAttribute(tag.attrs.get(name)?.value ?? '', false);
+      const id = read('id');
+      if (id) {
+        if (ids.has(id)) throw new Error(`Duplicate HTML id: ${JSON.stringify(id)}`);
+        ids.add(id);
+      }
+      if (tag.name === 'a') {
+        const name = read('name');
+        if (name) names.add(name);
+        const href = read('href').trim();
+        if (href.startsWith('#')) fragments.add(href.slice(1).split(':~:', 1)[0]);
+      }
+    }
+    if (tag.name === 'template') templates++;
+  });
+  for (const fragment of fragments) {
+    let decoded = fragment;
+    try { decoded = decodeURIComponent(fragment); } catch { /* The literal target can still exist. */ }
+    if (!fragment || /^top$/i.test(decoded)) continue;
+    if (!ids.has(fragment) && !ids.has(decoded) && !names.has(fragment) && !names.has(decoded)) {
+      throw new Error(`Broken same-page link: ${JSON.stringify(`#${fragment}`)} has no target`);
+    }
   }
 }
 
@@ -257,4 +291,4 @@ function createAssets(sourcePath) {
   return { localFile, imageData };
 }
 
-module.exports = { auditHtml, auditCss, createAssets, assertDistinctOutput, policyMeta, withOfflinePolicy };
+module.exports = { auditHtml, auditCss, createAssets, assertDistinctOutput, assertLocalAnchors, policyMeta, withOfflinePolicy };

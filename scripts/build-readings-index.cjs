@@ -24,6 +24,9 @@ function load() {
     if (!/^(en|zh-CN)$/.test(r.lang)) throw new Error(`${r.slug}: lang must be en or zh-CN`);
     if (!['brief', 'deep'].includes(r.mode)) throw new Error(`${r.slug}: mode must be brief or deep`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) throw new Error(`${r.slug}: date must be YYYY-MM-DD`);
+    if (r.arxiv != null && (typeof r.arxiv !== 'string' || !/^(?:\d{4}\.\d{4,5}|[a-z][\w.-]*\/\d{7})v[1-9]\d*$/.test(r.arxiv))) {
+      throw new Error(`${r.slug}: arxiv must include the audited version, such as 1706.03762v7`);
+    }
     if (seen.has(r.slug)) throw new Error(`${r.slug}: duplicate slug`);
     seen.add(r.slug);
     const source = path.join(root, 'examples', `${r.slug}-deep-read.md`);
