@@ -1120,6 +1120,22 @@
    ],
    "summaryEn": "A playbook for working with a model that thinks longer and runs further: the user's job moves from issuing steps to defining a finish line, pre-setting stopping points, and reviewing the result. The page walks the practices — delete \"think carefully\" instructions, state the goal plus constraints, keep a TASKS file, split work across subagents, read the \"what do you need from me\" section before the summary — and turns the structural parts into light formal notation. The article reports no benchmarks; the page says so and marks every parameter as its own.",
    "summaryZh": "这是一份与「想得更久、跑得更远」的模型协作的手册：使用者的角色从逐步发指令变成定义完成线、预设停靠点、验收结果。本页把具体做法逐条拆开——删掉「仔细思考」、说目标加约束、把任务清单落盘、用子代理分派、先读「需要你什么」再读总结——并把结构性的部分写成轻量形式化。原文没有任何基准数据，本页如实说明，参数逐处标明自设。"
+  },
+  {
+   "slug": "claude-tool-design",
+   "title": "Claude｜像智能体那样看：Claude Code 怎么加工具，又怎么把旧工具换掉",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/seeing-like-an-agent/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "How the Claude Code team designs tools by asking what the model can actually see: progressively disclosed tool sets over one giant list, task lists that survive context edits, and three attempts at reworking search before landing on a form the model could use. The page follows each design decision and its failure mode, and puts numbers only where the article does (about 20 tools, reminders every 5 turns, three attempts). Everything else is marked as the page's own model of the mechanism.",
+   "summaryZh": "Claude Code 团队怎么设计工具：先问「模型实际看得见什么」。做法是渐进披露的工具集而不是一张大清单、能扛住上下文改写的任务列表，以及把搜索工具改了三次才找到模型用得动的形态。本页跟着每个设计决定与它的失败模式走，只在原文有数的地方给数（约 20 个工具、每 5 轮提醒、三次尝试），其余一律标明是本页对机制的建模。"
   }
  ]
 }
