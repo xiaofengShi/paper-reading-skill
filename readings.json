@@ -944,6 +944,22 @@
    ],
    "summaryEn": "Claude Code is built around prompt caching: a cache hit costs a tenth of the input price, so the whole harness is arranged to keep the prefix byte-identical — no model switch mid-session, no edited system prompt, compaction done in a forked call that reuses the cached prefix. The page prices those rules: a 100k session with a 40k mismatch, the fork versus naive compaction at 11k against 101k tokens, and why a 20k summary forces a compaction buffer. It also marks where the article gives a ratio rather than a price list, so the arithmetic stays inside what the text says.",
    "summaryZh": "Claude Code 整套 harness 是围着提示词缓存搭的：命中一次只付输入价的十分之一，所以前缀必须逐字节不变——会话中途不换模型、不改系统提示词、压缩要在复用缓存前缀的 fork 调用里做。本页把这些规则算成钱：10 万 token 会话里 4 万失配的代价、fork 压缩 1.1 万对朴素 10.1 万 token、2 万 token 的摘要上限如何逼出压缩缓冲；也标出原文只给了比例而不是价目表的地方，让算术不越界。"
+  },
+  {
+   "slug": "claude-verification-loops",
+   "title": "Claude｜约九成代码由 Claude 写：验证回路怎样把并行度从一两个拉到几十上百",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "About 90 percent of Claude Code's code is written and reviewed by Claude, and the team's lever for parallelism is verification: the better a change can be checked by machine, the more agents can run at once, from one or two to dozens or hundreds. The article walks the verification stack — end-to-end, property and differential tests, a 39-item checklist with 3 to 10 triggers per diff, one reviewer over multiple rounds, cheap checks before expensive ones — and claims up to 10 points of task success. The page turns each rule into arithmetic, including the expected cost of check ordering and the sample size a differential test needs.",
+   "summaryZh": "Claude Code 约九成的代码由 Claude 写、也由 Claude 评审；团队放大并行度的杠杆是验证——一个改动越能被机器判定，同时跑的智能体就越多，从一两个到几十上百。文章走了一遍验证栈：端到端、性质与差分测试，39 项清单按 diff 触发 3 到 10 项，一个评审者跑多轮，便宜检查排在贵的前面，并称任务成功率最多提升 10 个百分点。本页把每条规则算成过程，包括检查顺序的期望成本与差分测试需要的样本量。"
   }
  ]
 }
