@@ -864,6 +864,22 @@
    ],
    "summaryEn": "Anthropic argues that a single long context fails in three ways (it runs out, it drifts, and it cannot hold independent evidence at once), so Claude Code can spawn a workflow at run time: the model writes a plan, the harness executes it with three primitives (prompt, subagent, function) and six orchestration patterns such as fan-out, tournament, pipeline and verification loops. The page rebuilds the arithmetic: per-agent token averages from the panel runs (482k over 14 agents, 1.1M over 22), tournament versus full-sort comparison counts for 1,024 items, the runs needed to catch a one-in-fifty flake with 95% confidence, the pipeline makespan against serial execution, and the coordination-cost condition that multi-agent setups have to earn.",
    "summaryZh": "Anthropic 主张单个长上下文有三种失败方式（装不下、跑偏、无法同时持有互相独立的证据），所以 Claude Code 会在运行时现场生成工作流：模型写出计划，harness 用三个原语（提示词、子代理、函数）和六种编排模式（扇出、锦标赛、流水线、验证循环等）执行。本页把面板数据算成过程：14 个代理 48.2 万 token 的均值与外推、1,024 个条目的锦标赛与全排序比较次数、以 95% 把握抓到五十分之一偶发失败要跑几次、流水线节拍与串行耗时之差，以及多代理必须先挣出协调成本的那个判据。"
+  },
+  {
+   "slug": "claude-model-selection-economics",
+   "title": "Claude｜每任务成本，而非每 token 价格：四档模型的价格梯度、努力旋钮与混用账",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/which-claude-model-should-you-build-with/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Anthropic compares its four generally available Claude models and argues that choosing by price per million tokens is the wrong unit: the right one is cost per finished task. Prices run 0.10/0.50 for Haiku through 4/20 for Opus to 8/40 for Fable, effort levels move capability more cheaply than model tiers do, and a mix of small and large models only pays if it beats every single-model point. The page turns the tiers into worked arithmetic: per-task cost from tokens and retries, the two-price Haiku cliff above 100K, and where a cheaper model that needs a second pass loses to a dearer one that finishes first.",
+   "summaryZh": "Anthropic 比较四档通用 Claude 模型，主张选型的单位不该是每百万 token 的标价，而是每完成一件任务的成本。价格从 Haiku 的 0.10/0.50 一路到 Opus 的 4/20、Fable 的 8/40；调 effort 比换模型更便宜地换能力；大小模型混用只有在跑赢所有单模型点时才值得。本页把档位算成过程：由 token 与重试次数推每任务成本、Haiku 超过 10 万 token 的跳档、以及「便宜模型多跑一轮」何时输给「贵模型一次做对」。"
   }
  ]
 }
