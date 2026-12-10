@@ -4,6 +4,8 @@ This is the complete input contract for [render-reading.cjs](../scripts/render-r
 
 ## File header
 
+The bundled renderer accepts English and Simplified Chinese. For other languages, use the [localized delivery path](../SKILL.md#readings-in-other-languages).
+
 The first line declares the language; optional theme, mode and minutes markers follow immediately, in any order:
 
 ```markdown

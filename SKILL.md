@@ -29,6 +29,10 @@ Follow the user's language and format; otherwise use the request's language, def
 
 When using original figures or uncertain extraction, follow [figure extraction](references/figure-extraction.md) and inspect the actual panels, captions, axes and cells. Use suitable available reading tools; no particular PDF library is required.
 
+### Optional delegation
+
+One agent handles the whole reading by default. Use multiple agents only when the user explicitly requests delegation or parallel agents and the host allows it. Give them distinct responsibilities for reconstructing the argument, extracting experiment evidence, or verifying source locations and numbers. Ground each contribution in the same paper version and merge the findings into one coherent reading. Within an authorized split, add a reviewer only when the user requests a review.
+
 ## Author the explanation
 
 Use a connected argument suited to this paper and reader. The problem, mechanism or proof, evidence and synthesis are useful layers, not fixed chapters or a mandatory teaching sequence. Brief selects the main argument; Deep keeps the full reconstruction complete and reachable.
@@ -41,7 +45,13 @@ Read [visual reading](references/visual-reading.md) when selecting or embedding 
 
 ## Write and render
 
-Default to **one self-contained offline HTML plus its Markdown audit source**, unless another format is requested. Keep ordinary outputs in a dedicated project directory, not the skill's gallery. Optional scaffolding:
+Default to **one self-contained offline HTML plus its Markdown audit source**, unless another format is requested. Keep ordinary outputs in a dedicated project directory, not the skill's gallery.
+
+Keep inline math to short symbols and follow [narrow-screen layout](references/narrow-screen-layout.md) when writing equations and tables.
+
+### Built-in initializer and renderer
+
+The bundled tools support English (`en`) and Simplified Chinese (`zh-CN`). To scaffold a new reading, use the matching language code.
 
 ```bash
 node <skill-dir>/scripts/init-reading.cjs --out paper-readings/<slug> --title "Paper title" --paper "paper URL or PDF path" --lang en --mode brief
@@ -49,15 +59,19 @@ node <skill-dir>/scripts/init-reading.cjs --out paper-readings/<slug> --title "P
 
 Use `--mode deep` for Deep. This creates unfinished inputs, not a reading. In a fresh installation run `npm ci`; `npm run doctor` checks the renderer using synthetic data.
 
-Before rendering, read the [input contract](references/renderer-format.md). Declare language on the first line (`en` or `zh-CN`) and mode in the header; optional themes are `forest`, `cobalt`, `plum` and `saffron`. Keep the document and interface in the chosen language. For another language, produce equivalent localized HTML.
+Before rendering, read the [input contract](references/renderer-format.md). Declare language on the first line and mode in the header. Optional themes are `forest`, `cobalt`, `plum` and `saffron`.
 
-The page is read on phones. Keep inline math to short symbols and follow [narrow-screen layout](references/narrow-screen-layout.md) when writing equations and tables. The hero carries an estimated reading time; declare `<!-- paper-reading-minutes: N -->` when that estimate misleads.
+The hero carries an estimated reading time. Declare `<!-- paper-reading-minutes: N -->` when that estimate misleads.
 
 ```bash
 node <skill-dir>/scripts/render-reading.cjs paper-readings/<slug>/reading.md paper-readings/<slug>/reading.html
 ```
 
-The renderer embeds supported local visuals, math and fonts. Its blocks are optional; its syntax and offline asset constraints apply when using it. Public-gallery contributions follow [CONTRIBUTING.md](CONTRIBUTING.md).
+The renderer embeds supported local visuals, math and fonts. Its blocks are optional. Public-gallery contributions follow [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Readings in other languages
+
+Write `reading.md` in the requested language using standard Markdown. Record the reading mode, paper version, evidence and source locations there. Generate `reading.html` from that same Markdown with a local Markdown-to-HTML converter and a localized document template. Set the HTML `lang` to the requested language tag, such as `zh-Hant` or `ja`, and add `dir="rtl"` for a right-to-left reading. Localize navigation, captions, and accessibility labels. Embed figures and any needed fonts, render equations locally, and check the HTML offline with scripts disabled. Deliver both files with any assets referenced by the Markdown. Apply the same Brief or Deep quality checks.
 
 ## Verify and deliver
 
