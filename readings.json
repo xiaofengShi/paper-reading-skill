@@ -1056,6 +1056,22 @@
    ],
    "summaryEn": "Sonnet 5.5 keeps the per-token price of Sonnet 5 but claims up to 30% lower cost per task because it needs fewer tokens, plus 30% faster output. The page follows the playbook: five breaking changes (thinking defaults, tool_choice any or tool rejected, computer use only through a toolset, effort replacing thinking budgets, a 512-token cache minimum), the cache economics at 1.25x and 2x write premiums, image tokens at about 2.5x, and refusals that only two of five classes can safely retry. Each figure is rebuilt from the price table, and the assumed workload behind the 30% claim is marked as the page's own.",
    "summaryZh": "Sonnet 5.5 保持 Sonnet 5 的每 token 单价，却称每任务成本最多低 30%（因为用的 token 更少）、输出快 30%。本页跟着手册走一遍：五个破坏性变更（思考默认开、tool_choice 的 any 与 tool 被拒、computer use 只能走指定工具集、effort 取代思考预算、缓存最低 512 token）、1.25 与 2 倍两档缓存写溢价、图像 token 约 2.5 倍、五类拒绝里只有两类可安全重试。每个数都从价目表复算，「最多省 30%」背后的负载是本页自设并已标明。"
+  },
+  {
+   "slug": "claude-ship-workflow-guide",
+   "title": "Claude｜开完 PR 之后：把跟进交给 /ship，把重复意见写成规则，再按四步从观察切到强制",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/the-work-after-you-open-a-pr/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "After a PR is open, the Claude Code team hands the follow-up to /ship: it watches CI, fixes what breaks, responds to review, pushes at most three times per issue, and stops once the change lands. The guide then covers turning repeated comments into review rules (a pattern needs two PRs), configuring approval policies where seats and named reviewers are two spellings of the same count, and a four-step path from observe to enforce. The page turns each threshold into arithmetic and marks every parameter the article does not give.",
+   "summaryZh": "PR 开出来之后，Claude Code 团队把跟进交给 /ship：盯 CI、修坏掉的检查、回应评审、同一问题最多推三次、改动落地就停。手册还讲了怎么把重复出现的意见写成评审规则（一个模式至少在两个 PR 上重复）、怎么配审批策略（数字席位与名单席位是同一个数的两种写法），以及从观察走到强制的四步。本页把每个阈值都算成过程，原文没给的参数逐一标明。"
   }
  ]
 }
