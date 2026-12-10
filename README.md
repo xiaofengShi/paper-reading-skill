@@ -3,7 +3,7 @@
 <p align="center"><strong>Read it. Trace it. Explain it.</strong> Choose Brief Reading for a focused explanation or Deep Reading for full technical reconstruction. Get one offline HTML connecting the problem, mechanisms, equations, figures, and evidence, with sources you can check.</p>
 <p align="center"><a href="https://xiaofengshi.github.io/paper-reading-skill/">Project website ↗</a> · <a href="https://xiaofengshi.github.io/paper-reading-skill/resnet-deep-read.html">Brief example ↗</a> · <a href="https://xiaofengshi.github.io/paper-reading-skill/rollback-deep-read.html">Deep example (中文) ↗</a> · <a href="#get-started">Get started</a> · <a href="README.zh-CN.md">中文</a></p>
 
-![A preview of the MiMo-V2.6 reading atlas, connecting the paper's global map, RL mechanism, and experiment evidence.](docs/assets/atlas-preview.svg)
+![MiMo-V2.6 Brief Reading preview connecting the training map, RL mechanism, and experiment evidence.](docs/assets/atlas-preview.svg)
 
 ## Start with one paper
 

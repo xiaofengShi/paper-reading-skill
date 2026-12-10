@@ -48,6 +48,7 @@ Every image is embedded in the single HTML file, so a few large crops decide the
 
 - **Flat-colour charts, diagrams and line art:** save as PNG with a small palette (256 colours). Downscaling a 600-DPI crop and keeping a full-colour PNG can leave it larger than the original; the palette version is usually a fraction of the size with no loss on line art.
 - **Photos and other continuous-tone content:** save as JPEG at quality near 90 with chroma subsampling disabled. A PNG of a photograph is several times larger for no gain.
+- **Mixed panels with small labels:** try lossless WebP at the original dimensions first. For image-heavy panels, compare a high-quality WebP export against the source at reading size and when zoomed. Check text edges, fine lines and colour-coded distinctions before using the smaller file.
 - Keep the long edge near 1400px. That stays legible at the 911px article width and in the phone figure frame.
 - Remove metadata and compare the byte size after each conversion. The goal is the smallest file in which the smallest label is still legible.
 

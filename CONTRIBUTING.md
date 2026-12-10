@@ -24,6 +24,8 @@ npm run check:examples
 
 `doctor` uses a small synthetic fixture to check the renderer, math fonts, and embedded assets. It does not validate a paper. `build:examples` discovers every `examples/*-deep-read.md` and renders it into `docs/`; no per-reading package script is needed. `check:examples` rebuilds in a temporary directory and rejects stale generated pages. Do not edit the generated HTML by hand.
 
+Both example commands warn when a reading exceeds 5 MiB and list up to three of its largest embedded images by their contribution to the HTML. Use the image labels to find the source assets and follow the [encoding guide](references/figure-extraction.md#encoding-and-size). After rebuilding, inspect the smallest figure labels at reading and zoomed sizes. The size warning is advisory so figures that need more detail can keep it.
+
 ## 3. Register the reading
 
 - [readings.json](readings.json): append one entry (`slug`, `title`, `lang`, `mode`, `tool`, `arxiv`, or `url` for a source that is not on arXiv, `date`, `pinned`, `tags` for the catalogue topic filter, `summaryEn`, `summaryZh`) at the end of the chronological array. It is the single source of truth for the published readings. `mode` is `brief` or `deep` and must agree with the audit source's header; `build:readings` checks this.
@@ -34,6 +36,8 @@ npm run check:examples
 The homepages link to the English and Chinese catalogues at `readings.html` and `readings-zh.html`. The catalogues default to newest-first order by the `date` in `readings.json`, with later registry entries first when dates tie. The initial view shows six readings per page. Applying a language, Brief/Deep, or topic filter, or entering a search, groups matches by primary topic, keeping newest-first order within each group. Clearing every filter or using Reset restores the chronological view. Titles open the reading directly, and native disclosures reveal summaries. Without JavaScript, every entry remains accessible in chronological order and summaries still expand. New entries in `readings.json` join search and pagination after rebuilding.
 
 The static homepage uses the official [BoardUI](https://github.com/BoardUI/boardui) Button/ButtonLink source in `components/`, its semantic tokens and composite typography in `styles/`, and `utils/cx.ts`. `scripts/build-site-ui.tsx` renders these controls during the docs build; no React runtime ships to visitors. Edit `styles/site.css` for the homepage layout, branding tokens, responsive rules, and print behavior. `build:docs` compiles it to `docs/style.css`; `check:docs` checks CSS and HTML freshness. Website tooling is pinned as development dependencies and omitted from the lightweight skill package. Upstream source attribution and checksums are in `styles/BOARDUI.md`.
+
+If the featured reading changes mode, update both README image descriptions and the badge and caption in `docs/assets/atlas-preview.svg`. Export the 1200 by 800 social preview `docs/assets/atlas-preview.png` from that same SVG. Verify both homepages, the catalogue entry and the reading page against the registered mode.
 
 Rebuild the generated files:
 

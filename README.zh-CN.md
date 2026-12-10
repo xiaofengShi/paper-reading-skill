@@ -3,7 +3,7 @@
 <p align="center"><strong>读过，还能讲清楚。</strong> 用 Brief Reading 把握论文主线，用 Deep Reading 完整重建技术细节。两种模式都交付离线 HTML，串起问题、机制、公式、原图与实验证据，并保留可核查的来源。</p>
 <p align="center"><a href="https://xiaofengshi.github.io/paper-reading-skill/zh.html">项目主页 ↗</a> · <a href="https://xiaofengshi.github.io/paper-reading-skill/lora-deep-read.html">Brief 导读样例 ↗</a> · <a href="https://xiaofengshi.github.io/paper-reading-skill/rollback-deep-read.html">Deep 深读样例 ↗</a> · <a href="#开始使用">开始使用</a> · <a href="README.md">English</a></p>
 
-![MiMo-V2.6 阅读图谱预览：把论文全局、RL 机制和实验证据连在一起。](docs/assets/atlas-preview.svg)
+![MiMo-V2.6 导读预览，串起训练主线、RL 机制和实验证据。](docs/assets/atlas-preview.svg)
 
 ## 从一篇论文开始
 

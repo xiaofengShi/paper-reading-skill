@@ -4,6 +4,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
+const readingSizeWarning = require('./reading-size.cjs');
 
 const root = path.resolve(__dirname, '..');
 const examplesDir = path.join(root, 'examples');
@@ -36,6 +37,8 @@ try {
     } else {
       fs.writeFileSync(target, html);
     }
+    const warning = readingSizeWarning(output, html);
+    if (warning) console.warn(warning);
   }
   console.log(`${check ? 'Checked' : 'Rendered'} ${sources.length} readings in docs/`);
 } finally {

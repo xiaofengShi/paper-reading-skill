@@ -10,6 +10,7 @@ const site = 'https://xiaofengshi.github.io/paper-reading-skill/';
 const repo = 'https://github.com/xiaofengShi/paper-reading-skill';
 const sourceBase = `${repo}/blob/main/`;
 const readings = JSON.parse(fs.readFileSync(path.join(root, 'readings.json'), 'utf8')).readings;
+const previewReading = readings.find(reading => reading.slug === 'mimo-v2.6');
 const pages = [
   { source: 'README.md', output: 'index.html', gallery: 'readings.html', lang: 'en', otherLabel: '中文', nav: 'Navigation', skip: 'Skip to content', eyebrow: 'AN AGENT SKILL FOR BRIEF & DEEP PAPER READING', footer: 'Read deeply. Keep the evidence close.' },
   { source: 'README.zh-CN.md', output: 'zh.html', gallery: 'readings-zh.html', lang: 'zh-CN', otherLabel: 'English', nav: '主导航', skip: '跳到正文', eyebrow: '面向论文导读与深读的 AGENT SKILL', footer: '读懂全文，证据就在身边。' },
@@ -200,13 +201,14 @@ for (const page of pages) {
   const summary = `${intro[1]} ${lead}`;
   const description = summary.length > 190 ? `${summary.slice(0, 187)}…` : summary;
   const startLabel = en ? 'Get started' : '开始使用';
+  const previewMode = previewReading.mode === 'deep' ? (en ? 'Deep Reading' : '深读') : (en ? 'Brief Reading' : '导读');
   writePage(page, {
     title: en ? 'Paper Reading Skill — Brief & Deep Reading for research papers' : 'Paper Reading Skill — 论文导读与深读',
     description,
     nav: `<a href="${page.gallery}">${en ? 'Readings' : '阅读目录'}</a><a href="#start">${startLabel}</a><a href="#quality">${en ? 'Quality' : '质量与范围'}</a>`,
     main: `<section class="hero" aria-labelledby="page-title">
       <div class="hero-copy"><p class="eyebrow">${page.eyebrow}</p><h1 id="page-title">${esc(headline)}</h1>${marked.parse(lead)}<div class="hero-actions" id="readings">${buttonLink(en ? 'Browse all readings →' : '浏览全部阅读 →', page.gallery, true)}${buttonLink(en ? 'Use with your paper' : '用自己的论文试试', '#start')}</div><p class="works-with">Codex · Claude Code · Kimi Code <span>MIT · ${en ? 'Open source · No separate API key' : '开源 · 无需额外 API Key'}</span></p></div>
-      <figure class="hero-visual"><div class="preview-toolbar"><span>${en ? 'Inside a reading' : '阅读文档预览'}</span><span>MiMo-V2.6 · 中文</span></div>${rewriteLinks(marked.parser([preview]))}<figcaption>${en ? 'One connected view of the question, mechanism, and evidence.' : '把研究问题、方法机制与实验证据连接起来。'}</figcaption></figure>
+      <figure class="hero-visual"><div class="preview-toolbar"><span>${previewMode}</span><span>${esc(previewReading.title)} · 中文</span></div>${rewriteLinks(marked.parser([preview]))}<figcaption>${en ? 'One connected view of the question, mechanism, and evidence.' : '把研究问题、方法机制与实验证据连接起来。'}</figcaption></figure>
     </section>
     <dl class="site-facts" aria-label="${en ? 'At a glance' : '项目概览'}"><div><dt>${readings.length}</dt><dd>${en ? 'Published readings' : '篇已发布阅读文档'}</dd></div><div><dt>Brief / Deep</dt><dd>${en ? 'Choose your reading depth' : '按需选择阅读深度'}</dd></div><div><dt>HTML + Markdown</dt><dd>${en ? 'Read offline, check the sources' : '离线阅读，保留可核查的来源'}</dd></div></dl>
     <div class="content-wrap">${homeSections}</div>`,

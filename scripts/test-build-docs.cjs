@@ -62,6 +62,24 @@ test('the homepages link to their catalogues and retain the first-paper path', (
   }
 });
 
+test('the MiMo homepage preview and reading use the catalogue mode', () => {
+  const { readings } = JSON.parse(fs.readFileSync(path.resolve(docs, '../readings.json'), 'utf8'));
+  const { mode } = readings.find(reading => reading.slug === 'mimo-v2.6');
+  const enMode = mode === 'deep' ? 'Deep Reading' : 'Brief Reading';
+  const zhMode = mode === 'deep' ? '深读' : '导读';
+  const svg = fs.readFileSync(path.join(docs, 'assets/atlas-preview.svg'), 'utf8');
+  const article = fs.readFileSync(path.join(docs, 'mimo-v2.6-deep-read.html'), 'utf8');
+  assert.ok(svg.includes(`MIMO-V2.6  /  ${enMode.toUpperCase()}</text>`));
+  assert.ok(svg.includes(`Editorial illustration for the MiMo-V2.6 ${enMode}</text>`));
+  assert.ok(article.includes(`<meta name="paper-reading-mode" content="${mode}">`));
+  for (const { home, lang } of localizedPages) {
+    const html = fs.readFileSync(path.join(docs, home), 'utf8');
+    const modeLabel = lang === 'en' ? enMode : zhMode;
+    assert.ok(html.includes(`<div class="preview-toolbar"><span>${modeLabel}</span>`));
+    assert.ok(html.includes(`<meta property="og:image" content="${site}assets/atlas-preview.png">`));
+  }
+});
+
 test('the catalogues are independently addressable, switch language, and include the tutorial', () => {
   const sitemap = fs.readFileSync(path.join(docs, 'sitemap.xml'), 'utf8');
   for (const { gallery, homeRoute, other, lang } of localizedPages) {
