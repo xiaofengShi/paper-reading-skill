@@ -976,6 +976,22 @@
    ],
    "summaryEn": "A reference implementation of an unattended agent: six components (sources, destination, agent, schedule, memory, guardrails) and six rules that turn silence into visible state — name what could not be read, keep a ledger of what was posted, treat memory as something to re-read, keep guardrails read-only with a single-run budget, and prefer a short agent prompt over a long one. The page prices the pieces: a weekday cron fires 261 times a year, a 500-cent budget with a 3-to-5x rule implies a 1.00-1.67 dollar normal run, and a 50-item source cap saturates in ten hours at five items an hour. Most parameters are the page's own and are marked as such.",
    "summaryZh": "一份无人值守智能体的参考实现：六个组件（来源、去处、智能体、日程、记忆、护栏）与六条规则——把「读不到」显式点名、给发出去的内容记账、记忆每次重读、护栏只读加单次预算、提示词宁可短。本页把这些东西算成账：工作日 cron 一年触发 261 次，500 美分预算配 3 到 5 倍规则反推正常一次 1.00 到 1.67 美元，来源只回最新 50 条时按每小时 5 条算十小时就饱和。多数参数是本页自设，正文逐一标明。"
+  },
+  {
+   "slug": "claude-skills-taxonomy",
+   "title": "Claude｜九个类别、一份会变长的 Gotchas：Anthropic 内部数百个 skill 怎么写、怎么分发、怎么量",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Anthropic's internal skills cluster into nine categories, from library and API references to verification and runbooks; each skill is a short folder of markdown with a description that doubles as the trigger. The page follows how the team writes, ships and measures them: three roughly equal writing practices, a Gotchas list that grows from nothing to four lines, a market that spreads skills through a sandboxed GitHub repo and Slack, and measurement through hook logs that show which skills never fire. Where the article gives counts and percentages the page rebuilds them; where it does not, the page marks its own assumptions.",
+   "summaryZh": "Anthropic 内部的 skill 聚成九类，从库与 API 参考到验证、运行手册；每个 skill 是一个短小的 markdown 文件夹，description 同时充当触发条件。本页跟着团队走完怎么写、怎么分发、怎么量：大致均等的三条写作实践、从零长到四行的 Gotchas 清单、用沙盒化 GitHub 仓库与 Slack 传播的市场流程，以及靠 hook 日志看哪些 skill 从没被触发。原文给了数的复算，没给的标明是本页假设。"
   }
  ]
 }
