@@ -1088,6 +1088,22 @@
    ],
    "summaryEn": "How Anthropic designs evals and then lets Claude climb them: four criteria for a good eval, a rule for when a model may be retired from one, and two worked cases. A cost case walks accuracy against price per vote from 74.4% at 4.6 cents to 98.9% at one cent; a skill case climbs 66.1% to 87.9% over 24 rounds and then checks whether the gain survives a held-out set, where the interval still spans zero. The page rebuilds the counts behind each percentage and shows where a 20-point gain is and is not distinguishable from noise.",
    "summaryZh": "Anthropic 怎么设计评测、再让 Claude 沿着评测往上爬：好评测的四条标准、什么时候可以把模型从评测里退役的规则，以及两个案例。成本案例从 74.4%、4.6 美分/票一路走到 98.9%、1 美分；技能案例在 24 轮里从 66.1% 爬到 87.9%，再到留出集上检验这个增益是否站得住——区间仍然跨零。本页把每个百分比背后的计数还原出来，说明 20 个点的提升在哪里分得清、哪里分不清。"
+  },
+  {
+   "slug": "claude-code-mods-anatomy",
+   "title": "Claude｜Claude Code mods 剖析：一条事件中间件链、一份宿主托管的状态与三个实例",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/getting-started-with-claude-code-mods/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "A mod is a hook into Claude Code's own loop: the host emits events, a middleware chain passes them through mod code that may observe, rewrite or deny, and the result goes back to the terminal. The page walks the anatomy — event chain, host-managed state, and three worked examples (a status line, a context meter, a token counter) — and rebuilds the arithmetic behind each: 36,100 tokens in a 200,000 window, a 134,400-token turn at 67%, a 60-column threshold against an 80-column layout, and nine files totalling 1.1 MB. Where the article gives only a screenshot, the page says so.",
+   "summaryZh": "mod 是插进 Claude Code 自己回路里的钩子：宿主发出事件，中间件链把事件交给 mod 代码，代码可以观察、改写或拒绝，结果再回给终端。本页拆开这套结构——事件链、宿主托管的状态、三个可复算的实例（状态行、上下文计量、token 计数），并把每个数算成过程：20 万窗口里的 36,100 token、134,400 token 的 67%、60 列门槛对 80 列版式、九个文件共 1.1 MB。原文只给截图的地方，本页会说明。"
   }
  ]
 }
