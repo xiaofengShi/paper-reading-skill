@@ -43,17 +43,13 @@ Agent 完成阅读后，预期得到 `paper-readings/lora/reading.html` 及 Mark
 把离线 HTML 和 Markdown 保存到 paper-readings/rollback/。
 ```
 
+## 阅读完整样例
+
+目录同时提供 **Brief Reading 导读**与 **Deep Reading 深读**，每篇标明模式和语言。Brief 可从 [LoRA](docs/lora-deep-read.html) 或 [ResNet](docs/resnet-deep-read.html) 开始。[Rollback](docs/rollback-deep-read.html) 是 Deep 样例，16 个连贯章节展开搜索、公式、训练系统、实验及附录 A–G。阅读文档将图和证据放在相关解释旁，按需加入理解题。
+
 两种深度都默认面向具备相关领域基础、尚未读过这篇论文的科研工作者。按读者背景补必要的知识桥梁；面向初学者时再展开基础教学。算例、图示与 `paper-lab` 交互实验按解释需要选择，不强制固定顺序。交付前同时检查必要解释缺口与冗余背景；教程须通读全文并走一遍推荐路线。详见[读者校准规则](references/learner-experience.md)。
 
 默认交付可独立阅读的文档：概念、算例、实验设置与结论在正文讲完整，不要求读者另开论文补齐解释。出处集中在末尾，正文编号只作页内跳转；制作过程保留在审计文件。需要分享时，核验真实网页链接，并在有可运行练习时提供所需文件。详见[独立阅读与分享约定](references/standalone-delivery.md)与[2026-11-03 规则复审](docs/skill-rules-review-20261103.html)。
-
-## 独立教程
-
-[智能驾驶：数据交付之后，模型怎样真正学会](https://xiaofengshi.github.io/paper-reading-skill/driving-data-learning.html)面向数据工程初学者，用九张原创图解、三个交互实验与可下载代码讲清采样、有效监督、参数更新及效果验收。正文可独立阅读，出处集中在末尾。[下载实验包](https://xiaofengshi.github.io/paper-reading-skill/downloads/driving-data-learning-labs.zip) · [教程源码](guides/driving-data-learning/) · [内容与分享复审](docs/driving-data-learning-review-20261103.html)。
-
-## 阅读完整样例
-
-画廊同时提供 **Brief Reading 导读**与 **Deep Reading 深读**，每篇标明模式和语言。Brief 可从 LoRA 或 ResNet 开始；Deep 可读 Rollback：16 个连贯章节展开搜索、公式、训练系统、实验及附录 A–G。每篇将原图和证据放在解释旁，并提供论文特定的理解题。原有 `-deep-read` 链接保持不变，深度以页面显示的模式为准。
 
 <!-- readings-index:start -->
 - **Attention Is All You Need** · English · Brief Reading · `Architecture` — 沿编码器与解码器追踪 token，算清注意力公式，再读翻译实验、消融和句法分析。 依据 [arXiv:1706.03762](https://arxiv.org/abs/1706.03762)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/attention-is-all-you-need-deep-read.html)
@@ -63,10 +59,14 @@ Agent 完成阅读后，预期得到 `paper-readings/lora/reading.html` 及 Mark
 - **同一个模型，换个 harness 贵一倍：HarnessTax 用 11,887 次运行拆出编码智能体的成本税** · 中文 · Deep Reading · ZCode · `Agent` `Eval` — 拆解 HarnessTax 对编码智能体「harness 税」的测量：统一价目表、配对 sign-flip 检验与相似判定，得到成功率相似时中位 1.33 倍、最高 5.1 倍的成本差。把成本差拆成轮数乘每轮成本，用平方重发模型追踪前缀、累计上下文与输出的份额，并用表 2、13、27、34 核对拒绝处理、请求大小与压缩阈值的结果。 依据 [arXiv:2612.05657](https://arxiv.org/abs/2612.05657)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/harnesstax-deep-read.html)
 - **学会往哪里看：ParaOmniAgent 的主动取媒体、并行子智能体与联合策略优化** · 中文 · Deep Reading · ZCode · `Agent` `Multimodal` `RL` — 拆解 ParaOmniAgent 的思考、行动、观察循环，带采样率与分辨率旋钮的三种取媒体工具，以及并行的子智能体委派。按系统提示词给每次调用算 token 账，复算 JMS-GSPO 背后的长度奖励与组内优势，并用表 1 核对头条增益、token 节省与消融，包括图 1 与表 1 对不上的四处标签。 依据 [arXiv:2612.10424](https://arxiv.org/abs/2612.10424)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/paraomniagent-deep-read.html)
 
-目前已发布 **50** 篇阅读文档——[浏览完整画廊 →](https://xiaofengshi.github.io/paper-reading-skill/zh.html#readings)
+目前已发布 **50** 篇阅读文档——[浏览完整画廊 →](https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html)
 <!-- readings-index:end -->
 
 重构记录涵盖的 LoRA、ResNet 等本轮 11 篇样例已于 2026-10-27 按更新后的 Skill 重构。[重构与验证记录](docs/examples-rebuild-20261027.html)列出来源版本、教学算例、修正的主张和验证边界。
+
+## 独立教程
+
+[智能驾驶：数据交付之后，模型怎样真正学会](https://xiaofengshi.github.io/paper-reading-skill/driving-data-learning.html)面向数据工程初学者，用九张原创图解、三个交互实验与可下载代码讲清采样、有效监督、参数更新及效果验收。正文可独立阅读，出处集中在末尾。[下载实验包](https://xiaofengshi.github.io/paper-reading-skill/downloads/driving-data-learning-labs.zip) · [教程源码](guides/driving-data-learning/) · [内容与分享复审](docs/driving-data-learning-review-20261103.html)。
 
 ## 你会得到什么
 
@@ -186,7 +186,7 @@ npm test
 | AI 辅助来源核查 | 将公式、原图、数字与主张追溯到明确的论文版本，并记录冲突和覆盖缺口。 | 必须交代实际检查范围和不确定处；它不等于实验复现或独立真人评审。 |
 | 独立读者评估 | [读者题目](evals/reader-tasks.md)为后续评估提供问题和答案依据。 | 当前尚未报告独立读者研究；展开答案或 AI 作答不能证明真人学习效果。 |
 
-样例覆盖经典架构、参数高效适配、技术报告、领域微调、工程基准、文档知识内化和智能体外骨架。理论与综述仍不在当前样例范围内。LoRA 的小矩阵和参数预算部分标为教学算例，与论文实测分开。项目尚未证明这一呈现方式比其他阅读方法更能提高理解。
+样例覆盖经典架构、参数高效适配、技术报告、领域微调、工程基准、文档知识内化、智能体架构，以及[可信 RSI](docs/trustworthy-rsi-survey-deep-read.html)等综述。LoRA 的小矩阵和参数预算部分标为教学算例，与论文实测分开。项目尚未证明这一呈现方式比其他阅读方法更能提高理解。
 
 [Archify](https://github.com/tt-a1i/archify)是可选的交互结构图呈现工具。科学内容仍须对照论文核查。
 

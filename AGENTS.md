@@ -24,7 +24,7 @@ npm run pack:skill -- --help
 ## Sources and generated files
 
 - `SKILL.md` is the execution entry point. `references/` defines reading and rendering contracts; `evals/` defines quality gates and reader tasks.
-- `README.md` and `README.zh-CN.md` generate `docs/index.html` and `docs/zh.html` through `npm run build:docs`. Keep their gallery order and factual claims aligned.
+- `README.md` and `README.zh-CN.md` generate `docs/index.html` and `docs/zh.html` and their catalogues `docs/readings.html` and `docs/readings-zh.html` through `npm run build:docs`. The catalogues use `readings.json` for the full list. Keep the two languages aligned.
 - `examples/*-deep-read.md` and their local visual inputs generate `docs/*-deep-read.html` through `npm run build:examples`. Register new readings in both READMEs and add reader tasks in `evals/reader-tasks.md`.
 - `reports/*.md` generate matching `docs/*.html` through `npm run build:audit`; retain historical reports as dated snapshots. `check:audit` checks their freshness.
 - Change the source, rebuild, and include generated outputs together. Do not hand-edit generated HTML. A local build does not confirm a live GitHub Pages deployment.

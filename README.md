@@ -47,15 +47,11 @@ Save the offline HTML and Markdown in paper-readings/rollback/.
 
 ## Explore complete readings
 
-The gallery includes **Brief Reading** and **Deep Reading**, with the mode and language shown on every entry. Start with ResNet or LoRA for Brief, or Rollback for Deep: its 16 connected chapters reconstruct the search, equations, training system, experiments, and appendices A–G. Each reading keeps figures and evidence beside the explanation and includes paper-specific understanding checks. The existing `-deep-read` URLs remain stable; the displayed mode identifies the depth.
+The gallery includes **Brief Reading** and **Deep Reading**, with the mode and language shown on every entry. Start with [ResNet](docs/resnet-deep-read.html) or [LoRA](docs/lora-deep-read.html) for Brief. For Deep, [Rollback](docs/rollback-deep-read.html) reconstructs the search, equations, training system, experiments, and appendices A–G in 16 connected chapters. Readings keep figures and evidence beside the explanation, with understanding checks where they help.
 
 Both depths default to a researcher with relevant field foundations who is new to this paper. Adjust prerequisite bridges to the stated background; full beginner scaffolding is for a requested or clearly indicated beginner audience. Use examples, illustrations and optional `paper-lab` experiments where they clarify the argument, without a fixed teaching sequence. Before delivery check essential explanation gaps and redundant background; tutorials receive a whole-document and recommended-route walkthrough. See [reader calibration](references/learner-experience.md).
 
 Readings stand on their own: definitions, worked examples, experiment settings and conclusions are explained in the document, without requiring the reader to reopen the paper. Sources are collected at the end; optional body citations stay within the page. Production records stay in audit files. When sharing is requested, verify the hosted URL and provide any necessary runnable downloads. See [independent reading and sharing](references/standalone-delivery.md) and the [2026-11-03 rules review](docs/skill-rules-review-20261103.html).
-
-### Standalone tutorial
-
-[How delivered driving data becomes model learning](https://xiaofengshi.github.io/paper-reading-skill/driving-data-learning.html) is a Chinese introduction for data engineers, with nine original explanatory graphics, three interactive experiments and runnable code. It explains the subject independently and collects sources at the end. [Download the offline lab bundle](https://xiaofengshi.github.io/paper-reading-skill/downloads/driving-data-learning-labs.zip) · [Tutorial source](guides/driving-data-learning/) · [Content and sharing review](docs/driving-data-learning-review-20261103.html).
 
 <!-- readings-index:start -->
 - **Attention Is All You Need** · English · Brief Reading · `Architecture` — Follow encoder and decoder tokens through attention, compute the key equation, then read translation tests, ablations, and parsing transfer. Based on [arXiv:1706.03762](https://arxiv.org/abs/1706.03762). [Open the reading →](https://xiaofengshi.github.io/paper-reading-skill/attention-is-all-you-need-deep-read.html)
@@ -65,10 +61,14 @@ Readings stand on their own: definitions, worked examples, experiment settings a
 - **同一个模型，换个 harness 贵一倍：HarnessTax 用 11,887 次运行拆出编码智能体的成本税** · 中文 · Deep Reading · ZCode · `Agent` `Eval` — Rebuild HarnessTax's measurement of the coding-agent "harness tax": one fixed price list, paired sign-flip tests and the similarity rule behind a median 1.33x (up to 5.1x) cost gap at similar success rates. Split each cost gap into turns times cost per turn, trace the prefix, accumulated-context and output shares with the quadratic re-send model, and recheck refusal handling, request-size crashes and compaction thresholds against Tables 2, 13, 27 and 34. Based on [arXiv:2612.05657](https://arxiv.org/abs/2612.05657). [Open the reading →](https://xiaofengshi.github.io/paper-reading-skill/harnesstax-deep-read.html)
 - **学会往哪里看：ParaOmniAgent 的主动取媒体、并行子智能体与联合策略优化** · 中文 · Deep Reading · ZCode · `Agent` `Multimodal` `RL` — Rebuild ParaOmniAgent's Thought-Act-Observe loop, its three media tools with sampling-rate and resolution knobs, and parallel sub-agent delegation. Price each tool call from the system prompt, recompute the length bonus and group advantages behind JMS-GSPO, and recheck the headline gains, token savings and ablations against Table 1, including four places where Figure 1 and Table 1 disagree on labels. Based on [arXiv:2612.10424](https://arxiv.org/abs/2612.10424). [Open the reading →](https://xiaofengshi.github.io/paper-reading-skill/paraomniagent-deep-read.html)
 
-There are **50** published readings so far — [browse the full gallery →](https://xiaofengshi.github.io/paper-reading-skill/#readings)
+There are **50** published readings so far — [browse the full gallery →](https://xiaofengshi.github.io/paper-reading-skill/readings.html)
 <!-- readings-index:end -->
 
 The 11 readings covered by the reconstruction record, including LoRA and ResNet, were rebuilt against the updated skill on 2026-10-27. See the [reconstruction and verification record](docs/examples-rebuild-20261027.html) for source versions, worked examples, corrected claims, and validation limits.
+
+## Standalone tutorial
+
+[How delivered driving data becomes model learning](https://xiaofengshi.github.io/paper-reading-skill/driving-data-learning.html) is a Chinese introduction for data engineers, with nine original explanatory graphics, three interactive experiments and runnable code. It explains the subject independently and collects sources at the end. [Download the offline lab bundle](https://xiaofengshi.github.io/paper-reading-skill/downloads/driving-data-learning-labs.zip) · [Tutorial source](guides/driving-data-learning/) · [Content and sharing review](docs/driving-data-learning-review-20261103.html).
 
 ## What you get
 
@@ -188,7 +188,7 @@ Different checks support different claims:
 | AI-assisted source checks | Trace an explanation's equations, figures, numbers, and claims to an identified paper version; record discrepancies and missing coverage. | Report what was checked and what remains uncertain. These checks are not experimental reproduction or independent human review. |
 | Independent reader evaluation | The [reader tasks](evals/reader-tasks.md) provide questions and answer keys for a future evaluation. | No independent reader study has been reported. Answer disclosures and AI answers are not evidence of measured human learning. |
 
-The gallery covers architecture, parameter-efficient adaptation, technical reports, domain fine-tuning, engineering benchmarks, document knowledge internalization, and agent harnesses. Theory and surveys remain outside the current example set. LoRA's small matrix and parameter-count exercises are labeled teaching examples, separate from the paper's reported experiments. The project has not established that its format improves comprehension over other reading methods.
+The gallery covers architecture, parameter-efficient adaptation, technical reports, domain fine-tuning, engineering benchmarks, document knowledge internalization, agent harnesses, and surveys such as [Trustworthy RSI](docs/trustworthy-rsi-survey-deep-read.html). LoRA's small matrix and parameter-count exercises are labeled teaching examples, separate from the paper's reported experiments. The project has not established that its format improves comprehension over other reading methods.
 
 [Archify](https://github.com/tt-a1i/archify) is an optional presentation tool for interactive structure diagrams. Scientific fidelity still depends on reading and checking the source paper.
 
@@ -196,7 +196,7 @@ Questions, bug reports, and examples from other paper types are welcome in [GitH
 
 ## Maintainer notes
 
-This README is the English source for the default [project website](https://xiaofengshi.github.io/paper-reading-skill/); [README.zh-CN.md](README.zh-CN.md) is the source for the [Chinese page](https://xiaofengshi.github.io/paper-reading-skill/zh.html). Run `npm ci` and `npm run build:docs` after editing either language, and commit generated HTML and CSS together with their sources. The site generator is [scripts/build-docs.cjs](scripts/build-docs.cjs); the homepage uses BoardUI components rendered at build time, with layout in [styles/site.css](styles/site.css). See [website maintenance](CONTRIBUTING.md#3-register-the-reading) for the source and runtime boundaries.
+This README supplies the English [project homepage](https://xiaofengshi.github.io/paper-reading-skill/) and [reading catalogue](https://xiaofengshi.github.io/paper-reading-skill/readings.html). [README.zh-CN.md](README.zh-CN.md) supplies the [Chinese homepage](https://xiaofengshi.github.io/paper-reading-skill/zh.html) and [reading catalogue](https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html). Run `npm ci` and `npm run build:docs` after editing either language, and commit generated HTML and CSS together with their sources. The site generator is [scripts/build-docs.cjs](scripts/build-docs.cjs). It renders BoardUI components at build time and uses [styles/site.css](styles/site.css) for layout. See [website maintenance](CONTRIBUTING.md#3-register-the-reading) for the source and runtime boundaries.
 
 ## Author & Related Work
 

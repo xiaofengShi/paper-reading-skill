@@ -4,13 +4,22 @@ const path = require('node:path');
 const test = require('node:test');
 
 const docs = path.resolve(__dirname, '../docs');
+const site = 'https://xiaofengshi.github.io/paper-reading-skill/';
+const localizedPages = [
+  { home: 'index.html', homeRoute: './', gallery: 'readings.html', other: 'readings-zh.html', lang: 'en', method: 'The reading method', install: 'Get started' },
+  { home: 'zh.html', homeRoute: 'zh.html', gallery: 'readings-zh.html', other: 'readings.html', lang: 'zh-CN', method: '论文阅读方法', install: '开始使用' },
+];
 
-test('both homepages default to newest-first readings without topic headings', () => {
+test('both catalogues default to newest-first readings without topic headings', () => {
   const readings = JSON.parse(fs.readFileSync(path.resolve(docs, '../readings.json'), 'utf8')).readings;
   const expected = readings.map((reading, index) => ({ ...reading, index }))
     .sort((a, b) => b.date.localeCompare(a.date) || b.index - a.index)
     .map(reading => `${reading.slug}-deep-read.html`);
-  for (const file of ['index.html', 'zh.html']) {
+  const examples = fs.readdirSync(path.resolve(docs, '../examples'))
+    .filter(name => name.endsWith('-deep-read.md'))
+    .map(name => name.replace(/\.md$/, '.html'));
+  assert.deepEqual([...expected].sort(), examples.sort(), 'every example appears once in the catalogue');
+  for (const { gallery: file } of localizedPages) {
     const html = fs.readFileSync(path.join(docs, file), 'utf8');
     const links = [...html.matchAll(/<li data-reading-lang="[^"]+"[^>]*>[\s\S]*?<strong><a href="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(links, expected, `${file} must use dates across all topics, including without JavaScript`);
@@ -20,31 +29,22 @@ test('both homepages default to newest-first readings without topic headings', (
   }
 });
 
-test('the homepages offer a first-paper path, every published reading, and working local links', () => {
-  for (const [file, lang, switchTarget, phrase, method, install] of [
-    ['index.html', 'en', 'zh.html', 'Explore complete readings', 'The reading method', 'Get started'],
-    ['zh.html', 'zh-CN', './', '阅读完整样例', '论文阅读方法', '开始使用'],
-  ]) {
+test('the homepages link to their catalogues and retain the first-paper path', () => {
+  for (const { home: file, gallery, lang, method, install } of localizedPages) {
     const html = fs.readFileSync(path.join(docs, file), 'utf8');
     assert.match(html, new RegExp(`<html lang="${lang}">`));
-    assert.ok(html.includes(phrase));
     assert.ok(html.includes(`<h2>${method}</h2>`));
     assert.ok(html.includes(`<h2>${install}</h2>`));
     assert.ok(html.includes('href="#start"'));
-    assert.ok(html.includes('href="#readings"'));
     assert.ok(html.includes('id="method"'));
     assert.ok(html.includes('id="get-started"'));
-    assert.ok(html.indexOf('id="start"') < html.indexOf('id="readings"'));
+    const legacyEntry = html.match(/id="readings">([^]*?)<\/div>/)?.[1];
+    assert.ok(legacyEntry?.includes(`href="${gallery}"`));
+    assert.doesNotMatch(html, /id="reading-list"|data-reading-lang|driving-data-learning\.html/);
     assert.ok(html.includes('2106.09685v2'));
     assert.ok(html.includes('paper-readings/lora/reading.html'));
-    assert.ok(html.includes('data-filter="zh-CN"'));
     assert.match(html, /<button[^>]*class="[^"]*\bcopy-code\b[^"]*"[^>]*hidden/);
     assert.ok(html.includes('src="site.js"'));
-    assert.ok(html.includes(`href="${switchTarget}"`));
-    assert.ok(html.includes('href="#readings"'));
-    for (const name of fs.readdirSync(path.resolve(docs, '../examples')).filter(name => name.endsWith('-deep-read.md'))) {
-      assert.ok(html.includes(name.replace(/\.md$/, '.html')), `${file} is missing ${name}`);
-    }
     assert.ok(html.includes('src="assets/logo.svg"'));
     assert.ok(html.includes('href="#start"'));
     assert.doesNotMatch(html, /<li><strong>[^<]*[.。]<\/strong>/);
@@ -59,13 +59,40 @@ test('the homepages offer a first-paper path, every published reading, and worki
     assert.ok(html.includes('rel="canonical"'));
     assert.ok(html.includes('hreflang="zh-CN"'));
     assert.ok(html.includes('hreflang="en"'));
+  }
+});
+
+test('the catalogues are independently addressable, switch language, and include the tutorial', () => {
+  const sitemap = fs.readFileSync(path.join(docs, 'sitemap.xml'), 'utf8');
+  for (const { gallery, homeRoute, other, lang } of localizedPages) {
+    const html = fs.readFileSync(path.join(docs, gallery), 'utf8');
+    assert.ok(html.includes(`<html lang="${lang}">`));
+    assert.ok(html.includes(`rel="canonical" href="${site}${gallery}"`));
+    assert.ok(html.includes(`href="${site}${other}"`));
+    assert.ok(html.includes(`class="lang" href="${other}"`));
+    assert.ok(html.includes(`href="${homeRoute}#start"`));
+    assert.ok(html.includes('href="driving-data-learning.html"'));
+    assert.ok(html.includes('href="downloads/driving-data-learning-labs.zip"'));
+    assert.ok(html.includes('data-filter="zh-CN"'));
+    assert.ok(html.includes('<script src="site.js" defer>'));
+    assert.doesNotMatch(html, /id="get-started"|class="copy-block"/);
+    assert.ok(sitemap.includes(`<loc>${site}${gallery}</loc>`));
+  }
+});
+
+test('both homepages and catalogues have working local document links and anchors', () => {
+  for (const file of localizedPages.flatMap(({ home, gallery }) => [home, gallery])) {
+    const html = fs.readFileSync(path.join(docs, file), 'utf8');
     assert.doesNotMatch(html, /(?:href|src)="docs\//);
-    for (const [, target] of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
-      if (/^(?:https?:|mailto:)/.test(target) || target === './') continue;
-      assert.ok(fs.existsSync(path.join(docs, target)), `${file} points to missing ${target}`);
-    }
-    for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) {
-      assert.ok(html.includes(`id="${anchor}"`), `${file} is missing ${anchor}`);
+    for (const [, target] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (/^(?:https?:|mailto:)/.test(target)) continue;
+      const [relative, anchor] = target.split('#');
+      const destination = path.join(docs, relative === './' ? 'index.html' : relative || file);
+      assert.ok(fs.existsSync(destination), `${file} points to missing ${target}`);
+      if (anchor) {
+        const linked = destination === path.join(docs, file) ? html : fs.readFileSync(destination, 'utf8');
+        assert.ok(linked.includes(`id="${anchor}"`), `${file} points to missing ${target}`);
+      }
     }
   }
   assert.ok(fs.existsSync(path.join(docs, 'assets/atlas-preview.png')));

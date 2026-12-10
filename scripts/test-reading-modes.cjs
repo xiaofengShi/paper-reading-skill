@@ -57,9 +57,9 @@ test('invalid or duplicate mode metadata fails without replacing an existing out
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('each gallery entry declares the same mode in its audit source, HTML, and both homepages', () => {
+test('each gallery entry declares the same mode in its audit source, HTML, and both catalogues', () => {
   const { readings } = JSON.parse(fs.readFileSync(path.join(root, 'readings.json'), 'utf8'));
-  const galleries = ['index.html', 'zh.html'].map(name => {
+  const galleries = ['readings.html', 'readings-zh.html'].map(name => {
     const html = fs.readFileSync(path.join(root, 'docs', name), 'utf8');
     const items = html.match(/<li[^>]*data-reading-lang="[^"]+"[^>]*data-reading-mode="[^"]+"[^>]*>[\s\S]*?<\/li>/g) || [];
     assert.equal(items.length, readings.length, name);
@@ -71,6 +71,8 @@ test('each gallery entry declares the same mode in its audit source, HTML, and b
     assert.equal(parseReadingHeader(source).mode, reading.mode, reading.slug);
     const html = fs.readFileSync(path.join(root, 'docs', `${reading.slug}-deep-read.html`), 'utf8');
     assert.ok(html.includes(`<meta name="paper-reading-mode" content="${reading.mode}">`), reading.slug);
+    const catalogue = reading.lang === 'en' ? 'readings.html' : 'readings-zh.html';
+    assert.ok(html.includes(`class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/${catalogue}"`), reading.slug);
     for (const gallery of galleries) {
       const item = gallery.find(item => item.includes(`href="${reading.slug}-deep-read.html"`));
       assert.ok(item, reading.slug);

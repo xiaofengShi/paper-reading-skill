@@ -218,9 +218,9 @@ const reading = renderReadingMarkdown(Marked, prepared, {
 const { heroMap, sections, title, visualCount } = reading;
 const body = auditHtml(reading.body, { context: 'reading', imageData });
 const nav = sections.map(s => `<a href="#${s.id}">${escapeMarkdownText(s.heading, esc)}</a>`).join('');
-const GALLERY_URL = 'https://xiaofengshi.github.io/paper-reading-skill/';
-const galleryLabel = lang === 'zh-CN' ? '深读画廊' : 'Gallery';
-const galleryAllLabel = lang === 'zh-CN' ? '全部深读画廊' : 'All readings';
+const GALLERY_URL = `https://xiaofengshi.github.io/paper-reading-skill/${lang === 'zh-CN' ? 'readings-zh.html' : 'readings.html'}`;
+const galleryLabel = lang === 'zh-CN' ? '阅读目录' : 'Gallery';
+const galleryAllLabel = lang === 'zh-CN' ? '全部阅读' : 'All readings';
 const heroVisual = heroMap ? `<div class="hero-map"><p class="hero-map-title">${t.wholeMap} <span>01 — ${String(heroMap.items.length).padStart(2, '0')}</span></p><ol>${heroMap.items.map(x => `<li><span class="hero-map-index">${esc(x.number)}</span><div><div class="hero-map-heading"><strong>${esc(x.label)}</strong>${x.signal ? `<b>${esc(x.signal)}</b>` : ''}</div><p>${esc(x.text)}</p>${sourceBadge(x.source)}</div></li>`).join('')}</ol>${heroMap.outcome ? `<div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>${esc(heroMap.outcome)}</strong>${heroMap.outcomeSource ? sourceBadge(heroMap.outcomeSource) : ''}</div></div>` : ''}</div>` : '';
 const readerGuide = `${heroMap?.reader ? `<p class="hero-reader"><strong>${t.reader}</strong> · ${esc(heroMap.reader)}</p>` : ''}${heroMap?.goals ? `<div class="hero-goals"><p>${t.goals}</p><ul>${heroMap.goals.map(goal => `<li>${esc(goal)}</li>`).join('')}</ul></div>` : ''}`;
 // The estimate covers the prose a reader sees, plus a fixed allowance per visual, formula and table.

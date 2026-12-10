@@ -1,7 +1,7 @@
 // readings.json is the single source of truth for the published readings.
 // This script regenerates the capped reading list inside README.md and
 // README.zh-CN.md between the readings-index markers, and validates every
-// entry against examples/ and docs/. The full gallery lives on the homepage,
+// entry against examples/ and docs/. The full gallery lives in the reading catalogue,
 // which scripts/build-docs.cjs renders from the same JSON.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -62,9 +62,9 @@ function block(readings, lang) {
   const bullets = pick.map(lang === 'en' ? bulletEn : bulletZh).join('\n');
   const total = readings.length;
   if (lang === 'en') {
-    return [START, bullets, '', `There are **${total}** published readings so far — [browse the full gallery →](${site}#readings)`, END].join('\n');
+    return [START, bullets, '', `There are **${total}** published readings so far — [browse the full gallery →](${site}readings.html)`, END].join('\n');
   }
-  return [START, bullets, '', `目前已发布 **${total}** 篇阅读文档——[浏览完整画廊 →](${site}zh.html#readings)`, END].join('\n');
+  return [START, bullets, '', `目前已发布 **${total}** 篇阅读文档——[浏览完整画廊 →](${site}readings-zh.html)`, END].join('\n');
 }
 
 function rewrite(file, blockText) {
