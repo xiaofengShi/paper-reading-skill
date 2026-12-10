@@ -799,6 +799,22 @@
    ],
    "summaryEn": "Rebuild Anthropic's catalogue of harness anti-patterns on its toy support-desk benchmark: a verification ritual (+23%), a reviewer on every tool call (+89%), mandatory delegation (+55%) and an effort booster (+11%) each raise cost per ticket. The ritual brought no performance gain and per-call review no accuracy gain. The other two comparisons report cost. With a 6,000-token countdown the agent completed 37 of 90 late-shift tickets, versus 90 of 90 with 40,000 tokens. Turn each figure into worked arithmetic (multipliers from bar values, the reviewer's unit price, budget coverage under a countdown, Wilson and rule-of-three bounds, and the unknown sample size behind a 0.8-point accuracy gain). Compare the audit's roughly 23% per-ticket cost saving, averaged across eight separate tests, with HarnessTax's cost accounting.",
    "summaryZh": "拆解 Anthropic 对 harness 反模式的量化：在玩具客服基准上，验证仪式（+23%）、逐调用评审（+89%）、强制委派（+55%）与强调词（+11%）各自抬高单张工单成本。验证仪式未提升性能，逐调用评审未提高准确率，另外两项只报告成本。6,000 token 倒计时下，末段工单解决 37/90，40,000 token 组解决 90/90。把每张图写成可复算的算术——柱值复算倍数、评审单价、倒计时下的预算覆盖、Wilson 区间与三分律、图 10 未披露的样本量——并与 HarnessTax 的成本拆账对照，读审计在八项独立测量上平均约 23% 的成本降幅。"
+  },
+  {
+   "slug": "claude-fermat-1000-agent-run",
+   "title": "Claude｜1,000 个 agent、28.7 小时、零次拦截：复现费马大定理的形式化证明",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Anthropic formalized a proof of Fermat's Last Theorem in Lean with 1,000 agents on an early Fable 5.2, without the domain platform or a researcher steering. Each agent ran in a network-less sandbox with a shell, an editor, Lean and Mathlib, a Git branch and one shared Postgres; the lead invented coordination by creating five tables in ten minutes. The run took 28.7 hours, about a third of the prior output tokens and a seventh of its Lean lines, with zero interceptions over a million tool calls. The page rebuilds the crew arithmetic, the 30-hour budget, the interception bound, the table read/write shares and the throughput implied by the token ratio.",
+   "summaryZh": "Anthropic 用早期版 Fable 5.2 跑了 1,000 个智能体，在 Lean 里形式化了费马大定理，既没有领域专用平台，也没有研究员引导。每个智能体一个无网络沙箱，只有 shell、编辑器、Lean 与 Mathlib、Git 分支和一个共享 Postgres；协调方式是 lead 前十分钟自建五张表。全程 28.7 小时，输出 token 约为上一版三分之一、证明长度约为七分之一，百万次工具调用零拦截。本页复算队伍分派、30 小时预算余量、零拦截的置信上界、五张表的读写份额与 token 比值对应的吞吐。"
   }
  ]
 }
