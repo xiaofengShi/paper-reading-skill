@@ -783,6 +783,22 @@
    ],
    "summaryEn": "Rebuild HarnessTax's measurement of the coding-agent \"harness tax\": one fixed price list, paired sign-flip tests and the similarity rule behind a median 1.33x (up to 5.1x) cost gap at similar success rates. Split each cost gap into turns times cost per turn, trace the prefix, accumulated-context and output shares with the quadratic re-send model, and recheck refusal handling, request-size crashes and compaction thresholds against Tables 2, 13, 27 and 34.",
    "summaryZh": "拆解 HarnessTax 对编码智能体「harness 税」的测量：统一价目表、配对 sign-flip 检验与相似判定，得到成功率相似时中位 1.33 倍、最高 5.1 倍的成本差。把成本差拆成轮数乘每轮成本，用平方重发模型追踪前缀、累计上下文与输出的份额，并用表 2、13、27、34 核对拒绝处理、请求大小与压缩阈值的结果。"
+  },
+  {
+   "slug": "claude-unhobbling-agent-harnesses",
+   "title": "Claude｜别再给模型添堵：Unhobbling agent harnesses 把 harness 反模式的代价逐个量了出来",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Rebuild Anthropic's catalogue of harness anti-patterns on its toy support-desk benchmark: a verification ritual (+23%), a reviewer on every tool call (+89%), mandatory delegation (+55%) and an effort booster (+11%) each raise cost per ticket, with the article reporting no performance gain for rituals and per-call review, and a 6,000-token budget with a visible countdown resolves only 37 of 90 late-shift tickets. Turn each figure into worked arithmetic (multipliers from bar values, the reviewer's unit price, budget coverage under a countdown, Wilson and rule-of-three bounds, the sample size behind a 0.8-point gain) and read the two audit commands' 23% saving against HarnessTax's cost accounting.",
+   "summaryZh": "拆解 Anthropic 对 harness 反模式的量化：在玩具客服基准上，验证仪式（+23%）、逐调用评审（+89%）、强制委派（+55%）与强调词（+11%）各自抬高单张工单成本，其中仪式与评审明说没有性能提升；6,000 token 预算配倒计时只解决 90 张后期工单中的 37 张。把每张图写成可复算的算术——柱值复算倍数、评审单价、倒计时下的预算覆盖、Wilson 区间与三分律、0.8 个点背后的样本量——并与 HarnessTax 的成本拆账对照，读两条审计命令约 23% 的降幅。"
   }
  ]
 }
