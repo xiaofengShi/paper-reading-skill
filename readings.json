@@ -815,6 +815,23 @@
    ],
    "summaryEn": "Anthropic formalized a proof of Fermat's Last Theorem in Lean with 1,000 agents on an early Fable 5.2, without the domain platform or a researcher steering. Each agent ran in a network-less sandbox with a shell, an editor, Lean and Mathlib, a Git branch and one shared Postgres; the lead invented coordination by creating five tables in ten minutes. The run took 28.7 hours, about a third of the prior output tokens and a seventh of its Lean lines, with zero interceptions over a million tool calls. The page rebuilds the crew arithmetic, the 30-hour budget, the interception bound, the table read/write shares and the throughput implied by the token ratio.",
    "summaryZh": "Anthropic 用早期版 Fable 5.2 跑了 1,000 个智能体，在 Lean 里形式化了费马大定理，既没有领域专用平台，也没有研究员引导。每个智能体一个无网络沙箱，只有 shell、编辑器、Lean 与 Mathlib、Git 分支和一个共享 Postgres；协调方式是 lead 前十分钟自建五张表。全程 28.7 小时，输出 token 约为上一版三分之一、证明长度约为七分之一，百万次工具调用零拦截。本页复算队伍分派、30 小时预算余量、零拦截的置信上界、五张表的读写份额与 token 比值对应的吞吐。"
+  },
+  {
+   "slug": "claude-chaos-loop",
+   "title": "Claude｜混沌回路：连跑两周的压测回路，20 亿次请求只出 60 个服务端错误",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/chaos-loop-claude-docs-launch/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Eval",
+    "Claude"
+   ],
+   "summaryEn": "Before launching Claude Docs, Anthropic had an agent read the service's own telemetry and fix faults in a continuous loop for two weeks. Across 2 billion requests the service returned 60 server errors, 629 deployments shipped with no rollbacks, and per-pod memory fell from 3 GB to 180 MB, cutting the pod estimate from over 500 to about 50. The page reconstructs the arithmetic: error density per 100 million requests, document-creation rates, the fixed-versus-variable pod split, the rehearsal hit rate, and the author's discount chain for a roughly $125k run, which does not reproduce the quoted small-team range.",
+   "summaryZh": "Claude Docs 上线前，Anthropic 让智能体盯着服务遥测跑了两周混沌回路。20 亿次请求里只出 60 个服务端错误，629 次部署零回滚，单 pod 内存从 3 GB 降到 180 MB，pod 估算从 500 多个降到约 50 个。本页复算这些数字：每亿次请求的错误密度、文档创建速率、pod 数里固定开销与可变部分的分解、预演命中率的分母，以及作者对约 12.5 万美元成本给出的折扣链——这条链乘不出他给小团队的三千到一万美元区间。"
   }
  ]
 }
