@@ -1072,6 +1072,22 @@
    ],
    "summaryEn": "After a PR is open, the Claude Code team hands the follow-up to /ship: it watches CI, fixes what breaks, responds to review, pushes at most three times per issue, and stops once the change lands. The guide then covers turning repeated comments into review rules (a pattern needs two PRs), configuring approval policies where seats and named reviewers are two spellings of the same count, and a four-step path from observe to enforce. The page turns each threshold into arithmetic and marks every parameter the article does not give.",
    "summaryZh": "PR 开出来之后，Claude Code 团队把跟进交给 /ship：盯 CI、修坏掉的检查、回应评审、同一问题最多推三次、改动落地就停。手册还讲了怎么把重复出现的意见写成评审规则（一个模式至少在两个 PR 上重复）、怎么配审批策略（数字席位与名单席位是同一个数的两种写法），以及从观察走到强制的四步。本页把每个阈值都算成过程，原文没给的参数逐一标明。"
+  },
+  {
+   "slug": "claude-eval-hillclimb-method",
+   "title": "Claude｜不让评测骗过自己：四条评测标准、一套回退规则与两个案例",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/automating-eval-design-and-hillclimbing/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Eval",
+    "Claude"
+   ],
+   "summaryEn": "How Anthropic designs evals and then lets Claude climb them: four criteria for a good eval, a rule for when a model may be retired from one, and two worked cases. A cost case walks accuracy against price per vote from 74.4% at 4.6 cents to 98.9% at one cent; a skill case climbs 66.1% to 87.9% over 24 rounds and then checks whether the gain survives a held-out set, where the interval still spans zero. The page rebuilds the counts behind each percentage and shows where a 20-point gain is and is not distinguishable from noise.",
+   "summaryZh": "Anthropic 怎么设计评测、再让 Claude 沿着评测往上爬：好评测的四条标准、什么时候可以把模型从评测里退役的规则，以及两个案例。成本案例从 74.4%、4.6 美分/票一路走到 98.9%、1 美分；技能案例在 24 轮里从 66.1% 爬到 87.9%，再到留出集上检验这个增益是否站得住——区间仍然跨零。本页把每个百分比背后的计数还原出来，说明 20 个点的提升在哪里分得清、哪里分不清。"
   }
  ]
 }
