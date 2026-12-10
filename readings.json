@@ -1104,6 +1104,22 @@
    ],
    "summaryEn": "A mod is a hook into Claude Code's own loop: the host emits events, a middleware chain passes them through mod code that may observe, rewrite or deny, and the result goes back to the terminal. The page walks the anatomy — event chain, host-managed state, and three worked examples (a status line, a context meter, a token counter) — and rebuilds the arithmetic behind each: 36,100 tokens in a 200,000 window, a 134,400-token turn at 67%, a 60-column threshold against an 80-column layout, and nine files totalling 1.1 MB. Where the article gives only a screenshot, the page says so.",
    "summaryZh": "mod 是插进 Claude Code 自己回路里的钩子：宿主发出事件，中间件链把事件交给 mod 代码，代码可以观察、改写或拒绝，结果再回给终端。本页拆开这套结构——事件链、宿主托管的状态、三个可复算的实例（状态行、上下文计量、token 计数），并把每个数算成过程：20 万窗口里的 36,100 token、134,400 token 的 67%、60 列门槛对 80 列版式、九个文件共 1.1 MB。原文只给截图的地方，本页会说明。"
+  },
+  {
+   "slug": "claude-opus55-playbook",
+   "title": "Claude｜别再写「仔细思考」：Opus 5.5 长任务手册里的完成线、停靠规则与验收顺序",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-5/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "A playbook for working with a model that thinks longer and runs further: the user's job moves from issuing steps to defining a finish line, pre-setting stopping points, and reviewing the result. The page walks the practices — delete \"think carefully\" instructions, state the goal plus constraints, keep a TASKS file, split work across subagents, read the \"what do you need from me\" section before the summary — and turns the structural parts into light formal notation. The article reports no benchmarks; the page says so and marks every parameter as its own.",
+   "summaryZh": "这是一份与「想得更久、跑得更远」的模型协作的手册：使用者的角色从逐步发指令变成定义完成线、预设停靠点、验收结果。本页把具体做法逐条拆开——删掉「仔细思考」、说目标加约束、把任务清单落盘、用子代理分派、先读「需要你什么」再读总结——并把结构性的部分写成轻量形式化。原文没有任何基准数据，本页如实说明，参数逐处标明自设。"
   }
  ]
 }
