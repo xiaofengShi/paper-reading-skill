@@ -767,6 +767,22 @@
    ],
    "summaryEn": "Rebuild ParaOmniAgent's Thought-Act-Observe loop, its three media tools with sampling-rate and resolution knobs, and parallel sub-agent delegation. Price each tool call from the system prompt, recompute the length bonus and group advantages behind JMS-GSPO, and recheck the headline gains, token savings and ablations against Table 1, including four places where Figure 1 and Table 1 disagree on labels.",
    "summaryZh": "拆解 ParaOmniAgent 的思考、行动、观察循环，带采样率与分辨率旋钮的三种取媒体工具，以及并行的子智能体委派。按系统提示词给每次调用算 token 账，复算 JMS-GSPO 背后的长度奖励与组内优势，并用表 1 核对头条增益、token 节省与消融，包括图 1 与表 1 对不上的四处标签。"
+  },
+  {
+   "slug": "harnesstax",
+   "title": "同一个模型，换个 harness 贵一倍：HarnessTax 用 11,887 次运行拆出编码智能体的成本税",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "arxiv": "2612.05657",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Eval"
+   ],
+   "summaryEn": "Rebuild HarnessTax's measurement of the coding-agent \"harness tax\": one fixed price list, paired sign-flip tests and the similarity rule behind a median 1.33x (up to 5.1x) cost gap at similar success rates. Split each cost gap into turns times cost per turn, trace the prefix, accumulated-context and output shares with the quadratic re-send model, and recheck refusal handling, request-size crashes and compaction thresholds against Tables 2, 13, 27 and 34.",
+   "summaryZh": "拆解 HarnessTax 对编码智能体「harness 税」的测量：统一价目表、配对 sign-flip 检验与相似判定，得到成功率相似时中位 1.33 倍、最高 5.1 倍的成本差。把成本差拆成轮数乘每轮成本，用平方重发模型追踪前缀、累计上下文与输出的份额，并用表 2、13、27、34 核对拒绝处理、请求大小与压缩阈值的结果。"
   }
  ]
 }
