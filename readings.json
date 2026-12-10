@@ -832,6 +832,22 @@
    ],
    "summaryEn": "Before launching Claude Docs, Anthropic had an agent read the service's own telemetry and fix faults in a continuous loop for two weeks. Across 2 billion requests the service returned 60 server errors, 629 deployments shipped with no rollbacks, and per-pod memory fell from 3 GB to 180 MB, cutting the pod estimate from over 500 to about 50. The page reconstructs the arithmetic: error density per 100 million requests, document-creation rates, the fixed-versus-variable pod split, the rehearsal hit rate, and the author's discount chain for a roughly $125k run, which does not reproduce the quoted small-team range.",
    "summaryZh": "Claude Docs 上线前，Anthropic 让智能体盯着服务遥测跑了两周混沌回路。20 亿次请求里只出 60 个服务端错误，629 次部署零回滚，单 pod 内存从 3 GB 降到 180 MB，pod 估算从 500 多个降到约 50 个。本页复算这些数字：每亿次请求的错误密度、文档创建速率、pod 数里固定开销与可变部分的分解、预演命中率的分母，以及作者对约 12.5 万美元成本给出的折扣链——这条链乘不出他给小团队的三千到一万美元区间。"
+  },
+  {
+   "slug": "claude-task-cost-opus-5-5",
+   "title": "Claude｜在 Opus 5.5 上跑一个任务要花多少钱：轮次、缓存与 effort 的成本账",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/what-a-task-costs-on-opus-5-5/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Anthropic itemized what one agentic coding task costs on Opus 5.5, pricing input, cache reads and writes, output and thinking from the list rates. A 40-round session growing from 20K to 120K context spends about 2.8M input tokens, mostly cache reads at a twentieth of the input price; a 90% hit rate leaves input at about 14.5% of the uncached bill, and 60K output equals six million cache reads. The page turns each receipt into worked arithmetic: the weighted input price, the cache-hit lever, the five-to-one output ratio, compaction payback and the multiplication rule behind the headline 25%.",
+   "summaryZh": "Anthropic 把 Opus 5.5 上跑一个编码任务的钱逐项拆开：输入、缓存读写、输出与思考 token，全按 API 牌价计。一次 40 轮、上下文从 2 万涨到 12 万的会话花掉约 280 万输入 token，绝大部分是单价只有二十分之一的缓存读；命中率 90% 时输入成本约为全价的 14.5%，6 万输出 token 等价于 600 万缓存读。本页把每张收据算成过程：加权输入价、命中率杠杆、输出与输入的五倍关系、压缩回本周期，以及「先降 18% 再降 9%」为何约等于 25%。"
   }
  ]
 }
