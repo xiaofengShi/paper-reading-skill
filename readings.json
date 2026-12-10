@@ -880,6 +880,22 @@
    ],
    "summaryEn": "Anthropic compares its four generally available Claude models and argues that choosing by price per million tokens is the wrong unit: the right one is cost per finished task. Prices run 0.10/0.50 for Haiku through 4/20 for Opus to 8/40 for Fable, effort levels move capability more cheaply than model tiers do, and a mix of small and large models only pays if it beats every single-model point. The page turns the tiers into worked arithmetic: per-task cost from tokens and retries, the two-price Haiku cliff above 100K, and where a cheaper model that needs a second pass loses to a dearer one that finishes first.",
    "summaryZh": "Anthropic 比较四档通用 Claude 模型，主张选型的单位不该是每百万 token 的标价，而是每完成一件任务的成本。价格从 Haiku 的 0.10/0.50 一路到 Opus 的 4/20、Fable 的 8/40；调 effort 比换模型更便宜地换能力；大小模型混用只有在跑赢所有单模型点时才值得。本页把档位算成过程：由 token 与重试次数推每任务成本、Haiku 超过 10 万 token 的跳档、以及「便宜模型多跑一轮」何时输给「贵模型一次做对」。"
+  },
+  {
+   "slug": "claude-cloud-sessions-field-guide",
+   "title": "Claude｜云上的 Claude Code：每任务一台 VM，三个任务 87 秒内全部结束",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/claude-code-in-the-cloud/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Anthropic's field guide to Claude Code cloud sessions: every task gets its own VM and branch, GitHub tokens stay outside the machine, and sessions start from a browser, phone, desktop, terminal, Slack or a routine. Four real sessions on a small repository show three tasks finishing 61, 65 and 72 seconds after start, all done 87 seconds in; the page rebuilds that timeline and the 2.28x speedup against serial execution, then walks the isolation model, the three timeout tiers (2, 10, 30 minutes), the environment cache, the permission matrix and the failure modes that only appear once the work leaves the laptop.",
+   "summaryZh": "这篇文章是 Anthropic 对 Claude Code 云会话的实地指南：每个任务一台虚拟机与一条分支，GitHub 令牌留在机器之外，入口有浏览器、手机、桌面、终端、Slack 与 routine。作者在小仓库上跑了四次真实会话，三个任务分别在启动后 61、65、72 秒完成、87 秒全部结束；本页重建这条时间线与相对串行的 2.28 倍，并逐段拆隔离模型、三段超时（2、10、30 分钟）、环境缓存、权限矩阵，以及只有离开笔记本才会出现的失败模式。"
   }
  ]
 }
