@@ -960,6 +960,22 @@
    ],
    "summaryEn": "About 90 percent of Claude Code's code is written and reviewed by Claude, and the team's lever for parallelism is verification: the better a change can be checked by machine, the more agents can run at once, from one or two to dozens or hundreds. The article walks the verification stack — end-to-end, property and differential tests, a 39-item checklist with 3 to 10 triggers per diff, one reviewer over multiple rounds, cheap checks before expensive ones — and claims up to 10 points of task success. The page turns each rule into arithmetic, including the expected cost of check ordering and the sample size a differential test needs.",
    "summaryZh": "Claude Code 约九成的代码由 Claude 写、也由 Claude 评审；团队放大并行度的杠杆是验证——一个改动越能被机器判定，同时跑的智能体就越多，从一两个到几十上百。文章走了一遍验证栈：端到端、性质与差分测试，39 项清单按 diff 触发 3 到 10 项，一个评审者跑多轮，便宜检查排在贵的前面，并称任务成功率最多提升 10 个百分点。本页把每条规则算成过程，包括检查顺序的期望成本与差分测试需要的样本量。"
+  },
+  {
+   "slug": "claude-agent-automation-rules",
+   "title": "Claude｜无人值守自动化的六个组件与六条规则：把读不到、漏读与没发出去都变成可见状态",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/building-effective-agent-automations/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "A reference implementation of an unattended agent: six components (sources, destination, agent, schedule, memory, guardrails) and six rules that turn silence into visible state — name what could not be read, keep a ledger of what was posted, treat memory as something to re-read, keep guardrails read-only with a single-run budget, and prefer a short agent prompt over a long one. The page prices the pieces: a weekday cron fires 261 times a year, a 500-cent budget with a 3-to-5x rule implies a 1.00-1.67 dollar normal run, and a 50-item source cap saturates in ten hours at five items an hour. Most parameters are the page's own and are marked as such.",
+   "summaryZh": "一份无人值守智能体的参考实现：六个组件（来源、去处、智能体、日程、记忆、护栏）与六条规则——把「读不到」显式点名、给发出去的内容记账、记忆每次重读、护栏只读加单次预算、提示词宁可短。本页把这些东西算成账：工作日 cron 一年触发 261 次，500 美分预算配 3 到 5 倍规则反推正常一次 1.00 到 1.67 美元，来源只回最新 50 条时按每小时 5 条算十小时就饱和。多数参数是本页自设，正文逐一标明。"
   }
  ]
 }
