@@ -1008,6 +1008,22 @@
    ],
    "summaryEn": "Anthropic's Claude Code team removed more than 80 percent of its system prompt for models such as Claude Opus 5 and Claude Fable 5, and reports no measurable loss on its own coding evaluations. The article treats that cut as evidence that earlier context-engineering rules had become overconstraints: rules that once prevented worst cases now compete with each other, forcing the model to reconcile conflicting instructions before acting. It replaces six practices — rules with judgement, worked examples with interface design, putting everything upfront with progressive disclosure, repetition with simple tool descriptions, memory in CLAUDE.md with auto-memory, and simple specs with rich references such as HTML artifacts, test suites and rubrics. The page walks each replacement, separates the 80 percent claim's four limits, and shows why an 80 percent cut to one layer is not an 80 percent cut to the whole context. It also prices the changes with self-labelled teaching models: the token cost of a 9,100-character tool description, the expected cost of loading a skill on demand, and the sample size an evaluation needs before \"no measurable loss\" means anything.",
    "summaryZh": "面向 Claude Opus 5、Claude Fable 5 这类模型，Claude Code 删掉了系统提示词的 80% 以上，在自家编码评测上量不出损失。文章把原因归为过度约束：旧规则曾用来兜住最坏情况，模型换代后却互相拉扯，迫使模型先消解冲突再行动。它给出六组替换：规则改为判断，示例改为接口设计，全部前置改为渐进披露，重复改为简短的工具描述，CLAUDE.md 记忆改为自动记忆，简单 spec 改为测试、HTML artifact 与 rubric 等富引用。本页逐组讲解，拆开 80% 这句话的四个限定，说明删掉某一层的八成不等于上下文减少八成；并用标明自设的教学模型复算 9,100 字符的工具描述折成多少 token、按需加载一份 skill 的期望成本，以及「量不出损失」需要多大的评测样本量才能成立。"
+  },
+  {
+   "slug": "claude-effort-levels-guide",
+   "title": "Claude｜effort 买到的是更多验证：三组计时、370 次尝试与七类任务的通过率",
+   "lang": "zh-CN",
+   "tool": "ZCode",
+   "url": "https://claude.dev/blog/spending-your-effort/",
+   "date": "2026-12-10",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "An Anthropic engineer explains what the effort setting in Claude Code actually buys. Across three self-built toy tasks, the same request at low and max effort differs by 44.7x in wall-clock time when the prompt is underspecified, but only 4.94x once a detailed spec is supplied; the spec raises the low end rather than lowering the top. On Terminal-Bench 3.0, 74 community tasks with five attempts each (370 attempts) show Fable 5.1's pass count rising from 140 to 214, with missed edge cases falling from 59 to 24 while wrong-approach failures fall only from 133 to 107, and picked-the-wrong-reading rises from 25 to 47. The page recomputes the pass-rate arithmetic, reconciles all 74 added passes across the nine failure kinds, reconstructs the seven category rates as integer attempt counts, and prices each added pass at roughly 745k tokens. It also flags the 70-task versus 74-task discrepancy between figures and the internal, safety-off conditions behind the numbers.",
+   "summaryZh": "文章用三组自建玩具任务与 Terminal-Bench 3.0 的 370 次尝试回答 effort 买到了什么：主要是交稿前的验证与边界测试，不是更高的智力。欠规格任务的 max 用时是 low 的 44.7 倍，给足规格后压到 4.94 倍，变的是低档被抬高。Fable 5.1 的通过数从 140/370 到 214/370；漏掉边界从 59 降到 24，判断错从 133 只降到 107，选错读法反而从 25 升到 47。本页复算通过率、把 74 次新增通过逐桶对账、把七类百分比还原成整数次数，并算出每多一个通过约 745k token。数字来自内部复跑，Fable 5.1 的安全干预关闭。"
   }
  ]
 }
