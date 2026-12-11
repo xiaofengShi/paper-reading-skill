@@ -112,7 +112,7 @@ For Codex or Kimi Code, clone the repository as follows. For Claude Code, change
 ```bash
 paper_reading_dir="$HOME/.agents/skills/paper-reading"
 mkdir -p "$(dirname "$paper_reading_dir")"
-git clone https://github.com/xiaofengShi/paper-reading-skill.git "$paper_reading_dir"
+git clone --depth 1 https://github.com/xiaofengShi/paper-reading-skill.git "$paper_reading_dir"
 (cd "$paper_reading_dir" && npm ci && npm run doctor)
 ```
 
@@ -143,7 +143,7 @@ npm ci
 npm run pack:skill
 ```
 
-The result is `dist/paper-reading/`, including a SHA-256 `manifest.json`, and `dist/paper-reading.tar.gz` when the system `tar` command is available. Copy the whole runtime directory to an unused skill location from the table, then run `npm ci` and `npm run doctor` inside that copy. It includes the renderer, helpers, references, and synthetic check fixture; it excludes `docs/`, `examples/`, dependencies, and tests. Existing package outputs are refused; use `npm run pack:skill -- --out <new-output-parent>` for another build.
+The result is `dist/paper-reading/`, including a SHA-256 `manifest.json`, and `dist/paper-reading.tar.gz` when the system `tar` command is available. Copy the whole runtime directory to an unused skill location from the table, then run `npm ci` and `npm run doctor` inside that copy. It includes the renderer, linter, helpers, references, quality gates, and synthetic check fixture; it excludes `docs/`, `examples/`, gallery reader-task keys, dependencies, and tests. Existing package outputs are refused; use `npm run pack:skill -- --out <new-output-parent>` for another build.
 
 ### Troubleshooting
 

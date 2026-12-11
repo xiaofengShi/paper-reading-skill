@@ -110,7 +110,7 @@ Codex 或 Kimi Code 使用以下命令；Claude Code 将第一行改为 `paper_r
 ```bash
 paper_reading_dir="$HOME/.agents/skills/paper-reading"
 mkdir -p "$(dirname "$paper_reading_dir")"
-git clone https://github.com/xiaofengShi/paper-reading-skill.git "$paper_reading_dir"
+git clone --depth 1 https://github.com/xiaofengShi/paper-reading-skill.git "$paper_reading_dir"
 (cd "$paper_reading_dir" && npm ci && npm run doctor)
 ```
 
@@ -141,7 +141,7 @@ npm ci
 npm run pack:skill
 ```
 
-输出为 `dist/paper-reading/`，内含 SHA-256 `manifest.json`；系统有 `tar` 命令时，还会生成 `dist/paper-reading.tar.gz`。将整个运行目录复制到上表中尚未占用的 skill 位置，再进入该副本运行 `npm ci` 和 `npm run doctor`。包中保留渲染器、辅助模块、参考文件与合成检查样例，不含 `docs/`、`examples/`、依赖和测试。已有打包输出会被拒绝；再次构建可用 `npm run pack:skill -- --out <新的输出父目录>`。
+输出为 `dist/paper-reading/`，内含 SHA-256 `manifest.json`；系统有 `tar` 命令时，还会生成 `dist/paper-reading.tar.gz`。将整个运行目录复制到上表中尚未占用的 skill 位置，再进入该副本运行 `npm ci` 和 `npm run doctor`。包中保留渲染器、预检脚本、辅助模块、参考文件、质量门槛与合成检查样例，不含 `docs/`、`examples/`、画廊题库、依赖和测试。已有打包输出会被拒绝；再次构建可用 `npm run pack:skill -- --out <新的输出父目录>`。
 
 ### 故障排查
 

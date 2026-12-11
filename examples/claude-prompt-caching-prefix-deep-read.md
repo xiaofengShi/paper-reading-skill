@@ -2,16 +2,7 @@
 <!-- paper-reading-mode: deep -->
 <!-- paper-reading-theme: forest -->
 
-# Claude｜提示词缓存就是一切：前缀匹配如何定下 Claude Code 的 harness 规则
-
-文章的标题是一句断言：Prompt caching is everything。作者 Thariq Shihipar 是 Claude Code 团队的成员，他把这句话落在工程上：长会话的智能体产品之所以付得起，是因为提示词缓存让上一轮已经算过的内容不必重算，延迟和成本一起下降。Claude Code 把整个 harness 围绕缓存来搭，命中率高，成本就低，订阅套餐的额度也能给得更宽，所以团队对命中率设告警，低到一定程度就按事故处理。
-
-这篇文章不是实验报告。它没有基准、没有价目表、没有命中率的实测值，只有两张示意图和一组设计规则。规则可以分成四组：提示词怎么排、信息怎么更新、模型与工具能不能中途换、上下文满了以后怎么压缩。每一组都从同一个约束推出来：缓存按前缀逐字节匹配，前缀任何一处变动，后面全部失效。
-
-本页按这条约束重走一遍文章的推理，并把能写成算术的地方写成算术。原文给出的定量锚点不多：图 B 上标着缓存命中按十分之一价格、摘要上限约 20k token，正文还有一处「会话已经 10 万 token」的例子。其余数字（前缀长度、工具 schema 大小、会话轮数、上下文窗口）都是本页为了把关系说清而设的示例，凡出现都会标明「本页自设」。所有公式与手算都是教学重建，不是原文的测量。
-
-**深读对象**为 Anthropic 官方博客 2026 年 4 月 30 日发布的文章 [Lessons from building Claude Code: Prompt caching is everything](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/)。[点此打开原文 ↗](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/)
-
+<!-- Deep Reading coverage
 | 原文位置 | 内容 | 处理 |
 | --- | --- | --- |
 | 引言 | 命中率、成本、额度、SEV | 01，手算 |
@@ -26,6 +17,17 @@
 | 经验清单 | 五条原则 | 12 |
 | 结语 | 从第一天围绕缓存 | 12–13 |
 | 图注 | 1/10、20k max | 10–11、13，核对 |
+-->
+
+# Claude｜提示词缓存就是一切：前缀匹配如何定下 Claude Code 的 harness 规则
+
+文章的标题是一句断言：Prompt caching is everything。作者 Thariq Shihipar 是 Claude Code 团队的成员，他把这句话落在工程上：长会话的智能体产品之所以付得起，是因为提示词缓存让上一轮已经算过的内容不必重算，延迟和成本一起下降。Claude Code 把整个 harness 围绕缓存来搭，命中率高，成本就低，订阅套餐的额度也能给得更宽，所以团队对命中率设告警，低到一定程度就按事故处理。
+
+这篇文章不是实验报告。它没有基准、没有价目表、没有命中率的实测值，只有两张示意图和一组设计规则。规则可以分成四组：提示词怎么排、信息怎么更新、模型与工具能不能中途换、上下文满了以后怎么压缩。每一组都从同一个约束推出来：缓存按前缀逐字节匹配，前缀任何一处变动，后面全部失效。
+
+本页按这条约束重走一遍文章的推理，并把能写成算术的地方写成算术。原文给出的定量锚点不多：图 B 上标着缓存命中按十分之一价格、摘要上限约 20k token，正文还有一处「会话已经 10 万 token」的例子。其余数字（前缀长度、工具 schema 大小、会话轮数、上下文窗口）都是本页为了把关系说清而设的示例，凡出现都会标明「本页自设」。所有公式与手算都是教学重建，不是原文的测量。
+
+**深读对象**为 Anthropic 官方博客 2026 年 4 月 30 日发布的文章 [Lessons from building Claude Code: Prompt caching is everything](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/)。[点此打开原文 ↗](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/)
 
 原文无附录、无公式、无测量表；正文六节与两段图注全部走查。两张图都是静态示意图，没有动图。
 

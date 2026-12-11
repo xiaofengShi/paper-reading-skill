@@ -6,7 +6,7 @@ Read this protocol when Deep Reading is selected. Use [reading modes](reading-mo
 
 Read all substantive main sections, captions, table notes, and relevant appendices in the identified version. Inventory the central contributions, mechanisms, equations or theorems, experiment families, and important appendix extensions. Record missing source access immediately.
 
-Keep a compact source-to-explanation table inside a Markdown audit comment. For each substantive source section or object, record its role, the chapter or passage that explains it, and its status: explained, secondary omission with a reason, or unavailable. Group related objects when one explanation covers them. References and administrative material need no separate entries. This record is an audit aid, not a reader-facing checklist or evidence of understanding.
+Keep a compact source-to-explanation table inside a Markdown audit comment (`<!-- Deep Reading coverage ... -->`), never as a visible Markdown table in the reader-facing body. For each substantive source section or object, record its role, the chapter or passage that explains it, and its status: explained, secondary omission with a reason, or unavailable. Group related objects when one explanation covers them. References and administrative material need no separate entries. This record is an audit aid, not a reader-facing checklist or evidence of understanding.
 
 ```markdown
 <!-- Deep Reading coverage
@@ -50,7 +50,12 @@ Integrate relevant appendix protocols, additional controls, proofs, or extension
 
 Use as many connected chapters as the argument needs. The atlas layers are organizing aids, not fixed chapters or a length ceiling. Do not pad with repeated summaries, generic background, or speculative future work. Both modes keep the same scientific fidelity and offline delivery requirements.
 
-A draft that is markedly shorter than the argument needs is incomplete, not concise. As a floor rather than a target, a Chinese Deep Reading has run to roughly 9,000 or more characters, 12 or more `##` chapters, 10 or more display equations and 5 or more worked calculations; a draft well below that has usually skipped a mechanism, a derivation or an experiment family, and the coverage record shows which. Meeting the numbers proves nothing about depth — the ratings below decide that — and a paper without mathematical content uses its actual operations and protocols instead of equations.
+A draft that is markedly shorter than the argument needs is incomplete, not concise — and a draft inflated past the source's substance is padded, not deep. Match structure and quantitative tools to the source type:
+
+- **Empirical, methodological, or mathematical papers:** as a diagnostic check (not a target), a Chinese Deep Reading of a full paper often spans ~9,000+ characters, 12+ `##` chapters, and works through the paper's actual central equations and experiment families. A draft far shorter than the paper's mechanisms and experiment families usually skipped a derivation, ablation, or appendix; check the coverage record to locate what is missing.
+- **Qualitative engineering posts, playbooks, or non-mathematical sources:** do **not** apply an equation count, worked-calculation quota, or length floor. Reconstruct the actual rules, workflows, failure modes, operational numbers, and evidence grades concisely. Never convert plain-language checklists into trivial boolean algebra (e.g., $D = A \land B \land C$ truth tables) or invent ungrounded optimization formulas to resemble a mathematical paper.
+
+Meeting any length or equation count proves nothing about depth — the ratings below decide that.
 
 Apply [reading quality checks](../evals/reading-quality.md). Every applicable depth dimension must score **3**, with concrete passages as evidence, and the coverage record must have no unresolved core omission. Repair a dimension scored 0–2 before calling the output a completed Deep Reading. Word count, a successful render, or a declared `deep` marker cannot substitute for this review.
 

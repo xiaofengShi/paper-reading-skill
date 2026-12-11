@@ -64,10 +64,11 @@ Before rendering, read the [input contract](references/renderer-format.md). Decl
 The hero carries an estimated reading time. Declare `<!-- paper-reading-minutes: N -->` when that estimate misleads.
 
 ```bash
+node <skill-dir>/scripts/lint-reading.cjs paper-readings/<slug>/reading.md
 node <skill-dir>/scripts/render-reading.cjs paper-readings/<slug>/reading.md paper-readings/<slug>/reading.html
 ```
 
-The renderer embeds supported local visuals, math and fonts. Its blocks are optional. Public-gallery contributions follow [CONTRIBUTING.md](CONTRIBUTING.md).
+The linter flags common authoring issues before rendering (draft markers, leaked coverage tables, heading punctuation, narrow-screen math risks, and oversized local images). The renderer embeds supported local visuals, on-demand KaTeX math and fonts, and warns when the output exceeds 5 MiB. Its blocks are optional. Public-gallery contributions follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Readings in other languages
 

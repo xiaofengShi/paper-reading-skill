@@ -13,6 +13,7 @@
     "doctor": "node scripts/doctor.cjs",
     "test": "node --test scripts/test-*.cjs",
     "init:reading": "node scripts/init-reading.cjs",
+    "lint:reading": "node scripts/lint-reading.cjs",
     "pack:skill": "node scripts/pack-skill.cjs",
     "render": "node scripts/render-reading.cjs",
     "check:examples": "node scripts/build-examples.cjs --check",

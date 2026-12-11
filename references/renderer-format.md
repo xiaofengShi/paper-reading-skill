@@ -1,6 +1,20 @@
 # Renderer input format
 
-This is the complete input contract for [render-reading.cjs](../scripts/render-reading.cjs). The Markdown audit source it consumes becomes one offline HTML reading page. The build enforces the explicit structural and numeric checks listed below — missing required fields, bad numbers, escaping paths, and malformed blocks throw before any output is written. It cannot check semantic truthfulness: whether a number matches the paper, whether an explanation is right, or whether a reader will understand. Those stay in the content review gates ([evals/reading-quality.md](../evals/reading-quality.md)). Example sources in [examples/](../examples/) are the reference for editorial style — this file is the reference for what the parser accepts.
+This is the complete input contract for [render-reading.cjs](../scripts/render-reading.cjs). The Markdown audit source it consumes becomes one offline HTML reading page. Run [lint-reading.cjs](../scripts/lint-reading.cjs) before rendering to catch unfinished draft markers, leaked coverage tables, heading punctuation, narrow-screen math risks, and large local images early. The renderer enforces the explicit structural and numeric checks below — missing required fields, bad numbers, escaping paths, and malformed blocks throw before any output is written. It cannot check semantic truthfulness: whether a number matches the paper, whether an explanation is right, or whether a reader will understand. Those stay in the content review gates ([evals/reading-quality.md](../evals/reading-quality.md)). Example sources in [examples/](../examples/) are the reference for editorial style — this file is the reference for what the parser accepts.
+
+## Quick cheat sheet
+
+- **Header (top lines):** `<!-- paper-reading-lang: en|zh-CN -->` (required line 1), plus optional `paper-reading-theme` (`forest|cobalt|plum|saffron`), `paper-reading-mode` (`brief|deep`), `paper-reading-minutes` (`1–600`).
+- **Structure:** one `# Title`, short `##` chapters (no trailing sentence punctuation), `###` subheadings, top-level `$$...$$` display math, short inline `$...$`, figures as `![Alt](assets/fig.png)` + blank line + single `*italic caption*`.
+- **Optional top-level JSON blocks (all fields escaped plain text, every fact item requires non-empty `source`):**
+  - `paper-map`: `{ thesis?, reader?, goals?, outcome?, outcomeSource?, items: [{ number, label, signal?, text, source }] }`
+  - `paper-path`: `{ title, intro?, stages: [{ title, role, action, why, cost?, output, source }] }`
+  - `paper-contrast`: `{ title, intro, branches: [2 × { name, lead, scope, judge, signal, why, source }] }`
+  - `paper-experiments`: `{ title, rows: [{ question, setup, observation, conclusion?, source }] }`
+  - `paper-chart`: `{ type: "segments"|"paired"|"bars", title, subtitle?, origin?, source, note?, unit?, domainMax?, rows: [...] }`
+  - `paper-check`: `{ title, items: [{ question, hint?, answer, source }] }`
+  - `paper-lab`: `{ file, title, task, observation, takeaway, source, height? }`
+- **CLI:** `node scripts/lint-reading.cjs reading.md` then `node scripts/render-reading.cjs reading.md reading.html` (use `--gallery` only for public gallery builds). KaTeX CSS/fonts are embedded on demand only when the page contains math.
 
 ## File header
 
@@ -132,7 +146,7 @@ Keep these tags at the Markdown top level; do not indent them into a list or quo
 
 Shared fields: `type` (required), `title`, `subtitle`, `origin` (kicker above the title; label redraws here, e.g. `本文重绘 · 原论文 Fig. 5`), `source` (required), `note` (figcaption), `rows` (required, non-empty).
 
-- `type: "segments"` — 100% stacked bar. Rows: `{ "label", "value", "unit"? }`. Row values must total 100 ± 0.2 or the build throws.
+- `type: "segments"` — 100% stacked bar. Optional chart-level `unit` (or per-row `unit?`). Rows: `{ "label", "value", "unit"? }`. Row values must total 100 ± 0.2 or the build throws. Up to 8 distinct palette shades cycle automatically.
 - `type: "paired"` — before→after dumbbell on a percentage scale. Rows: `{ "label", "before", "after", "approx"? }` with both numbers in [0, 100]. Renders a data table with the delta. Use for percentage metrics only.
 - `type: "bars"` — horizontal bars on an arbitrary non-negative numeric domain. Rows: `{ "label", "value", "approx"? }` with finite `value ≥ 0` (negatives throw). Optional `unit` (appended to values and axis), optional `domainMax` (scale maximum; defaults to the largest row value). Renders a data table. Use this for counts, token budgets, BLEU, latency — anything that is not a 0–100 percentage.
 
@@ -192,8 +206,8 @@ Figure identifiers (`Fig. 5`, `Table 1`) must stay visible even when page number
 
 ## Math
 
-- `$$…$$` on its own line(s) for display math; `$…$` for inline math (single line, no nested `$`). A trailing `，。；：、,.;:` right after the closing `$` is absorbed into the math unit so punctuation stays attached.
-- KaTeX renders with `throwOnError` — invalid LaTeX aborts the build. Avoid bare `$` (e.g. prices).
+- `$$…$$` on its own line(s) for display math; `$…$` for inline math (single line, no nested `$`, no space right after the opening `$` or before the closing `$`, and no ASCII digit right after the closing `$`). A trailing `，。；：、,.;:` right after the closing `$` is absorbed into the math unit so punctuation stays attached.
+- Currency pairs such as `$3.06 to $1.50` stay literal under these boundary rules; still escape a standalone `$` as `\$` when it sits on the same line as an inline formula. KaTeX renders with `throwOnError` — invalid LaTeX aborts the build. Pages with no math omit the embedded KaTeX stylesheet and fonts.
 - Keep display math at the top level with blank lines around the block; an inline formula that lands alone in a paragraph usually belongs in a display block.
 - Dollar syntax inside inline, fenced, or indented code remains literal, including invalid LaTeX shown as a code example. For a literal dollar in ordinary prose, escape it as `\$`.
 
@@ -233,7 +247,7 @@ Use a native answer disclosure for paper-specific reconstruct, apply, or evidenc
 
 ## Output placement
 
-For an ordinary reading, any self-contained directory works: keep the audit source and its `assets/` together (the renderer resolves images relative to the source and refuses paths that escape it), and write the HTML wherever the user wants it. The output must be a different file from the Markdown input; symlink and hard-link aliases of the input are also refused. Invoke the renderer from the installed skill directory; source and output may live outside this repository. The footer links to the skill's GitHub repository so a forwarded reading retains its tool provenance; the reading itself remains available offline.
+For an ordinary reading, any self-contained directory works: keep the audit source and its `assets/` together (the renderer resolves images relative to the source and refuses paths that escape it), and write the HTML wherever the user wants it (missing output parent directories are created automatically). The output must be a different file from the Markdown input; symlink and hard-link aliases of the input are also refused. Invoke the renderer from the installed skill directory; source and output may live outside this repository. Ordinary renders keep the topbar clean for personal/team sharing and retain a compact footer link to the skill's GitHub repository; `--gallery` adds the public gallery links used by `build-examples.cjs`. The renderer prints a size advisory when the HTML exceeds 5 MiB.
 
 When contributing to this repository's public gallery only:
 

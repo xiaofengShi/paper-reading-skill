@@ -13,6 +13,7 @@
   --orange-pale: #fff2e9;
   --line: #dce6e2;
   --paper: #fffefa;
+  --surface: #fff;
   --page: #f3f7f5;
   --hero: #14353a;
   --hero-ink: #f7fcf8;
@@ -82,25 +83,84 @@ body[data-theme="saffron"] {
   --hero-secondary: #f2aaa1;
   --hero-button-hover: #fff0cc;
 }
+body:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --ink: #e8f1f3;
+  --ink-soft: #b9cbd0;
+  --subtle: #8ea4aa;
+  --teal: #4ec4b2;
+  --teal-dark: #7de0d0;
+  --teal-pale: #173533;
+  --orange: #f0a06e;
+  --orange-pale: #33221a;
+  --line: #283a41;
+  --paper: #131c20;
+  --surface: #182328;
+  --page: #0e1518;
+}
+body[data-theme="cobalt"]:has(#dark-mode:checked) {
+  --ink: #e8effa;
+  --ink-soft: #b8c7de;
+  --subtle: #8ca0bd;
+  --teal: #6ba8ef;
+  --teal-dark: #97c4f7;
+  --teal-pale: #192b44;
+  --orange: #f2a272;
+  --orange-pale: #33231b;
+  --line: #273852;
+  --paper: #121b28;
+  --surface: #172334;
+  --page: #0d141e;
+}
+body[data-theme="plum"]:has(#dark-mode:checked) {
+  --ink: #f1eaf8;
+  --ink-soft: #c7bcd4;
+  --subtle: #9c8fae;
+  --teal: #b997e6;
+  --teal-dark: #d2baf2;
+  --teal-pale: #281f38;
+  --orange: #ee90a6;
+  --orange-pale: #362029;
+  --line: #372d47;
+  --paper: #1a1522;
+  --surface: #221c2d;
+  --page: #130f19;
+}
+body[data-theme="saffron"]:has(#dark-mode:checked) {
+  --ink: #f5eee6;
+  --ink-soft: #cbbeb2;
+  --subtle: #a39385;
+  --teal: #e2ad5f;
+  --teal-dark: #f2c987;
+  --teal-pale: #322719;
+  --orange: #e68a87;
+  --orange-pale: #362121;
+  --line: #3f362e;
+  --paper: #1e1915;
+  --surface: #26201b;
+  --page: #15120f;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
 a { color: var(--teal); text-underline-offset: 4px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; z-index: 10; }
-.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1.5rem; background: #fff; border-bottom: 1px solid var(--line); }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--surface); z-index: 10; }
+.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar .brand { font-size: .8rem; font-weight: 900; letter-spacing: .16em; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .topbar span { color: var(--subtle); font-size: .82rem; margin-right: auto; }
 .topbar > a:last-child { font-size: .82rem; font-weight: 700; text-decoration: none; }
-.source-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.source-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
+.source-toggle, .theme-toggle, .toc-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.source-toggle-label, .theme-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
 .source-toggle-label::before { content: '□'; margin-right: .4em; }
-#show-sources:checked + .topbar .source-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, white); }
-#show-sources:checked + .topbar .source-toggle-label::before { content: '☑'; }
-#show-sources:focus-visible + .topbar .source-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
-.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
-.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+.theme-toggle-label::before { content: '◐'; margin-right: .35em; }
+#show-sources:checked ~ .topbar .source-toggle-label, #dark-mode:checked ~ .topbar .theme-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+#show-sources:checked ~ .topbar .source-toggle-label::before { content: '☑'; }
+#dark-mode:checked ~ .topbar .theme-toggle-label::before { content: '☀'; }
+#show-sources:focus-visible ~ .topbar .source-toggle-label, #dark-mode:focus-visible ~ .topbar .theme-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
+.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
+.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: var(--surface); }
 .topbar .gallery-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .page-footer a { text-decoration: none; font-weight: 700; }
 #show-sources:not(:checked) ~ * .source-ref, #show-sources:not(:checked) ~ * .source-badge { display: none; }
@@ -148,9 +208,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .hero-map-outcome .source-badge { margin-top: .35rem; }
 .reading-shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 0; }
 .toc { position: sticky; top: 0; padding: 2rem 1.5rem 2rem clamp(1.5rem, 3vw, 3rem); max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: .22rem; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .toc-title { color: var(--orange); font-size: .72rem; letter-spacing: .18em; font-weight: 900; margin-bottom: .6rem; }
+.toc-toggle-label { display: none; cursor: pointer; color: var(--teal); font-size: .76rem; font-weight: 750; border: 1px solid var(--line); background: var(--surface); padding: .22rem .55rem; border-radius: 3px; white-space: nowrap; }
+.toc-toggle:focus-visible + .toc-head .toc-toggle-label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.toc-links { display: flex; flex-direction: column; gap: .22rem; }
 .toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
-.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, white); border-left-color: var(--teal); }
+.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-left-color: var(--teal); }
 .article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
 .article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
 .article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
@@ -158,36 +222,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
 .article p { margin: 0 0 1.1rem; color: var(--ink-soft); }
 .article p strong { color: var(--ink); }
-.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, white); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
 .article blockquote p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
 .article ol, .article ul { margin: 0 0 1.5rem; padding-left: 1.4rem; }
 .article li { margin: .35rem 0; }
-.article code { background: color-mix(in srgb, var(--teal) 7%, white); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
-.article pre { max-width: 100%; overflow-x: auto; }
+.article code { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
+.article pre { max-width: 100%; overflow-x: auto; padding: .9rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border: 1px solid var(--line); }
+.article pre code { background: none; padding: 0; }
 .article a:not(.hero-link) { font-weight: 650; }
 .article table { border-collapse: collapse; display: block; overflow-x: auto; contain: paint; max-width: 100%; margin: 1.4rem 0 2rem; font-size: .9rem; }
 .article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; min-width: 7rem; }
-.article th { background: color-mix(in srgb, var(--teal) 7%, white); color: var(--ink); }
+.article th { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); color: var(--ink); }
 .principle-grid { margin: 2.2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, white); padding: 1.25rem 1.4rem; }
+.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); padding: 1.25rem 1.4rem; }
 .principle-number { color: var(--orange); font: 800 .8rem ui-monospace, monospace; }
 .principle h3 { margin: .55rem 0 .4rem; font-size: 1.1rem; }
 .principle p { font-size: .9rem; margin-bottom: .7rem; }
-.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
-.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, white); border-bottom: 1px solid var(--line); }
+.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
+.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-bottom: 1px solid var(--line); }
 .reading-path > figcaption strong, .mechanism-contrast > figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; }
 .reading-path > figcaption p, .mechanism-contrast > figcaption p { margin: .3rem 0 0; font-size: .84rem; }
 .reading-path ol { list-style: none; padding: .1rem 1.3rem 1rem !important; margin: 0 !important; max-width: none !important; }
 .reading-path li { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .85rem; margin: 0 !important; padding: 1rem 0; position: relative; }
 .reading-path li:not(:last-child) { border-bottom: 1px solid var(--line); }
-.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, white); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: #fff; font: 800 .8rem ui-monospace, monospace; z-index: 1; }
-.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, white); }
+.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, var(--surface)); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--surface); font: 800 .8rem ui-monospace, monospace; z-index: 1; }
+.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, var(--surface)); }
 .path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
 .path-title h3 { margin: .05rem 0 .35rem; font-size: 1.03rem; }
 .path-title span { color: var(--orange); font-size: .74rem; font-weight: 800; }
 .path-content > p { margin: 0 0 .55rem; font-size: .91rem; }
 .path-content dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin: .6rem 0; }
-.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, white); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, white); }
+.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); }
 .path-content dt, .contrast-branch dt { color: var(--teal); font-size: .7rem; font-weight: 850; }
 .path-content dd, .contrast-branch dd { margin: .15rem 0 0; color: var(--ink-soft); font-size: .79rem; line-height: 1.5; }
 .contrast-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -198,22 +263,22 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .contrast-lead { margin: 0 0 .8rem !important; font-size: .88rem; }
 .contrast-branch dl { margin: 0 0 .8rem; }
 .contrast-branch dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
-.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, white); }
+.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, var(--surface)); }
 .archify-disclosure > summary { padding: .75rem 1rem; cursor: pointer; color: var(--teal); font-size: .85rem; font-weight: 800; }
 .archify-disclosure > summary span { margin-left: .7rem; color: var(--subtle); font-size: .76rem; font-weight: 500; }
 .archify-disclosure .archify-figure { margin: 0; border: 0; box-shadow: none; border-radius: 0; }
 .source-note { margin: .8rem 0 1.4rem; border-left: 2px solid var(--line); padding: .25rem 0 .25rem .85rem; color: var(--subtle); }
 .source-note > summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
 .source-note > p { margin: .5rem 0 0; font-size: .8rem; }
-.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, white); }
+.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
 .reading-detail > summary { cursor: pointer; padding: .8rem 0; font-weight: 750; color: var(--teal); }
 .reading-detail[open] { padding-bottom: .8rem; }
 .reading-detail > :last-child { margin-bottom: .3rem; }
-.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
 .experiment-atlas figcaption { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .experiment-atlas figcaption strong { display: block; font-size: 1.1rem; }
 .experiment-head, .experiment-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr); gap: 1.1rem; }
-.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, white); font-size: .72rem; font-weight: 800; }
+.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); font-size: .72rem; font-weight: 800; }
 .experiment-row { align-items: start; padding: .95rem 1.2rem; border-top: 1px solid var(--line); }
 .experiment-row:first-child { border-top: 0; }
 .experiment-row p { margin: 0 !important; font-size: .82rem; line-height: 1.5; }
@@ -221,25 +286,25 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .experiment-question span { color: var(--orange); font: 800 .7rem ui-monospace, monospace; }
 .experiment-question strong { font-size: .88rem; }
 .experiment-row .source-badge { margin-top: .45rem; }
-.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
+.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
 .figure-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .figure-kicker { display: block; color: var(--orange); font-size: .68rem; letter-spacing: .16em; font-weight: 900; margin-bottom: .25rem; }
 .figure-head h3 { margin: 0; font-size: 1.15rem; }
 .figure-head p { margin: .25rem 0 0; font-size: .8rem; }
-.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
-.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, white); }
-.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
+.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
 .figure-hint { display: none; }
 .figure-viewport { overflow-x: auto; }
 .figure-viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
 .paper-figure img { display: block; width: 100%; height: auto; padding: .6rem; background: #fff; }
-.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 3px solid var(--teal); font-size: 1.17rem; }
+.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 3px solid var(--teal); font-size: 1.17rem; }
 .inline-math { display: inline-block; vertical-align: -.08em; white-space: nowrap; color: var(--ink); line-height: 1; }
 .inline-math .katex { font-size: 1em; }
 .display-math .katex-display { margin: 0; }
 .segments { height: 48px; display: flex; margin: 1.4rem 1.2rem 1.1rem; border-radius: 3px; overflow: hidden; }
 .segment { display: block; }
-.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 35%, white); }
+.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 45%, var(--paper)); }.s3 { background: var(--teal-dark); }.s4 { background: color-mix(in srgb, var(--orange) 52%, var(--paper)); }.s5 { background: var(--subtle); }.s6 { background: color-mix(in srgb, var(--teal-dark) 55%, var(--orange)); }.s7 { background: color-mix(in srgb, var(--subtle) 45%, var(--paper)); }
 .segment-legend { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1.2rem 1.3rem; }
 .segment-legend > div { display: flex; align-items: baseline; gap: .35rem; font-size: .8rem; line-height: 1.4; }
 .segment-legend strong { margin-left: auto; color: var(--ink); }
@@ -249,10 +314,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .pair-row:last-child { border-bottom: 0; }
 .pair-label { font-weight: 750; font-size: .89rem; margin-bottom: .32rem; }
 .pair-track { position: relative; height: 26px; margin: 0 .42rem; }
-.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, white); border-radius: 3px; }
-.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, white); border-radius: 4px; }
-.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: #fff; }
-.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px #fff; }
+.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, var(--surface)); border-radius: 3px; }
+.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, var(--surface)); border-radius: 4px; }
+.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: var(--surface); }
+.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px var(--surface); }
 .pair-values { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .8rem; }
 .pair-values span { white-space: nowrap; }
 .pair-values strong { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -263,28 +328,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .chart-table { border-top: 1px solid var(--line); padding: .6rem 1.2rem; font-size: .79rem; }
 .chart-table summary { cursor: pointer; color: var(--teal); font-weight: 700; }
 .chart-table table { margin: .6rem 0 !important; }
-.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
-.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 2px solid var(--teal); }
+.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
+.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 2px solid var(--teal); }
 .experiment-conclusion > span { display: block; color: var(--teal); font-size: .68rem; font-weight: 850; margin-bottom: .12rem; }
 .bars-chart { padding: 1rem 1.5rem .5rem; }
 .bar-row { padding: .55rem 0 .75rem; border-bottom: 1px solid var(--line); }
 .bar-row:last-of-type { border-bottom: 0; }
 .bar-label { font-weight: 750; font-size: .85rem; margin-bottom: .3rem; }
-.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, white); border-radius: 3px; overflow: hidden; }
+.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); border-radius: 3px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
 .bar-values { color: var(--ink); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .bar-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: .2rem .25rem 0; }
-.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, white); border-top: 1px solid var(--line); font-size: .8rem; }
+.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-top: 1px solid var(--line); font-size: .8rem; }
 @media (max-width: 1000px) {
   .reading-shell { display: block; }
-  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow-x: auto; overflow-y: hidden; flex-direction: row; align-items: center; white-space: nowrap; background: color-mix(in srgb, var(--teal) 3%, white); border-bottom: 1px solid var(--line); }
-  .toc-title { flex: 0 0 auto; margin: 0 .5rem 0 0; }
-  .toc a { flex: 0 0 auto; padding: .5rem .7rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow: visible; gap: .35rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .toc-head { width: 100%; }
+  .toc-title { flex: 0 0 auto; margin: 0; }
+  .toc-toggle-label { display: inline-flex; align-items: center; gap: .3rem; }
+  .toc-toggle-label::after { content: '▾'; }
+  .toc-toggle:checked + .toc-head .toc-toggle-label { background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+  .toc-toggle:checked + .toc-head .toc-toggle-label::after { content: '▴'; }
+  .toc-links { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; gap: .15rem; }
+  .toc-toggle:checked ~ .toc-links { flex-direction: column; align-items: stretch; white-space: normal; overflow-x: hidden; overflow-y: auto; max-height: 55vh; padding-top: .25rem; border-top: 1px solid var(--line); }
+  .toc a { flex: 0 0 auto; padding: .42rem .65rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc-toggle:checked ~ .toc-links a { border-bottom: 0; border-left: 2px solid transparent; padding: .48rem .55rem; }
   .toc a:hover, .toc a:focus-visible { border-bottom-color: var(--teal); border-left: 0; }
+  .toc-toggle:checked ~ .toc-links a:hover, .toc-toggle:checked ~ .toc-links a:focus-visible { border-left: 2px solid var(--teal); border-bottom-color: transparent; }
   .article { border-left: 0; }
 }
 @media (max-width: 700px) {
-  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .7rem; padding-block: .5rem; }
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .6rem; padding-block: .5rem; }
   .topbar > span { display: none; }
   .topbar .brand { margin-right: auto; }
   .topbar > a:last-child { display: none; }
@@ -303,15 +377,16 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
   .figure-head .source-badge, .figure-head .renderer-badge { margin-top: .6rem; }
   .archify-figure iframe { height: 480px; }
   .segment-legend { grid-template-columns: 1fr; }
-  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, white); }
-  .paper-figure img { width: 900px; max-width: none; padding: .2rem; }
+  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+  .paper-figure img { width: auto; min-width: 100%; max-width: 900px; padding: .2rem; }
   /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
   .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
   .pair-delta { margin-left: 0; width: 100%; }
+  .inline-math { max-width: 100%; overflow-x: auto; vertical-align: bottom; padding-block: .18em; margin-block: -.18em; }
 }
 @media print {
   @page { margin: 14mm; }
-  body { background: #fff; font-size: 11pt; }
+  body, body:has(#dark-mode:checked), body[data-theme]:has(#dark-mode:checked) { color-scheme: light; --ink: #18313b; --ink-soft: #455b60; --subtle: #607276; --line: #dce6e2; --paper: #fff; --surface: #fff; --page: #fff; background: #fff; font-size: 11pt; }
   .topbar, .toc, .hero-link, .page-footer { display: none; }
   .hero { color: var(--ink); background: #fff; }
   .hero-inner { display: block; min-height: 0; padding: .4rem 0; }
@@ -336,17 +411,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 }
 
 /* Visible experiments keep the task and static lesson outside the sandbox. */
-.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .learning-lab figcaption, .lab-takeaway { padding: 1rem 1.2rem; }
 .learning-lab figcaption h3 { margin: .35rem 0 .75rem; }
 .learning-lab figcaption p { margin: .45rem 0; }
 .learning-lab iframe { display: block; width: 100%; border: 0; border-block: 1px solid var(--line); background: #f5f8fb; }
-.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, white); font-size: .95rem; }
+.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); font-size: .95rem; }
 .lab-takeaway .source-badge { display: none; }
 #show-sources:checked ~ .reading-shell .lab-takeaway .source-badge { display: inline-block; }
 @media print { .learning-lab iframe { display: none; } .learning-lab { break-inside: avoid; } }
 </style><link rel="canonical" href="https://xiaofengshi.github.io/paper-reading-skill/claude-skills-taxonomy-deep-read.html"><meta property="og:type" content="article"><meta property="og:title" content="Claude｜九个类别、一份会变长的 Gotchas：Anthropic 内部数百个 skill 怎么写、怎么分发、怎么量 · 深读图谱"><meta property="og:url" content="https://xiaofengshi.github.io/paper-reading-skill/claude-skills-taxonomy-deep-read.html"></head>
-<body data-theme="forest"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 80 分钟</p></div><h1>Claude｜九个类别、一份会变长的 Gotchas：Anthropic 内部数百个 skill 怎么写、怎么分发、怎么量</h1><p class="hero-sub">Anthropic 把内部数百个 skill 归成九类：好 skill 落在单一类别，最高信号的一节 Gotchas 随失败增长，分发与触发各自有一套制度。原文没有给出任何效果测量，能复算的只有计数与图上的行数。</p><p class="hero-reader"><strong>适合谁读</strong> · 适合写提示词、搭智能体、维护团队内部工具链的读者；需要知道 skill 指一个可被模型发现并按需读取的指令文件夹，而不只是一段文本。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>用单一类别判据检查一个 skill 是不是管得太宽</li><li>把一条 skill 的上下文成本拆成清单里的描述与被触发时的正文</li><li>读懂 Gotchas 那三个时点的行数能推出什么、不能推出什么</li><li>判断入仓与插件市场两种分发各自把选择权交给了谁</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 06</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>定义</strong><b>文件夹不是文件</b></div><p>skill 是含脚本、资源、配置与钩子的文件夹；把它当 markdown 会丢掉一半设计空间。</p><span class="source-badge">What are skills?</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>分类</strong><b>九类，单一归属</b></div><p>全量盘点后聚成九类；跨类的 skill 会混淆 agent，分类学的用途是找自己库里的空档。</p><span class="source-badge">Types of skills、图 A</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>验证</strong><b>唯一被点名的一类</b></div><p>原文说验证类对输出质量的提升最可测，值得一名工程师花一周打磨，但没有给效果数字。</p><span class="source-badge">Product verification</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>迭代</strong><b>Gotchas 变长</b></div><p>最高信号的一节按失败逐条追加；图 2 的三个月从 0 行到 4 行。</p><span class="source-badge">Build a gotchas section、图 2</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>上下文</strong><b>枢纽与辐条</b></div><p>SKILL.md 做症状到文件的路由表，细节拆到子文件；一次只读需要的那一份。</p><span class="source-badge">Use the file system、图 B</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>规模</strong><b>分发与度量</b></div><p>入仓或 plugins 市场；每入仓一个 skill 都给每次会话加一点上下文；用钩子日志找低触发。</p><span class="source-badge">Distributing、Measuring skills</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>能判断一个 skill 该不该写、该在哪一步加东西，并知道原文哪些说法有计数支撑、哪些只是经验。</strong><span class="source-badge">全文与图 A、图 2</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><div class="toc-title">阅读路径</div><a href="#section-1">01 / 定义：skill 是文件夹，不是 markdown 文件</a><a href="#section-2">02 / 分类学是怎么来的，以及「落在单一类别」意味着什么</a><a href="#section-3">03 / 九类逐条：读世界、改代码、跑系统</a><a href="#section-4">04 / 不要陈述显而易见的事：一条 skill 的净收益</a><a href="#section-5">05 / Gotchas：唯一随失败变长的区域</a><a href="#section-6">06 / 文件系统即上下文工程：枢纽与辐条</a><a href="#section-7">07 / 不要铁路化：目标与约束，而不是六个步骤</a><a href="#section-8">08 / 先想安装：config.json 与一次询问</a><a href="#section-9">09 / 为模型写 description：触发器，不是摘要</a><a href="#section-10">10 / 让 Claude 记住：追加日志与持久目录</a><a href="#section-11">11 / 给脚本，让它组合</a><a href="#section-12">12 / 按需钩子：只在这一次会话里生效的刹车</a><a href="#section-13">13 / 分发：入仓还是市场，以及那笔上下文税</a><a href="#section-14">14 / 市场怎么运营，skill 怎么组合，怎么量</a><a href="#section-15">15 / 边界：原文没给什么，以及先写哪一个</a><a href="#section-16">16 / 自测</a></nav><main id="content" class="article"><div class="article-inner"><!-- Deep Reading coverage
+<body data-theme="forest"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><label class="theme-toggle-label" for="dark-mode">深色模式</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 75 分钟</p></div><h1>Claude｜九个类别、一份会变长的 Gotchas：Anthropic 内部数百个 skill 怎么写、怎么分发、怎么量</h1><p class="hero-sub">Anthropic 把内部数百个 skill 归成九类：好 skill 落在单一类别，最高信号的一节 Gotchas 随失败增长，分发与触发各自有一套制度。原文没有给出任何效果测量，能复算的只有计数与图上的行数。</p><p class="hero-reader"><strong>适合谁读</strong> · 适合写提示词、搭智能体、维护团队内部工具链的读者；需要知道 skill 指一个可被模型发现并按需读取的指令文件夹，而不只是一段文本。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>用单一类别判据检查一个 skill 是不是管得太宽</li><li>把一条 skill 的上下文成本拆成清单里的描述与被触发时的正文</li><li>读懂 Gotchas 那三个时点的行数能推出什么、不能推出什么</li><li>判断入仓与插件市场两种分发各自把选择权交给了谁</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 06</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>定义</strong><b>文件夹不是文件</b></div><p>skill 是含脚本、资源、配置与钩子的文件夹；把它当 markdown 会丢掉一半设计空间。</p><span class="source-badge">What are skills?</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>分类</strong><b>九类，单一归属</b></div><p>全量盘点后聚成九类；跨类的 skill 会混淆 agent，分类学的用途是找自己库里的空档。</p><span class="source-badge">Types of skills、图 A</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>验证</strong><b>唯一被点名的一类</b></div><p>原文说验证类对输出质量的提升最可测，值得一名工程师花一周打磨，但没有给效果数字。</p><span class="source-badge">Product verification</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>迭代</strong><b>Gotchas 变长</b></div><p>最高信号的一节按失败逐条追加；图 2 的三个月从 0 行到 4 行。</p><span class="source-badge">Build a gotchas section、图 2</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>上下文</strong><b>枢纽与辐条</b></div><p>SKILL.md 做症状到文件的路由表，细节拆到子文件；一次只读需要的那一份。</p><span class="source-badge">Use the file system、图 B</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>规模</strong><b>分发与度量</b></div><p>入仓或 plugins 市场；每入仓一个 skill 都给每次会话加一点上下文；用钩子日志找低触发。</p><span class="source-badge">Distributing、Measuring skills</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>能判断一个 skill 该不该写、该在哪一步加东西，并知道原文哪些说法有计数支撑、哪些只是经验。</strong><span class="source-badge">全文与图 A、图 2</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">阅读路径</div><label class="toc-toggle-label" for="toc-open">展开目录（16 章）</label></div><div class="toc-links"><a href="#section-1">01 / 定义：skill 是文件夹，不是 markdown 文件</a><a href="#section-2">02 / 分类学是怎么来的，以及「落在单一类别」意味着什么</a><a href="#section-3">03 / 九类逐条：读世界、改代码、跑系统</a><a href="#section-4">04 / 不要陈述显而易见的事：一条 skill 的净收益</a><a href="#section-5">05 / Gotchas：唯一随失败变长的区域</a><a href="#section-6">06 / 文件系统即上下文工程：枢纽与辐条</a><a href="#section-7">07 / 不要铁路化：目标与约束，而不是六个步骤</a><a href="#section-8">08 / 先想安装：config.json 与一次询问</a><a href="#section-9">09 / 为模型写 description：触发器，不是摘要</a><a href="#section-10">10 / 让 Claude 记住：追加日志与持久目录</a><a href="#section-11">11 / 给脚本，让它组合</a><a href="#section-12">12 / 按需钩子：只在这一次会话里生效的刹车</a><a href="#section-13">13 / 分发：入仓还是市场，以及那笔上下文税</a><a href="#section-14">14 / 市场怎么运营，skill 怎么组合，怎么量</a><a href="#section-15">15 / 边界：原文没给什么，以及先写哪一个</a><a href="#section-16">16 / 自测</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- Deep Reading coverage
 | 原文范围 | 论证职责 | 本文位置与状态 |
 | --- | --- | --- |
 | 标题、作者、日期、阅读时长 | 元信息 | 导语，已交代 |
@@ -377,105 +452,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 <p>需要先把这篇文章的证据性质说清楚。它不是评测，全文没有基准、没有对照组、没有一条效果数字。能数的只有九类、28 个命名示例、一名工程师的一周、图 2 里三个时点的行数、图 B 里一个枢纽加四个辐条、图 C 里的六步、图 F 里的三天、图 G 里的三个函数。文章最响的一句结论是「验证类 skill 对输出质量的影响最可测」，这句话后面没有任何测量。所以读它的正确姿势不是找数字，而是看它把哪些经验写成了可以照着做的判据；而这些判据能不能成立，往往要自己补一步算术。</p>
 <p>本页按原文的论证顺序走：先定义 skill 是什么，再看九类分类学怎么来的、每一类补的是什么缺口，然后逐条走九条编写建议，最后是分发、市场、组合与度量。原文用文字断言的地方，本页把它写成可算的形式：上下文成本、渐进披露的节省、过细指令的失效率、Gotchas 的增长曲线、触发率、依赖链的可用概率。这些式子的参数由本页自设，正文逐处标注，不能当成 Anthropic 的测量。原文自己给出的计数，本页逐个复算，并把对不上的地方写出来。</p>
 <p><strong>深读对象</strong>为 Anthropic 官方博客 2026 年 6 月 3 日发布的文章 <a href="https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/">Lessons from building Claude Code: How we use skills</a>。<a href="https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/">点此打开原文 ↗</a></p>
-<table>
-<thead>
-<tr>
-<th>原文位置</th>
-<th>内容</th>
-<th>本页处理</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>标题与页头</td>
-<td>作者、分类 Skills、11 分钟</td>
-<td>导语交代</td>
-</tr>
-<tr>
-<td>What are skills?</td>
-<td>文件夹、脚本、资源、动态钩子</td>
-<td>01 讲解并给出拆分</td>
-</tr>
-<tr>
-<td>Types of skills 引言</td>
-<td>九个簇、单类归属、不是定论</td>
-<td>02 讲解并形式化</td>
-</tr>
-<tr>
-<td>九类小节与图 A</td>
-<td>每类的用途与命名示例</td>
-<td>03 逐类走查并清点</td>
-</tr>
-<tr>
-<td>Product verification</td>
-<td>影响最可测、值得一周</td>
-<td>03 讲解，15 手算投入回收</td>
-</tr>
-<tr>
-<td>Tips 九条</td>
-<td>编写建议</td>
-<td>04 至 12 分章</td>
-</tr>
-<tr>
-<td>图 2 与 Gotchas</td>
-<td>三个月从 0 行到 4 行</td>
-<td>05 拟合增长曲线</td>
-</tr>
-<tr>
-<td>图 B 与渐进披露</td>
-<td>枢纽加四个辐条</td>
-<td>06 手算一份与四份</td>
-</tr>
-<tr>
-<td>图 C 与铁路化</td>
-<td>六步对三句</td>
-<td>07 手算失效率</td>
-</tr>
-<tr>
-<td>图 D 与配置</td>
-<td>config.json 与两次询问</td>
-<td>08 手算摊薄</td>
-</tr>
-<tr>
-<td>图 E 与 description</td>
-<td>摘要对触发词</td>
-<td>09 手算召回</td>
-</tr>
-<tr>
-<td>图 F 与记忆</td>
-<td>三天六条日志</td>
-<td>10 手算读取成本</td>
-</tr>
-<tr>
-<td>图 G、图 H 与脚本</td>
-<td>三个函数、一次组合</td>
-<td>11 手算 −60% 的合成</td>
-</tr>
-<tr>
-<td>按需钩子</td>
-<td>两个例子、会话级生效</td>
-<td>12 手算常开与按需</td>
-</tr>
-<tr>
-<td>分发</td>
-<td>入仓与市场两条路</td>
-<td>13 对照卡与上下文税</td>
-</tr>
-<tr>
-<td>市场、组合、度量</td>
-<td>四步流程、按名引用、钩子日志</td>
-<td>14 讲解并手算</td>
-</tr>
-<tr>
-<td>Get started</td>
-<td>仍在演化、从小处起步</td>
-<td>15 边界与起步顺序</td>
-</tr>
-<tr>
-<td>Related posts</td>
-<td>站内导航</td>
-<td>不处理</td>
-</tr>
-</tbody></table>
 <h2 id="section-1">01 / 定义：skill 是文件夹，不是 markdown 文件</h2>
 <h3>被误读的一句话</h3>
 <p>文章开头点名了一个常见的误解：很多人以为 skill 就是「一堆 markdown 文件」。原文的纠正很干脆：skill 是文件夹，里面可以有脚本、素材、数据，模型可以发现它、翻看它、操作它。在 Claude Code 里，skill 还有一批配置项，包括注册动态钩子（hook）。</p>
@@ -532,7 +508,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 <p>原文给了三条例子，都符合一个形状：某个东西的名字或形态与直觉不符。订阅表是只追加的，要取的是版本号最高的那一行，不是创建时间最新的那一行；同一个值在网关里叫 request_id、在计费服务里叫 trace_id；预发环境即使 Stripe 的 webhook 没真正处理也会返回 200，真实状态要去 payment_events 里看。三条都不是「怎么写代码」，而是「这个世界在这里与看起来不一样」。</p>
 <h3>图 2 的三个时点</h3>
 <figure class="paper-figure"><div class="figure-hint">↔ 横向滚动查看图内细节</div><div class="figure-viewport" tabindex="0" aria-label="↔ 横向滚动查看图内细节"><img src="data:image/png;base64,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" alt="同一个 Billing Lib skill 文件在第 1 天、第 2 周、第 3 个月的对比：Gotchas 一节从没有，到一行，到四行" loading="lazy" decoding="async"></div><figcaption>原文图 2（无编号，Gotchas 一节的配图）。三个并排的文件截图：第 1 天只有标题与两句说明；第 2 周多出 Gotchas 一节，一行「分摊金额向下取整，不是四舍五入到分」；第 3 个月是四行，多了「测试模式会跳过 invoice.finalized 钩子」「幂等键 24 小时后过期，不是 7 天」「退款要 charge ID，不是 invoice ID」。底部一行：每次 Claude 在哪里绊了一下，就加一行。</figcaption></figure><p>图注那句话是这一节的操作定义：add a line each time Claude trips on something。增长不是靠作者变聪明，是靠失败被记下来。三个时点的行数是 0、1、4。</p>
-<figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本文重绘 · 原图 Day 1 / Week 2 / Month 3 三格</span><h3>Billing Lib 的 Gotchas 在三个时点的行数</h3></div><span class="source-badge">原文 Build a gotchas section 配图（图 2）</span></div><div class="bars-chart"><div class="bar-row"><div class="bar-label">第 1 天</div><div class="bar-track" role="img" aria-label="第 1 天：0行"><span class="bar-fill" style="width:0%"></span></div><div class="bar-values"><strong>0行</strong></div></div><div class="bar-row"><div class="bar-label">第 2 周</div><div class="bar-track" role="img" aria-label="第 2 周：1行"><span class="bar-fill" style="width:25%"></span></div><div class="bar-values"><strong>1行</strong></div></div><div class="bar-row"><div class="bar-label">第 3 个月</div><div class="bar-track" role="img" aria-label="第 3 个月：4行"><span class="bar-fill" style="width:100%"></span></div><div class="bar-values"><strong>4行</strong></div></div><div class="bar-axis" aria-hidden="true"><span>0</span><span>4行</span></div></div><details class="chart-table"><summary>查看图表数据</summary><table><thead><tr><th>项目</th><th>数值行</th></tr></thead><tbody><tr><th>第 1 天</th><td>0</td></tr><tr><th>第 2 周</th><td>1</td></tr><tr><th>第 3 个月</th><td>4</td></tr></tbody></table></details><figcaption class="data-note">柱值为图 2 三格中 Gotchas 一节的条目数，由截图逐条数出。第 1 天该节尚未出现，记 0。图上的三个时点分别是第 1 天、第 2 周、第 3 个月；原文没有给更细的时间点，也没有说三个时点之间是否还有别的版本。</figcaption></figure><h3>一条曲线，两个点</h3>
+<figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本文重绘 · 原图 Day 1 / Week 2 / Month 3 三格</span><h3>Billing Lib 的 Gotchas 在三个时点的行数</h3></div><span class="source-badge">原文 Build a gotchas section 配图（图 2）</span></div><div class="bars-chart"><div class="bar-row"><div class="bar-label">第 1 天</div><div class="bar-track" role="img" aria-label="第 1 天：0行"><span class="bar-fill" style="width:0%"></span></div><div class="bar-values"><strong>0行</strong></div></div><div class="bar-row"><div class="bar-label">第 2 周</div><div class="bar-track" role="img" aria-label="第 2 周：1行"><span class="bar-fill" style="width:25%"></span></div><div class="bar-values"><strong>1行</strong></div></div><div class="bar-row"><div class="bar-label">第 3 个月</div><div class="bar-track" role="img" aria-label="第 3 个月：4行"><span class="bar-fill" style="width:100%"></span></div><div class="bar-values"><strong>4行</strong></div></div><div class="bar-axis" aria-hidden="true"><span>0</span><span>4行</span></div></div><details class="chart-table"><summary>查看图表数据</summary><table><thead><tr><th>项目</th><th>数值（行）</th></tr></thead><tbody><tr><th>第 1 天</th><td>0</td></tr><tr><th>第 2 周</th><td>1</td></tr><tr><th>第 3 个月</th><td>4</td></tr></tbody></table></details><figcaption class="data-note">柱值为图 2 三格中 Gotchas 一节的条目数，由截图逐条数出。第 1 天该节尚未出现，记 0。图上的三个时点分别是第 1 天、第 2 周、第 3 个月；原文没有给更细的时间点，也没有说三个时点之间是否还有别的版本。</figcaption></figure><h3>一条曲线，两个点</h3>
 <p>把「每次新失败加一行」写成一个过程：设这个 skill 一共会遇到 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span></span> 种不同的失败模式，已经被记下的比例随时间按固定速率逼近 1，则第 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span> 天的行数是</p>
 <div class="display-math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>M</mi><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(t) = M\left(1 - e^{-\lambda t}\right)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">G</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2491em;vertical-align:-0.35em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size1">(</span></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">λ</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size1">)</span></span></span></span></span></span></span></div><p>这个形式的含义是：越往后越难遇到<strong>新的</strong>失败模式，因为常见的已经记完了。</p>
 <p><strong>手算。</strong> 用图 2 的两个点定参数：第 14 天（第 2 周）<span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>，</span>第 90 天（第 3 个月）<span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">G = 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span>。</span>先由第一点得</p>

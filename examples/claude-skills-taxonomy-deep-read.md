@@ -39,27 +39,6 @@ Anthropic 内部有数百个 skill 在活跃使用，其中大量用于 Claude C
 
 **深读对象**为 Anthropic 官方博客 2026 年 6 月 3 日发布的文章 [Lessons from building Claude Code: How we use skills](https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/)。[点此打开原文 ↗](https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/)
 
-| 原文位置 | 内容 | 本页处理 |
-| --- | --- | --- |
-| 标题与页头 | 作者、分类 Skills、11 分钟 | 导语交代 |
-| What are skills? | 文件夹、脚本、资源、动态钩子 | 01 讲解并给出拆分 |
-| Types of skills 引言 | 九个簇、单类归属、不是定论 | 02 讲解并形式化 |
-| 九类小节与图 A | 每类的用途与命名示例 | 03 逐类走查并清点 |
-| Product verification | 影响最可测、值得一周 | 03 讲解，15 手算投入回收 |
-| Tips 九条 | 编写建议 | 04 至 12 分章 |
-| 图 2 与 Gotchas | 三个月从 0 行到 4 行 | 05 拟合增长曲线 |
-| 图 B 与渐进披露 | 枢纽加四个辐条 | 06 手算一份与四份 |
-| 图 C 与铁路化 | 六步对三句 | 07 手算失效率 |
-| 图 D 与配置 | config.json 与两次询问 | 08 手算摊薄 |
-| 图 E 与 description | 摘要对触发词 | 09 手算召回 |
-| 图 F 与记忆 | 三天六条日志 | 10 手算读取成本 |
-| 图 G、图 H 与脚本 | 三个函数、一次组合 | 11 手算 −60% 的合成 |
-| 按需钩子 | 两个例子、会话级生效 | 12 手算常开与按需 |
-| 分发 | 入仓与市场两条路 | 13 对照卡与上下文税 |
-| 市场、组合、度量 | 四步流程、按名引用、钩子日志 | 14 讲解并手算 |
-| Get started | 仍在演化、从小处起步 | 15 边界与起步顺序 |
-| Related posts | 站内导航 | 不处理 |
-
 ```paper-map
 {"thesis":"Anthropic 把内部数百个 skill 归成九类：好 skill 落在单一类别，最高信号的一节 Gotchas 随失败增长，分发与触发各自有一套制度。原文没有给出任何效果测量，能复算的只有计数与图上的行数。","reader":"适合写提示词、搭智能体、维护团队内部工具链的读者；需要知道 skill 指一个可被模型发现并按需读取的指令文件夹，而不只是一段文本。","goals":["用单一类别判据检查一个 skill 是不是管得太宽","把一条 skill 的上下文成本拆成清单里的描述与被触发时的正文","读懂 Gotchas 那三个时点的行数能推出什么、不能推出什么","判断入仓与插件市场两种分发各自把选择权交给了谁"],"outcome":"能判断一个 skill 该不该写、该在哪一步加东西，并知道原文哪些说法有计数支撑、哪些只是经验。","outcomeSource":"全文与图 A、图 2","items":[{"number":"01","label":"定义","signal":"文件夹不是文件","text":"skill 是含脚本、资源、配置与钩子的文件夹；把它当 markdown 会丢掉一半设计空间。","source":"What are skills?"},{"number":"02","label":"分类","signal":"九类，单一归属","text":"全量盘点后聚成九类；跨类的 skill 会混淆 agent，分类学的用途是找自己库里的空档。","source":"Types of skills、图 A"},{"number":"03","label":"验证","signal":"唯一被点名的一类","text":"原文说验证类对输出质量的提升最可测，值得一名工程师花一周打磨，但没有给效果数字。","source":"Product verification"},{"number":"04","label":"迭代","signal":"Gotchas 变长","text":"最高信号的一节按失败逐条追加；图 2 的三个月从 0 行到 4 行。","source":"Build a gotchas section、图 2"},{"number":"05","label":"上下文","signal":"枢纽与辐条","text":"SKILL.md 做症状到文件的路由表，细节拆到子文件；一次只读需要的那一份。","source":"Use the file system、图 B"},{"number":"06","label":"规模","signal":"分发与度量","text":"入仓或 plugins 市场；每入仓一个 skill 都给每次会话加一点上下文；用钩子日志找低触发。","source":"Distributing、Measuring skills"}]}
 ```

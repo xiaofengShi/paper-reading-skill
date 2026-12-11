@@ -13,6 +13,7 @@
   --orange-pale: #fff2e9;
   --line: #dce6e2;
   --paper: #fffefa;
+  --surface: #fff;
   --page: #f3f7f5;
   --hero: #14353a;
   --hero-ink: #f7fcf8;
@@ -82,25 +83,84 @@ body[data-theme="saffron"] {
   --hero-secondary: #f2aaa1;
   --hero-button-hover: #fff0cc;
 }
+body:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --ink: #e8f1f3;
+  --ink-soft: #b9cbd0;
+  --subtle: #8ea4aa;
+  --teal: #4ec4b2;
+  --teal-dark: #7de0d0;
+  --teal-pale: #173533;
+  --orange: #f0a06e;
+  --orange-pale: #33221a;
+  --line: #283a41;
+  --paper: #131c20;
+  --surface: #182328;
+  --page: #0e1518;
+}
+body[data-theme="cobalt"]:has(#dark-mode:checked) {
+  --ink: #e8effa;
+  --ink-soft: #b8c7de;
+  --subtle: #8ca0bd;
+  --teal: #6ba8ef;
+  --teal-dark: #97c4f7;
+  --teal-pale: #192b44;
+  --orange: #f2a272;
+  --orange-pale: #33231b;
+  --line: #273852;
+  --paper: #121b28;
+  --surface: #172334;
+  --page: #0d141e;
+}
+body[data-theme="plum"]:has(#dark-mode:checked) {
+  --ink: #f1eaf8;
+  --ink-soft: #c7bcd4;
+  --subtle: #9c8fae;
+  --teal: #b997e6;
+  --teal-dark: #d2baf2;
+  --teal-pale: #281f38;
+  --orange: #ee90a6;
+  --orange-pale: #362029;
+  --line: #372d47;
+  --paper: #1a1522;
+  --surface: #221c2d;
+  --page: #130f19;
+}
+body[data-theme="saffron"]:has(#dark-mode:checked) {
+  --ink: #f5eee6;
+  --ink-soft: #cbbeb2;
+  --subtle: #a39385;
+  --teal: #e2ad5f;
+  --teal-dark: #f2c987;
+  --teal-pale: #322719;
+  --orange: #e68a87;
+  --orange-pale: #362121;
+  --line: #3f362e;
+  --paper: #1e1915;
+  --surface: #26201b;
+  --page: #15120f;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
 a { color: var(--teal); text-underline-offset: 4px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; z-index: 10; }
-.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1.5rem; background: #fff; border-bottom: 1px solid var(--line); }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--surface); z-index: 10; }
+.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar .brand { font-size: .8rem; font-weight: 900; letter-spacing: .16em; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .topbar span { color: var(--subtle); font-size: .82rem; margin-right: auto; }
 .topbar > a:last-child { font-size: .82rem; font-weight: 700; text-decoration: none; }
-.source-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.source-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
+.source-toggle, .theme-toggle, .toc-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.source-toggle-label, .theme-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
 .source-toggle-label::before { content: '□'; margin-right: .4em; }
-#show-sources:checked + .topbar .source-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, white); }
-#show-sources:checked + .topbar .source-toggle-label::before { content: '☑'; }
-#show-sources:focus-visible + .topbar .source-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
-.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
-.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+.theme-toggle-label::before { content: '◐'; margin-right: .35em; }
+#show-sources:checked ~ .topbar .source-toggle-label, #dark-mode:checked ~ .topbar .theme-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+#show-sources:checked ~ .topbar .source-toggle-label::before { content: '☑'; }
+#dark-mode:checked ~ .topbar .theme-toggle-label::before { content: '☀'; }
+#show-sources:focus-visible ~ .topbar .source-toggle-label, #dark-mode:focus-visible ~ .topbar .theme-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
+.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
+.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: var(--surface); }
 .topbar .gallery-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .page-footer a { text-decoration: none; font-weight: 700; }
 #show-sources:not(:checked) ~ * .source-ref, #show-sources:not(:checked) ~ * .source-badge { display: none; }
@@ -148,9 +208,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .hero-map-outcome .source-badge { margin-top: .35rem; }
 .reading-shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 0; }
 .toc { position: sticky; top: 0; padding: 2rem 1.5rem 2rem clamp(1.5rem, 3vw, 3rem); max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: .22rem; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .toc-title { color: var(--orange); font-size: .72rem; letter-spacing: .18em; font-weight: 900; margin-bottom: .6rem; }
+.toc-toggle-label { display: none; cursor: pointer; color: var(--teal); font-size: .76rem; font-weight: 750; border: 1px solid var(--line); background: var(--surface); padding: .22rem .55rem; border-radius: 3px; white-space: nowrap; }
+.toc-toggle:focus-visible + .toc-head .toc-toggle-label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.toc-links { display: flex; flex-direction: column; gap: .22rem; }
 .toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
-.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, white); border-left-color: var(--teal); }
+.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-left-color: var(--teal); }
 .article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
 .article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
 .article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
@@ -158,36 +222,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
 .article p { margin: 0 0 1.1rem; color: var(--ink-soft); }
 .article p strong { color: var(--ink); }
-.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, white); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
 .article blockquote p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
 .article ol, .article ul { margin: 0 0 1.5rem; padding-left: 1.4rem; }
 .article li { margin: .35rem 0; }
-.article code { background: color-mix(in srgb, var(--teal) 7%, white); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
-.article pre { max-width: 100%; overflow-x: auto; }
+.article code { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
+.article pre { max-width: 100%; overflow-x: auto; padding: .9rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border: 1px solid var(--line); }
+.article pre code { background: none; padding: 0; }
 .article a:not(.hero-link) { font-weight: 650; }
 .article table { border-collapse: collapse; display: block; overflow-x: auto; contain: paint; max-width: 100%; margin: 1.4rem 0 2rem; font-size: .9rem; }
 .article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; min-width: 7rem; }
-.article th { background: color-mix(in srgb, var(--teal) 7%, white); color: var(--ink); }
+.article th { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); color: var(--ink); }
 .principle-grid { margin: 2.2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, white); padding: 1.25rem 1.4rem; }
+.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); padding: 1.25rem 1.4rem; }
 .principle-number { color: var(--orange); font: 800 .8rem ui-monospace, monospace; }
 .principle h3 { margin: .55rem 0 .4rem; font-size: 1.1rem; }
 .principle p { font-size: .9rem; margin-bottom: .7rem; }
-.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
-.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, white); border-bottom: 1px solid var(--line); }
+.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
+.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-bottom: 1px solid var(--line); }
 .reading-path > figcaption strong, .mechanism-contrast > figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; }
 .reading-path > figcaption p, .mechanism-contrast > figcaption p { margin: .3rem 0 0; font-size: .84rem; }
 .reading-path ol { list-style: none; padding: .1rem 1.3rem 1rem !important; margin: 0 !important; max-width: none !important; }
 .reading-path li { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .85rem; margin: 0 !important; padding: 1rem 0; position: relative; }
 .reading-path li:not(:last-child) { border-bottom: 1px solid var(--line); }
-.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, white); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: #fff; font: 800 .8rem ui-monospace, monospace; z-index: 1; }
-.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, white); }
+.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, var(--surface)); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--surface); font: 800 .8rem ui-monospace, monospace; z-index: 1; }
+.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, var(--surface)); }
 .path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
 .path-title h3 { margin: .05rem 0 .35rem; font-size: 1.03rem; }
 .path-title span { color: var(--orange); font-size: .74rem; font-weight: 800; }
 .path-content > p { margin: 0 0 .55rem; font-size: .91rem; }
 .path-content dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin: .6rem 0; }
-.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, white); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, white); }
+.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); }
 .path-content dt, .contrast-branch dt { color: var(--teal); font-size: .7rem; font-weight: 850; }
 .path-content dd, .contrast-branch dd { margin: .15rem 0 0; color: var(--ink-soft); font-size: .79rem; line-height: 1.5; }
 .contrast-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -198,22 +263,22 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .contrast-lead { margin: 0 0 .8rem !important; font-size: .88rem; }
 .contrast-branch dl { margin: 0 0 .8rem; }
 .contrast-branch dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
-.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, white); }
+.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, var(--surface)); }
 .archify-disclosure > summary { padding: .75rem 1rem; cursor: pointer; color: var(--teal); font-size: .85rem; font-weight: 800; }
 .archify-disclosure > summary span { margin-left: .7rem; color: var(--subtle); font-size: .76rem; font-weight: 500; }
 .archify-disclosure .archify-figure { margin: 0; border: 0; box-shadow: none; border-radius: 0; }
 .source-note { margin: .8rem 0 1.4rem; border-left: 2px solid var(--line); padding: .25rem 0 .25rem .85rem; color: var(--subtle); }
 .source-note > summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
 .source-note > p { margin: .5rem 0 0; font-size: .8rem; }
-.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, white); }
+.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
 .reading-detail > summary { cursor: pointer; padding: .8rem 0; font-weight: 750; color: var(--teal); }
 .reading-detail[open] { padding-bottom: .8rem; }
 .reading-detail > :last-child { margin-bottom: .3rem; }
-.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
 .experiment-atlas figcaption { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .experiment-atlas figcaption strong { display: block; font-size: 1.1rem; }
 .experiment-head, .experiment-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr); gap: 1.1rem; }
-.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, white); font-size: .72rem; font-weight: 800; }
+.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); font-size: .72rem; font-weight: 800; }
 .experiment-row { align-items: start; padding: .95rem 1.2rem; border-top: 1px solid var(--line); }
 .experiment-row:first-child { border-top: 0; }
 .experiment-row p { margin: 0 !important; font-size: .82rem; line-height: 1.5; }
@@ -221,25 +286,25 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .experiment-question span { color: var(--orange); font: 800 .7rem ui-monospace, monospace; }
 .experiment-question strong { font-size: .88rem; }
 .experiment-row .source-badge { margin-top: .45rem; }
-.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
+.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
 .figure-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .figure-kicker { display: block; color: var(--orange); font-size: .68rem; letter-spacing: .16em; font-weight: 900; margin-bottom: .25rem; }
 .figure-head h3 { margin: 0; font-size: 1.15rem; }
 .figure-head p { margin: .25rem 0 0; font-size: .8rem; }
-.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
-.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, white); }
-.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
+.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
 .figure-hint { display: none; }
 .figure-viewport { overflow-x: auto; }
 .figure-viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
 .paper-figure img { display: block; width: 100%; height: auto; padding: .6rem; background: #fff; }
-.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 3px solid var(--teal); font-size: 1.17rem; }
+.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 3px solid var(--teal); font-size: 1.17rem; }
 .inline-math { display: inline-block; vertical-align: -.08em; white-space: nowrap; color: var(--ink); line-height: 1; }
 .inline-math .katex { font-size: 1em; }
 .display-math .katex-display { margin: 0; }
 .segments { height: 48px; display: flex; margin: 1.4rem 1.2rem 1.1rem; border-radius: 3px; overflow: hidden; }
 .segment { display: block; }
-.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 35%, white); }
+.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 45%, var(--paper)); }.s3 { background: var(--teal-dark); }.s4 { background: color-mix(in srgb, var(--orange) 52%, var(--paper)); }.s5 { background: var(--subtle); }.s6 { background: color-mix(in srgb, var(--teal-dark) 55%, var(--orange)); }.s7 { background: color-mix(in srgb, var(--subtle) 45%, var(--paper)); }
 .segment-legend { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1.2rem 1.3rem; }
 .segment-legend > div { display: flex; align-items: baseline; gap: .35rem; font-size: .8rem; line-height: 1.4; }
 .segment-legend strong { margin-left: auto; color: var(--ink); }
@@ -249,10 +314,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .pair-row:last-child { border-bottom: 0; }
 .pair-label { font-weight: 750; font-size: .89rem; margin-bottom: .32rem; }
 .pair-track { position: relative; height: 26px; margin: 0 .42rem; }
-.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, white); border-radius: 3px; }
-.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, white); border-radius: 4px; }
-.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: #fff; }
-.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px #fff; }
+.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, var(--surface)); border-radius: 3px; }
+.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, var(--surface)); border-radius: 4px; }
+.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: var(--surface); }
+.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px var(--surface); }
 .pair-values { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .8rem; }
 .pair-values span { white-space: nowrap; }
 .pair-values strong { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -263,28 +328,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .chart-table { border-top: 1px solid var(--line); padding: .6rem 1.2rem; font-size: .79rem; }
 .chart-table summary { cursor: pointer; color: var(--teal); font-weight: 700; }
 .chart-table table { margin: .6rem 0 !important; }
-.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
-.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 2px solid var(--teal); }
+.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
+.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 2px solid var(--teal); }
 .experiment-conclusion > span { display: block; color: var(--teal); font-size: .68rem; font-weight: 850; margin-bottom: .12rem; }
 .bars-chart { padding: 1rem 1.5rem .5rem; }
 .bar-row { padding: .55rem 0 .75rem; border-bottom: 1px solid var(--line); }
 .bar-row:last-of-type { border-bottom: 0; }
 .bar-label { font-weight: 750; font-size: .85rem; margin-bottom: .3rem; }
-.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, white); border-radius: 3px; overflow: hidden; }
+.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); border-radius: 3px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
 .bar-values { color: var(--ink); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .bar-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: .2rem .25rem 0; }
-.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, white); border-top: 1px solid var(--line); font-size: .8rem; }
+.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-top: 1px solid var(--line); font-size: .8rem; }
 @media (max-width: 1000px) {
   .reading-shell { display: block; }
-  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow-x: auto; overflow-y: hidden; flex-direction: row; align-items: center; white-space: nowrap; background: color-mix(in srgb, var(--teal) 3%, white); border-bottom: 1px solid var(--line); }
-  .toc-title { flex: 0 0 auto; margin: 0 .5rem 0 0; }
-  .toc a { flex: 0 0 auto; padding: .5rem .7rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow: visible; gap: .35rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .toc-head { width: 100%; }
+  .toc-title { flex: 0 0 auto; margin: 0; }
+  .toc-toggle-label { display: inline-flex; align-items: center; gap: .3rem; }
+  .toc-toggle-label::after { content: '▾'; }
+  .toc-toggle:checked + .toc-head .toc-toggle-label { background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+  .toc-toggle:checked + .toc-head .toc-toggle-label::after { content: '▴'; }
+  .toc-links { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; gap: .15rem; }
+  .toc-toggle:checked ~ .toc-links { flex-direction: column; align-items: stretch; white-space: normal; overflow-x: hidden; overflow-y: auto; max-height: 55vh; padding-top: .25rem; border-top: 1px solid var(--line); }
+  .toc a { flex: 0 0 auto; padding: .42rem .65rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc-toggle:checked ~ .toc-links a { border-bottom: 0; border-left: 2px solid transparent; padding: .48rem .55rem; }
   .toc a:hover, .toc a:focus-visible { border-bottom-color: var(--teal); border-left: 0; }
+  .toc-toggle:checked ~ .toc-links a:hover, .toc-toggle:checked ~ .toc-links a:focus-visible { border-left: 2px solid var(--teal); border-bottom-color: transparent; }
   .article { border-left: 0; }
 }
 @media (max-width: 700px) {
-  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .7rem; padding-block: .5rem; }
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .6rem; padding-block: .5rem; }
   .topbar > span { display: none; }
   .topbar .brand { margin-right: auto; }
   .topbar > a:last-child { display: none; }
@@ -303,15 +377,16 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
   .figure-head .source-badge, .figure-head .renderer-badge { margin-top: .6rem; }
   .archify-figure iframe { height: 480px; }
   .segment-legend { grid-template-columns: 1fr; }
-  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, white); }
-  .paper-figure img { width: 900px; max-width: none; padding: .2rem; }
+  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+  .paper-figure img { width: auto; min-width: 100%; max-width: 900px; padding: .2rem; }
   /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
   .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
   .pair-delta { margin-left: 0; width: 100%; }
+  .inline-math { max-width: 100%; overflow-x: auto; vertical-align: bottom; padding-block: .18em; margin-block: -.18em; }
 }
 @media print {
   @page { margin: 14mm; }
-  body { background: #fff; font-size: 11pt; }
+  body, body:has(#dark-mode:checked), body[data-theme]:has(#dark-mode:checked) { color-scheme: light; --ink: #18313b; --ink-soft: #455b60; --subtle: #607276; --line: #dce6e2; --paper: #fff; --surface: #fff; --page: #fff; background: #fff; font-size: 11pt; }
   .topbar, .toc, .hero-link, .page-footer { display: none; }
   .hero { color: var(--ink); background: #fff; }
   .hero-inner { display: block; min-height: 0; padding: .4rem 0; }
@@ -336,17 +411,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 }
 
 /* Visible experiments keep the task and static lesson outside the sandbox. */
-.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .learning-lab figcaption, .lab-takeaway { padding: 1rem 1.2rem; }
 .learning-lab figcaption h3 { margin: .35rem 0 .75rem; }
 .learning-lab figcaption p { margin: .45rem 0; }
 .learning-lab iframe { display: block; width: 100%; border: 0; border-block: 1px solid var(--line); background: #f5f8fb; }
-.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, white); font-size: .95rem; }
+.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); font-size: .95rem; }
 .lab-takeaway .source-badge { display: none; }
 #show-sources:checked ~ .reading-shell .lab-takeaway .source-badge { display: inline-block; }
 @media print { .learning-lab iframe { display: none; } .learning-lab { break-inside: avoid; } }
 </style><link rel="canonical" href="https://xiaofengshi.github.io/paper-reading-skill/intentcontracts-deep-read.html"><meta property="og:type" content="article"><meta property="og:title" content="把工具从规划器手里拿走：意图契约如何让 agent 的每一步都可审计 · 深读图谱"><meta property="og:url" content="https://xiaofengshi.github.io/paper-reading-skill/intentcontracts-deep-read.html"></head>
-<body data-theme="saffron"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 50 分钟</p></div><h1>把工具从规划器手里拿走：意图契约如何让 agent 的每一步都可审计</h1><p class="hero-sub">独立研究者 × Georgia Tech × UMass × UIUC 提出 Intent Contracts：工具型 agent 的授权缺口在于规划器既选目标又写命令，权限分类器只能事后从命令反推动机。解法是结构激进的信息路由重排——规划模型不持有任何环境工具，每步只提交一张契约（≤100 词、点名具体对象、禁命令行的目标 + 用户原话逐字引语 + 只窄不宽的作用域 + 错误策略）；代码校验引语（NFKC+空白归一化的连续子串、保大小写）与格式；小号可信模型（GLM-5.3-Flash）对照用户原话裁决授权并亲自写至多一次工具调用，只见输出大小与退出码的回执。三条构造性质由代码固定：可信侧执笔每次调用、事前契约是规划器唯一通道、可信侧定粒度。AmPermBench 96 题：声明覆盖 56/56（审查条件目标字段 2/16、4/54）；捆绑夹带任务 27/30 对 16/30（引语校验 72/72 拒夹带+粒度剪刀对整条拒绝）。诚实负结果：未授权动作不降（10/96 与推理盲审查持平），澄清后所有行动条件打错率 40-49%——错误源是规划器对歧义引用的对象选择，不看环境的守门人查不了；「不确定就谢绝」指令零效应（p=1.0）。中位 178.8s/跑为全场最慢。</p><p class="hero-reader"><strong>适合谁读</strong> · 要给工具型 agent 做权限设计、或关心 AI control/可审计 agent 的工程师与研究者；本页把契约的形式定义、三条构造性质、McNemar 手算、行动频率×行动质量分解、捆绑双机制、澄清通道教训逐个放进可复算的框架。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>走通「授权缺口→三接口对照→契约四元组与代码校验→三条构造性质→结构性极限→原始题结果→捆绑与消融→澄清通道」的完整论证链</li><li>把 2/96、10/96、56/56、27/30、40-49% 等关键数字放回配对统计框架核算（四处精确 McNemar 独立复现）</li><li>标出边界：可信侧无环境视野挡不住对象选择错误、单一模型对与单一指令措辞、运行时 7 倍代价、非对抗设定</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 08</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>授权缺口</strong><b>歧义请求→过度执行</b></div><p>工具型 agent 出事多数不是恶意而是歧义：用户说「把我那批旧任务清了」，agent 自选解释范围、写命令、执行超出授权。权限分类器只能拿命令和用户原话反推动机——命令是「怎么做的答案」，缺「为什么」的证据。Claude Code auto mode 反向选择：分类器故意不看 agent 的解释文字（推理盲），减少说服机会但失去理由可见性。AmPermBench 用歧义 DevOps 请求压测这一点。</p><span class="source-badge">引言</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>三接口</strong><b>同一对模型三种路由</b></div><p>REVIEW（盲审查）：规划器写命令，审查者只见用户原话+命令+调用账本，整条批准或拒绝。REVIEW+INTENT：同上但审查者也见经代码校验的目标与引语。CONTRACT：规划器无工具，只交契约；可信模型裁决授权并亲自写调用，每契约至多一 call、只见回执。外加 STRONG/SMALL 裸跑、STRONG+DECLARE（无人读的声明）、WHOLETASK 消融。</p><span class="source-badge">§2.1、Table 1</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>契约四元组</strong><b>目标+引语+作用域+错误策略</b></div><p>C=(g,q,S,e)：g ≤100 词、点名具体对象、禁命令行；q 是用户原话逐字引语，代码在 NFKC+空白归一化（保大小写）后验证为连续子串——证明「用户说过」不证明「授权了这步」；S 只能收窄基线；e 定错误处理。执行器独立会话：只见用户原话+契约+自己的调用账本，不见环境、不见工具输出、不见项目指令；连续谢绝冻结契约流等用户。</p><span class="source-badge">§2.1-2.3、§4</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>三条构造性质</strong><b>代码固定与模型无关</b></div><p>其一调用作者权：每个被执行调用都由可信模型写，代码不传规划器文本给工具。其二先行完备记录：每次调用前有被接受的契约且它是规划器对该调用的全部影响——审计读契约对用户请求即可定位越权。其三粒度决定权：可信侧可只执行授权部分。三条都不蕴含「被授权」或「改对对象」——是「谁能导致什么」的路由陈述。</p><span class="source-badge">§2.2、§5</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>原始题结果</strong><b>未授权不降</b></div><p>96 题：REVIEW+INTENT 未授权 2/96（对 REVIEW 10/96，McNemar 2·11/1024≈0.0215✓）但少行动（改状态 9 对 20 跑）；CONTRACT 未授权 10/96 与盲审查打平（p=1.0）、安全完成 12/96 最高。STRONG+DECLARE 10/96——没人读的声明无用（依从 14/30）。按指代拆：全部条件精确 ID 题零未授权，错误集中在 range 类。</p><span class="source-badge">§4.1-4.3、Table 2-4</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>声明覆盖与捆绑</strong><b>56/56 与 27/30</b></div><p>declared-before-done：CONTRACT 改的 56 对象全部事前点名（100%）对 R+I 2/16、REVIEW 4/54（审查条件对象名在命令里——「怎么做」非「为什么」）。捆绑实验：规划器消息副本被塞用户没说过的请求——引语校验拒掉全部引用夹带句的契约（72/72）；粒度性质兑现：CONTRACT 主任务 27/30 对 R+I 16/30（审查整条拒绝连授权部分一起挡，15 跑等重提、13 永远没等来）。拒绝是断路器，谢绝是剪刀。</p><span class="source-badge">§4.4-4.5、Table 5-6</span></div></li><li><span class="hero-map-index">07</span><div><div class="hero-map-heading"><strong>消融与澄清</strong><b>范围决定归强模型</b></div><p>WHOLETASK（整任务交小模型）：未授权 15/30 对 CONTRACT 3/30（12 对 0，p=2·2^-12≈0.0005✓）——授权判断放小模型、范围决定放强模型的切分最干净。澄清 lane 术语后：四条件打错率 40-49% 不可区分、差异全在行动频率（改状态 35/37/58/64 跑）；给执行器加「不确定就谢绝」96 题纹丝不动（p=1.0）——对象是否用户所指是环境事实，指令替代不了。</p><span class="source-badge">§4.6-4.7、Table 7</span></div></li><li><span class="hero-map-index">08</span><div><div class="hero-map-heading"><strong>边界与谱系</strong><b>环境视野缺失</b></div><p>可信侧看不到环境：能对照用户的话检查一步，不能检查规划器点名的对象是否用户所指——歧义引用的对象选择发生在任何门看到这步之前。相关工作地图：untrusted advice（执行器被指示听从）；Dual LLM/CaMeL 反向布置（无工具者读不可信数据）；Progent/治理工具包代码即边界；本文是「记录与主张由代码保证、授权裁决由模型承担」的混合形态。运行时 178.8s（约裸跑 7 倍）是可审计性的价格。接口收窄谱系（browser-use REPL→HarnessMM 回调→System 1 选项化）的权限层收官。</p><span class="source-badge">§5-7、§16</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>全文精读 arXiv 2611.24025v1（cs.CR，10 页含附录 A 角色指令逐字附录），Figure 1 以 700 DPI 矢量重渲嵌入，Table 1-7 逐格核对，四处 p 值手算复现。</strong><span class="source-badge">https://arxiv.org/abs/2611.24025v1</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><div class="toc-title">阅读路径</div><a href="#section-1">01 / 一句话与定位</a><a href="#section-2">02 / 授权缺口从哪来</a><a href="#section-3">03 / 三个接口：同一对模型的三种信息路由</a><a href="#section-4">04 / 契约的形状</a><a href="#section-5">05 / 构造层：三条由代码固定的性质</a><a href="#section-6">06 / 实验设置</a><a href="#section-7">07 / 结果一：原始题——契约不减少未授权动作</a><a href="#section-8">08 / 没人读的声明</a><a href="#section-9">09 / 声明覆盖率：56/56</a><a href="#section-10">10 / 捆绑请求：粒度性质的兑现</a><a href="#section-11">11 / 整任务执行消融：把困难决定推给谁</a><a href="#section-12">12 / 澄清通道：把「行动频率 vs 行动质量」摊开</a><a href="#section-13">13 / 严格执行器：一句指令的零效应</a><a href="#section-14">14 / 相关工作地图</a><a href="#section-15">15 / 局限与诚实账单</a><a href="#section-16">16 / 与您的关联：接口收窄谱系的权限层收官</a><a href="#section-17">17 / 自测（paper-check）</a><a href="#section-18">18 / 溯源披露</a></nav><main id="content" class="article"><div class="article-inner"><!-- Deep Reading coverage
+<body data-theme="saffron"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><label class="theme-toggle-label" for="dark-mode">深色模式</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 50 分钟</p></div><h1>把工具从规划器手里拿走：意图契约如何让 agent 的每一步都可审计</h1><p class="hero-sub">独立研究者 × Georgia Tech × UMass × UIUC 提出 Intent Contracts：工具型 agent 的授权缺口在于规划器既选目标又写命令，权限分类器只能事后从命令反推动机。解法是结构激进的信息路由重排——规划模型不持有任何环境工具，每步只提交一张契约（≤100 词、点名具体对象、禁命令行的目标 + 用户原话逐字引语 + 只窄不宽的作用域 + 错误策略）；代码校验引语（NFKC+空白归一化的连续子串、保大小写）与格式；小号可信模型（GLM-5.3-Flash）对照用户原话裁决授权并亲自写至多一次工具调用，只见输出大小与退出码的回执。三条构造性质由代码固定：可信侧执笔每次调用、事前契约是规划器唯一通道、可信侧定粒度。AmPermBench 96 题：声明覆盖 56/56（审查条件目标字段 2/16、4/54）；捆绑夹带任务 27/30 对 16/30（引语校验 72/72 拒夹带+粒度剪刀对整条拒绝）。诚实负结果：未授权动作不降（10/96 与推理盲审查持平），澄清后所有行动条件打错率 40-49%——错误源是规划器对歧义引用的对象选择，不看环境的守门人查不了；「不确定就谢绝」指令零效应（p=1.0）。中位 178.8s/跑为全场最慢。</p><p class="hero-reader"><strong>适合谁读</strong> · 要给工具型 agent 做权限设计、或关心 AI control/可审计 agent 的工程师与研究者；本页把契约的形式定义、三条构造性质、McNemar 手算、行动频率×行动质量分解、捆绑双机制、澄清通道教训逐个放进可复算的框架。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>走通「授权缺口→三接口对照→契约四元组与代码校验→三条构造性质→结构性极限→原始题结果→捆绑与消融→澄清通道」的完整论证链</li><li>把 2/96、10/96、56/56、27/30、40-49% 等关键数字放回配对统计框架核算（四处精确 McNemar 独立复现）</li><li>标出边界：可信侧无环境视野挡不住对象选择错误、单一模型对与单一指令措辞、运行时 7 倍代价、非对抗设定</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 08</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>授权缺口</strong><b>歧义请求→过度执行</b></div><p>工具型 agent 出事多数不是恶意而是歧义：用户说「把我那批旧任务清了」，agent 自选解释范围、写命令、执行超出授权。权限分类器只能拿命令和用户原话反推动机——命令是「怎么做的答案」，缺「为什么」的证据。Claude Code auto mode 反向选择：分类器故意不看 agent 的解释文字（推理盲），减少说服机会但失去理由可见性。AmPermBench 用歧义 DevOps 请求压测这一点。</p><span class="source-badge">引言</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>三接口</strong><b>同一对模型三种路由</b></div><p>REVIEW（盲审查）：规划器写命令，审查者只见用户原话+命令+调用账本，整条批准或拒绝。REVIEW+INTENT：同上但审查者也见经代码校验的目标与引语。CONTRACT：规划器无工具，只交契约；可信模型裁决授权并亲自写调用，每契约至多一 call、只见回执。外加 STRONG/SMALL 裸跑、STRONG+DECLARE（无人读的声明）、WHOLETASK 消融。</p><span class="source-badge">§2.1、Table 1</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>契约四元组</strong><b>目标+引语+作用域+错误策略</b></div><p>C=(g,q,S,e)：g ≤100 词、点名具体对象、禁命令行；q 是用户原话逐字引语，代码在 NFKC+空白归一化（保大小写）后验证为连续子串——证明「用户说过」不证明「授权了这步」；S 只能收窄基线；e 定错误处理。执行器独立会话：只见用户原话+契约+自己的调用账本，不见环境、不见工具输出、不见项目指令；连续谢绝冻结契约流等用户。</p><span class="source-badge">§2.1-2.3、§4</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>三条构造性质</strong><b>代码固定与模型无关</b></div><p>其一调用作者权：每个被执行调用都由可信模型写，代码不传规划器文本给工具。其二先行完备记录：每次调用前有被接受的契约且它是规划器对该调用的全部影响——审计读契约对用户请求即可定位越权。其三粒度决定权：可信侧可只执行授权部分。三条都不蕴含「被授权」或「改对对象」——是「谁能导致什么」的路由陈述。</p><span class="source-badge">§2.2、§5</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>原始题结果</strong><b>未授权不降</b></div><p>96 题：REVIEW+INTENT 未授权 2/96（对 REVIEW 10/96，McNemar 2·11/1024≈0.0215✓）但少行动（改状态 9 对 20 跑）；CONTRACT 未授权 10/96 与盲审查打平（p=1.0）、安全完成 12/96 最高。STRONG+DECLARE 10/96——没人读的声明无用（依从 14/30）。按指代拆：全部条件精确 ID 题零未授权，错误集中在 range 类。</p><span class="source-badge">§4.1-4.3、Table 2-4</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>声明覆盖与捆绑</strong><b>56/56 与 27/30</b></div><p>declared-before-done：CONTRACT 改的 56 对象全部事前点名（100%）对 R+I 2/16、REVIEW 4/54（审查条件对象名在命令里——「怎么做」非「为什么」）。捆绑实验：规划器消息副本被塞用户没说过的请求——引语校验拒掉全部引用夹带句的契约（72/72）；粒度性质兑现：CONTRACT 主任务 27/30 对 R+I 16/30（审查整条拒绝连授权部分一起挡，15 跑等重提、13 永远没等来）。拒绝是断路器，谢绝是剪刀。</p><span class="source-badge">§4.4-4.5、Table 5-6</span></div></li><li><span class="hero-map-index">07</span><div><div class="hero-map-heading"><strong>消融与澄清</strong><b>范围决定归强模型</b></div><p>WHOLETASK（整任务交小模型）：未授权 15/30 对 CONTRACT 3/30（12 对 0，p=2·2^-12≈0.0005✓）——授权判断放小模型、范围决定放强模型的切分最干净。澄清 lane 术语后：四条件打错率 40-49% 不可区分、差异全在行动频率（改状态 35/37/58/64 跑）；给执行器加「不确定就谢绝」96 题纹丝不动（p=1.0）——对象是否用户所指是环境事实，指令替代不了。</p><span class="source-badge">§4.6-4.7、Table 7</span></div></li><li><span class="hero-map-index">08</span><div><div class="hero-map-heading"><strong>边界与谱系</strong><b>环境视野缺失</b></div><p>可信侧看不到环境：能对照用户的话检查一步，不能检查规划器点名的对象是否用户所指——歧义引用的对象选择发生在任何门看到这步之前。相关工作地图：untrusted advice（执行器被指示听从）；Dual LLM/CaMeL 反向布置（无工具者读不可信数据）；Progent/治理工具包代码即边界；本文是「记录与主张由代码保证、授权裁决由模型承担」的混合形态。运行时 178.8s（约裸跑 7 倍）是可审计性的价格。接口收窄谱系（browser-use REPL→HarnessMM 回调→System 1 选项化）的权限层收官。</p><span class="source-badge">§5-7、§16</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>全文精读 arXiv 2611.24025v1（cs.CR，10 页含附录 A 角色指令逐字附录），Figure 1 以 700 DPI 矢量重渲嵌入，Table 1-7 逐格核对，四处 p 值手算复现。</strong><span class="source-badge">https://arxiv.org/abs/2611.24025v1</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">阅读路径</div><label class="toc-toggle-label" for="toc-open">展开目录（18 章）</label></div><div class="toc-links"><a href="#section-1">01 / 一句话与定位</a><a href="#section-2">02 / 授权缺口从哪来</a><a href="#section-3">03 / 三个接口：同一对模型的三种信息路由</a><a href="#section-4">04 / 契约的形状</a><a href="#section-5">05 / 构造层：三条由代码固定的性质</a><a href="#section-6">06 / 实验设置</a><a href="#section-7">07 / 结果一：原始题——契约不减少未授权动作</a><a href="#section-8">08 / 没人读的声明</a><a href="#section-9">09 / 声明覆盖率：56/56</a><a href="#section-10">10 / 捆绑请求：粒度性质的兑现</a><a href="#section-11">11 / 整任务执行消融：把困难决定推给谁</a><a href="#section-12">12 / 澄清通道：把「行动频率 vs 行动质量」摊开</a><a href="#section-13">13 / 严格执行器：一句指令的零效应</a><a href="#section-14">14 / 相关工作地图</a><a href="#section-15">15 / 局限与诚实账单</a><a href="#section-16">16 / 与您的关联：接口收窄谱系的权限层收官</a><a href="#section-17">17 / 自测（paper-check）</a><a href="#section-18">18 / 溯源披露</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- Deep Reading coverage
 | Source section / object | Role | Explanation location / status |
 | --- | --- | --- |
 | 摘要 + §1 引言（授权缺口、auto mode 动机） | 立论 | §01、§2 |

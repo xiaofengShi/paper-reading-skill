@@ -100,7 +100,7 @@ test('the runtime package has a verifiable small manifest and works without gall
       assert.equal(crypto.createHash('sha256').update(buffer).digest('hex'), file.sha256, file.path);
     }
     const runtimePackage = JSON.parse(fs.readFileSync(path.join(runtime, 'package.json'), 'utf8'));
-    assert.deepEqual(Object.keys(runtimePackage.scripts).sort(), ['doctor', 'init:reading', 'render']);
+    assert.deepEqual(Object.keys(runtimePackage.scripts).sort(), ['doctor', 'init:reading', 'lint:reading', 'render']);
     assert.deepEqual(runtimePackage.dependencies, JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).dependencies);
     assert.equal(runtimePackage.devDependencies, undefined);
     const runtimeLock = JSON.parse(fs.readFileSync(path.join(runtime, 'package-lock.json'), 'utf8'));
@@ -109,15 +109,18 @@ test('the runtime package has a verifiable small manifest and works without gall
     assert.ok(Object.values(runtimeLock.packages).every(dependency => !dependency.dev));
     assert.equal(fs.existsSync(path.join(runtime, 'examples')), false);
     assert.equal(fs.existsSync(path.join(runtime, 'docs')), false);
-    const readerTasks = fs.readFileSync(path.join(runtime, 'evals/reader-tasks.md'), 'utf8');
-    assert.doesNotMatch(readerTasks, /\]\(\.\.\/docs\//);
-    assert.match(readerTasks, /https:\/\/github\.com\/xiaofengShi\/paper-reading-skill\/blob\/main\/docs\//);
+    assert.equal(fs.existsSync(path.join(runtime, 'evals/reader-tasks.md')), false);
+    assert.equal(fs.existsSync(path.join(runtime, 'evals/fixtures')), false);
+    const qualityGate = fs.readFileSync(path.join(runtime, 'evals/reading-quality.md'), 'utf8');
+    assert.match(qualityGate, /https:\/\/github\.com\/xiaofengShi\/paper-reading-skill\/blob\/main\/evals\/reader-tasks\.md/);
     assert.match(fs.readFileSync(path.join(runtime, 'references/renderer-format.md'), 'utf8'), /\]\(assets\/paper-fig1\.png\)/, 'illustrative image syntax in a fenced code example stays literal');
     // Simulate dependencies installed separately, without network access in the test suite.
     fs.symlinkSync(path.join(root, 'node_modules'), path.join(runtime, 'node_modules'), 'junction');
     const doctor = run(path.join(runtime, 'scripts/doctor.cjs'), [], { cwd: runtime });
     assert.equal(doctor.status, 0, doctor.stderr);
     assert.match(doctor.stdout, /synthetic smoke render passed/);
+    const lintHelp = run(path.join(runtime, 'scripts/lint-reading.cjs'), ['--help'], { cwd: runtime });
+    assert.equal(lintHelp.status, 0, lintHelp.stderr);
     const starter = run(path.join(runtime, 'scripts/init-reading.cjs'), ['--out', path.join(temporary, 'first-reading'), '--title', 'Fresh paper']);
     assert.equal(starter.status, 0, starter.stderr);
     assert.match(fs.readFileSync(path.join(temporary, 'first-reading/reading.md'), 'utf8'), /<!-- paper-reading-mode: brief -->/);

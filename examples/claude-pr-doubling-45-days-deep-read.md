@@ -39,21 +39,6 @@
 
 **深读对象**为 Anthropic 官方博客 2026 年 12 月 8 日发布的文章 [Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/)。[点此打开原文 ↗](https://claude.dev/blog/our-prs-doubled-every-45-days/)
 
-| 原文位置 | 内容 | 处理 |
-| --- | --- | --- |
-| 标题、导语、FIG A | 每周合并数 23 周涨 12 倍；PR 约每 45 天翻倍 | 01 章，复算翻倍周期与分段速率 |
-| Earlier this year, we had a problem | 两种团队失效方式；哈佛 655 家企业研究；79% 已用 AI 审查 | 01、02 章，讨论为什么加一个审查者不够 |
-| Making PR approval tunable | Claude Approvals：确定性、细粒度、按意图与形状决定是否重审 | 03 章，手算重审节省 |
-| Identifying safe changes by looking at outcomes | 评审意见为何不能当标签；五类结局；12 个月数据 | 04 章，讨论正样本与未标注多数的差别 |
-| Getting Code Review to where green means something | 约 80% 事件召回；编码标准与评审行为的双向改造；FIG B | 05 章，手算召回与精度的关系、轮次与落地时长 |
-| Deciding what needs human review | 安全扫描、风险分类器、决策树的精度失败、描述式分类器、两档分流 | 06、07 章，手算误报的人工成本与平均审批次数 |
-| From one to zero | 合规与固有风险；CLI 启动路径重构；信任建设；96% 与三分之一；FIG C | 08 章，手算「恰好一人」占比并说明零审批的含义 |
-| The outer loop | 每日结局数据、评测基线（eval）、分类器更新；FIG D、FIG E；两条可用性 | 09 至 11 章，手算日频噪声、回退起数与停机分钟 |
-| Letting teams write their own policies | 横切分类不成立；默认策略加覆盖；四类自定义分类器；嵌套策略文件 | 12 章，手算统一阈值对低风险产品线的多余升级 |
-| From approval to merge | PR Steward：解冲突、修测试、绕开坏掉的 main，不批准也不合并 | 13 章，核对「每周数万次变更」 |
-| Focusing on developer experience | 三项中位时延；把开发体验当实证问题 | 14 章，手算倍数并指出三行加不起来 |
-| 文末表格 | 等待审批、落地到生产、首次推送到生产 | 14 章，全文搬入 |
-
 ```paper-map
 {"thesis":"PR 每 45 天翻倍之后，人工审批成了唯一的限速环节。Anthropic 把「哪些变更要人看」改成一条由结局数据调出来的策略：11 月初 96% 的变更以一人或零人审批落地，回退率从每千次 4.9 降到 1.6。","reader":"适合做工程效能、代码审查与变更管理的读者；需要知道 PR、revert、canary 与持续集成这些日常概念，不需要机器学习背景。","goals":["用 45 天翻倍复算 23 周的 12 倍，并说明平均值为什么掩盖了分段速率","分清「以评审意见为标签」与「以结局为标签」两种定义安全的做法","由 96% 与三分之一推出「恰好一人」的占比，并算出审批总次数的变化","判断 80% 召回与回退率下降三分之二各自能支持什么结论"],"outcome":"能按「先定结局、再建评测、再调评审、最后放松审批」的顺序，判断自己的团队卡在哪一步。","outcomeSource":"全文与 FIG A 至 FIG E","items":[{"number":"01","label":"问题","signal":"23 周 12 倍","text":"PR 大约每 45 天翻一倍；每周合并数从 6 月 1 日当周的 3,099 涨到 11 月 9 日当周的 38,876。","source":"引言、FIG A"},{"number":"02","label":"瓶颈","signal":"人还是闸门","text":"只加一个 AI 审查者不够。只要每个变更仍需人签字，人就是吞吐上限；一项 655 家企业的研究里，79% 已经用了 AI 代码审查。","source":"Earlier this year 一节"},{"number":"03","label":"策略","signal":"确定性与细粒度","text":"Claude Approvals 在每次变更上跑一组检查并规定谁批准；粒度细到「这类改动允不允许进这个文件」，只在意图或形状变了才要求重审。","source":"Making PR approval tunable"},{"number":"04","label":"标签","signal":"结局而非评论","text":"用 incident、公开 issue、revert、fix-forward 与 canary 阻断建 12 个月的评测集；评审意见主观、不全，建不了评测。","source":"Identifying safe changes 一节"},{"number":"05","label":"分流","signal":"两人、一人、零人","text":"高风险两人；低风险在信号全绿后一人，通常是发起者；到 11 月初 96% 一人或更少，约三分之一零审批。","source":"Deciding what needs human review、FIG C"},{"number":"06","label":"外环","signal":"每天回灌","text":"每天看可靠性、incident、bug、revert，对照 eval 基线，出问题就改分类器；回退率 4.9 降到 1.6，变更量涨 7.5 倍。","source":"The outer loop、FIG D、FIG E"}]}
 ```

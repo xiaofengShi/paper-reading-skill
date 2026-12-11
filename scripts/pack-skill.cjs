@@ -87,6 +87,7 @@ function main() {
     for (const file of filesUnder(sourceDirectory)) {
       const relative = path.relative(root, file).split(path.sep).join('/');
       if (directory === 'scripts' && relative.split('/').slice(1).some(part => /^(?:test-|build-|pack-skill\.cjs$|tests$|__tests__$)/.test(part))) continue;
+      if (directory === 'evals' && relative !== 'evals/reading-quality.md') continue;
       selected.set(relative, file);
     }
   }
@@ -144,10 +145,11 @@ function main() {
   pkg.scripts = {
     doctor: 'node scripts/doctor.cjs',
     'init:reading': 'node scripts/init-reading.cjs',
+    'lint:reading': 'node scripts/lint-reading.cjs',
     render: 'node scripts/render-reading.cjs',
   };
   contents.set('package.json', Buffer.from(JSON.stringify(pkg, null, 2) + '\n'));
-  contents.set('README.md', Buffer.from(`# Paper Reading Skill — runtime package\n\nThis lightweight package contains the skill instructions, references, quality gates, renderer, initializer, and a synthetic smoke fixture. Public reading examples remain in the [source repository](https://github.com/xiaofengShi/paper-reading-skill) and [gallery](https://xiaofengshi.github.io/paper-reading-skill/readings.html).\n\nUse Node.js 20 or newer. In this directory:\n\n\`\`\`bash\nnpm ci\nnpm run doctor\nnode scripts/init-reading.cjs --help\n\`\`\`\n\nInstall this whole directory as paper-reading in your agent's skills directory, then start a new agent session. Give the agent a complete PDF or accessible paper URL and ask it to use paper-reading. The initializer creates unfinished inputs; the doctor checks rendering. Neither command performs or verifies a scientific deep read.\n\nContributor and gallery links may open the full repository online. manifest.json records the byte size and SHA-256 of each packaged file. Dependencies are installed separately with the included lockfile.\n`));
+  contents.set('README.md', Buffer.from(`# Paper Reading Skill — runtime package\n\nThis lightweight package contains the skill instructions, references, quality gates, renderer, linter, initializer, and a synthetic smoke fixture. Public reading examples and reader-task answer keys remain in the [source repository](https://github.com/xiaofengShi/paper-reading-skill) and [gallery](https://xiaofengshi.github.io/paper-reading-skill/readings.html).\n\nUse Node.js 20 or newer. In this directory:\n\n\`\`\`bash\nnpm ci\nnpm run doctor\nnode scripts/init-reading.cjs --help\nnode scripts/lint-reading.cjs --help\n\`\`\`\n\nInstall this whole directory as paper-reading in your agent's skills directory, then start a new agent session. Give the agent a complete PDF or accessible paper URL and ask it to use paper-reading. The initializer creates unfinished inputs; the linter checks common authoring issues; the doctor checks rendering. None of these commands performs or verifies a scientific deep read.\n\nContributor and gallery links may open the full repository online. manifest.json records the byte size and SHA-256 of each packaged file. Dependencies are installed separately with the included lockfile.\n`));
   const entries = [...contents].sort(([a], [b]) => a.localeCompare(b)).map(([file, content]) => ({
     path: file, bytes: content.length, sha256: crypto.createHash('sha256').update(content).digest('hex'),
   }));

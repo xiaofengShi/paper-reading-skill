@@ -3,8 +3,22 @@
 <!-- paper-reading-theme: forest -->
 
 <!-- Deep Reading coverage
-逐节覆盖记录见正文开头的三列表格（原文位置 / 内容 / 处理），十一项全部为 explained，无核心遗漏；作者简介、相关文章与站内推广属行政材料，不单独登记。两处站内交叉引用（prompt caching 一篇、programmatic tool calling 一篇）正文只在 04 章提了一句，不展开。
-网页文章，无附录、无 PDF。正文四个部分、九个小节、三张图与结语全部走查。原文没有基准、没有评测表、没有前后对比指标，可复算的数字只有三处。本页的公式与手算全部是解释机制用的教学重建，参数由本页自设，逐处标明，不属于原文测量。
+| 原文位置 | 内容 | 处理 |
+| --- | --- | --- |
+| 引言（含纸、计算器、电脑的类比） | 工具是 harness 最难的一层；按能力选工具；方法是观察与实验 | 01–02，已讲解 |
+| Improving elicitation 引言 | 回答提问的摩擦与通信带宽 | 03，已讲解并手算（原图 2 嵌入） |
+| Attempt 1: Editing the ExitPlanTool | 计划与问题塞进一次调用的职责冲突 | 04，已讲解并手算 |
+| Attempt 2: Changing output format | 文本格式「通常能」但不「可靠」 | 05，已讲解并手算 |
+| Attempt 3: The AskUserQuestion tool | 独立工具、模态阻塞循环、可组合 | 06，已讲解（与原图 1 合看） |
+| 图 1（Finding the sweet spot） | 谱系两端与中间点 | 07，已讲解（原图嵌入），配对照卡 |
+| Updating with capabilities: tasks & todos | 每 5 轮提醒、清单变成约束、换成任务 | 08–09，已讲解并手算（原图 3 嵌入） |
+| 图 3（From todos to tasks） | 单代理清单到双代理依赖图 | 09，已讲解并手算（原图嵌入） |
+| Designing a search interface | RAG 预注入的三笔账；Grep 让模型自建上下文 | 10，已讲解并手算 |
+| Progressive disclosure: the Claude Code Guide agent | 约 20 个工具的门槛；文档链接方案；Guide 子代理 | 11–13，已讲解并手算 |
+| Seeing like an agent is an art, not a science；结语 | 手艺定位与边界 | 14，已讲解 |
+| 作者简介、相关文章、站内推广 | 行政与旁注材料 | 不登记；两处站内交叉引用只在 04 章提一句，不展开 |
+
+十一项全部为 explained，无核心遗漏。网页文章，无附录、无 PDF。正文四个部分、九个小节、三张图与结语全部走查。原文没有基准、没有评测表、没有前后对比指标，可复算的数字只有三处。本页的公式与手算全部是解释机制用的教学重建，参数由本页自设，逐处标明，不属于原文测量。
 -->
 
 <!-- Headline evidence check
@@ -28,21 +42,6 @@
 三个案例各管一件事。第一个案例讲怎么把一件做得别扭的事变成工具，中间失败两次，失败的原因正好相反：一次太松，一次太紧。第二个案例讲工具怎么随模型变旧，一份清单加一条提醒，怎么从帮助变成约束。第三个案例讲上下文该怎么给，从 harness 预先检索，到模型自己搜索，再到用文件和子代理分层披露。三个案例合起来，是一套维护工具清单的手艺，而不是一张可以照抄的工具表。
 
 **深读对象**为 Anthropic 的 Claude Code 团队工程师 Thariq Shihipar 于 2026 年 4 月 10 日发布的文章 [Seeing like an agent: how we design tools in Claude Code](https://claude.dev/blog/seeing-like-an-agent/)。[点此打开原文 ↗](https://claude.dev/blog/seeing-like-an-agent/)
-
-| 原文位置 | 内容 | 处理 |
-| --- | --- | --- |
-| 引言（含纸、计算器、电脑的类比） | 工具是 harness 最难的一层；按能力选工具；方法是观察与实验 | 01–02，已讲解 |
-| Improving elicitation 引言 | 回答提问的摩擦与通信带宽 | 03，已讲解并手算（原图 2 嵌入） |
-| Attempt 1: Editing the ExitPlanTool | 计划与问题塞进一次调用的职责冲突 | 04，已讲解并手算 |
-| Attempt 2: Changing output format | 文本格式「通常能」但不「可靠」 | 05，已讲解并手算 |
-| Attempt 3: The AskUserQuestion tool | 独立工具、模态阻塞循环、可组合 | 06，已讲解（与原图 1 合看） |
-| 图 1（Finding the sweet spot） | 谱系两端与中间点 | 07，已讲解（原图嵌入），配对照卡 |
-| Updating with capabilities: tasks & todos | 每 5 轮提醒、清单变成约束、换成任务 | 08–09，已讲解并手算（原图 3 嵌入） |
-| 图 3（From todos to tasks） | 单代理清单到双代理依赖图 | 09，已讲解并手算（原图嵌入） |
-| Designing a search interface | RAG 预注入的三笔账；Grep 让模型自建上下文 | 10，已讲解并手算 |
-| Progressive disclosure: the Claude Code Guide agent | 约 20 个工具的门槛；文档链接方案；Guide 子代理 | 11–13，已讲解并手算 |
-| Seeing like an agent is an art, not a science；结语 | 手艺定位与边界 | 14，已讲解 |
-| 作者简介、相关文章、站内推广 | 行政与旁注材料 | 不登记；两处站内交叉引用只在 04 章提一句，不展开 |
 
 ```paper-map
 {"thesis":"工具的形状要贴合模型当下的能力：同一个目标，写作格式、计划工具的参数、独立工具是三种松紧不同的结构；能力一变，昨天帮上忙的结构就可能变成约束。","reader":"适合做智能体系统、工具接口与提示词工程的读者；需要知道 harness 指模型之外的工具、提示词、循环与资源限制这一整层，知道工具调用是模型行动的唯一出口。","goals":["说清为什么「按任务分类设计工具」会失效，而「按能力设计」要求先观察模型","比较把结构放进输出格式与放进工具接口这两种做法各自的失败方式","用一次重构的案例解释旧工具怎样从帮助变成约束","判断一份上下文的取法该是预先注入、模型自检还是子代理隔离"],"outcome":"能对着自己的工具清单问出四个问题：模型会不会主动调它、它的结构由谁保证、它要的信息该常驻还是按需、它限制的动作现在还该不该限。","outcomeSource":"全文与图 1、图 2、图 3","items":[{"number":"01","label":"问题","signal":"行动空间就是工具清单","text":"Claude 完全通过工具调用来行动，所以工具清单划定了它能做什么、什么做得顺手。设计工具因此是划边界，不是加功能。","source":"引言"},{"number":"02","label":"判据","signal":"工具要贴合能力","text":"同一道数学题，纸、计算器、电脑各有前提；工具的价值取决于使用者会不会用。能力看不见，只能靠读输出和做实验摸出来。","source":"引言"},{"number":"03","label":"案例一","signal":"三次尝试，两次失败","text":"改进提问：给计划工具加问题参数太紧，改输出格式太松，做成独立工具才成立，因为它结构化、可组合，而且 Claude 愿意调。","source":"Improving elicitation 全节"},{"number":"04","label":"案例二","signal":"清单换任务，提醒去留未说","text":"清单加提醒曾让模型不跑偏，模型变强后提醒把清单读成了承诺；清单换成了能带依赖、能跨子代理共享的任务。","source":"Updating with capabilities"},{"number":"05","label":"案例三","signal":"从给上下文到找上下文","text":"RAG 预注入要索引、跨环境脆，而且上下文是给的；Grep 让模型自己找；Skills 与 Guide 子代理把这件事做成按需加载。","source":"Designing a search interface 及其后两节"},{"number":"06","label":"门槛","signal":"约 20 个工具","text":"工具越多，模型要多想的选项越多；加一个工具的门槛因此很高，更好的办法是加行动空间而不加工具。","source":"Progressive disclosure 节首段"}]}

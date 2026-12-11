@@ -23,7 +23,7 @@ try {
   for (const file of sources) {
     const output = `${file.replace(/\.md$/, '')}.html`;
     const target = path.join(temporary || docsDir, output);
-    execFileSync(process.execPath, [renderer, path.join(examplesDir, file), target], { stdio: 'pipe' });
+    execFileSync(process.execPath, [renderer, path.join(examplesDir, file), target, '--gallery', '--no-size-warning'], { stdio: 'pipe' });
     let html = fs.readFileSync(target, 'utf8');
     const canonical = `https://xiaofengshi.github.io/paper-reading-skill/${output}`;
     const title = html.match(/<title>([\s\S]*?)<\/title>/)[1];

@@ -13,6 +13,7 @@
   --orange-pale: #fff2e9;
   --line: #dce6e2;
   --paper: #fffefa;
+  --surface: #fff;
   --page: #f3f7f5;
   --hero: #14353a;
   --hero-ink: #f7fcf8;
@@ -82,25 +83,84 @@ body[data-theme="saffron"] {
   --hero-secondary: #f2aaa1;
   --hero-button-hover: #fff0cc;
 }
+body:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --ink: #e8f1f3;
+  --ink-soft: #b9cbd0;
+  --subtle: #8ea4aa;
+  --teal: #4ec4b2;
+  --teal-dark: #7de0d0;
+  --teal-pale: #173533;
+  --orange: #f0a06e;
+  --orange-pale: #33221a;
+  --line: #283a41;
+  --paper: #131c20;
+  --surface: #182328;
+  --page: #0e1518;
+}
+body[data-theme="cobalt"]:has(#dark-mode:checked) {
+  --ink: #e8effa;
+  --ink-soft: #b8c7de;
+  --subtle: #8ca0bd;
+  --teal: #6ba8ef;
+  --teal-dark: #97c4f7;
+  --teal-pale: #192b44;
+  --orange: #f2a272;
+  --orange-pale: #33231b;
+  --line: #273852;
+  --paper: #121b28;
+  --surface: #172334;
+  --page: #0d141e;
+}
+body[data-theme="plum"]:has(#dark-mode:checked) {
+  --ink: #f1eaf8;
+  --ink-soft: #c7bcd4;
+  --subtle: #9c8fae;
+  --teal: #b997e6;
+  --teal-dark: #d2baf2;
+  --teal-pale: #281f38;
+  --orange: #ee90a6;
+  --orange-pale: #362029;
+  --line: #372d47;
+  --paper: #1a1522;
+  --surface: #221c2d;
+  --page: #130f19;
+}
+body[data-theme="saffron"]:has(#dark-mode:checked) {
+  --ink: #f5eee6;
+  --ink-soft: #cbbeb2;
+  --subtle: #a39385;
+  --teal: #e2ad5f;
+  --teal-dark: #f2c987;
+  --teal-pale: #322719;
+  --orange: #e68a87;
+  --orange-pale: #362121;
+  --line: #3f362e;
+  --paper: #1e1915;
+  --surface: #26201b;
+  --page: #15120f;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
 a { color: var(--teal); text-underline-offset: 4px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; z-index: 10; }
-.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1.5rem; background: #fff; border-bottom: 1px solid var(--line); }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--surface); z-index: 10; }
+.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar .brand { font-size: .8rem; font-weight: 900; letter-spacing: .16em; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .topbar span { color: var(--subtle); font-size: .82rem; margin-right: auto; }
 .topbar > a:last-child { font-size: .82rem; font-weight: 700; text-decoration: none; }
-.source-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.source-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
+.source-toggle, .theme-toggle, .toc-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.source-toggle-label, .theme-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
 .source-toggle-label::before { content: '□'; margin-right: .4em; }
-#show-sources:checked + .topbar .source-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, white); }
-#show-sources:checked + .topbar .source-toggle-label::before { content: '☑'; }
-#show-sources:focus-visible + .topbar .source-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
-.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
-.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+.theme-toggle-label::before { content: '◐'; margin-right: .35em; }
+#show-sources:checked ~ .topbar .source-toggle-label, #dark-mode:checked ~ .topbar .theme-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+#show-sources:checked ~ .topbar .source-toggle-label::before { content: '☑'; }
+#dark-mode:checked ~ .topbar .theme-toggle-label::before { content: '☀'; }
+#show-sources:focus-visible ~ .topbar .source-toggle-label, #dark-mode:focus-visible ~ .topbar .theme-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
+.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
+.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: var(--surface); }
 .topbar .gallery-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .page-footer a { text-decoration: none; font-weight: 700; }
 #show-sources:not(:checked) ~ * .source-ref, #show-sources:not(:checked) ~ * .source-badge { display: none; }
@@ -148,9 +208,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .hero-map-outcome .source-badge { margin-top: .35rem; }
 .reading-shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 0; }
 .toc { position: sticky; top: 0; padding: 2rem 1.5rem 2rem clamp(1.5rem, 3vw, 3rem); max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: .22rem; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .toc-title { color: var(--orange); font-size: .72rem; letter-spacing: .18em; font-weight: 900; margin-bottom: .6rem; }
+.toc-toggle-label { display: none; cursor: pointer; color: var(--teal); font-size: .76rem; font-weight: 750; border: 1px solid var(--line); background: var(--surface); padding: .22rem .55rem; border-radius: 3px; white-space: nowrap; }
+.toc-toggle:focus-visible + .toc-head .toc-toggle-label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.toc-links { display: flex; flex-direction: column; gap: .22rem; }
 .toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
-.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, white); border-left-color: var(--teal); }
+.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-left-color: var(--teal); }
 .article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
 .article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
 .article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
@@ -158,36 +222,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
 .article p { margin: 0 0 1.1rem; color: var(--ink-soft); }
 .article p strong { color: var(--ink); }
-.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, white); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
 .article blockquote p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
 .article ol, .article ul { margin: 0 0 1.5rem; padding-left: 1.4rem; }
 .article li { margin: .35rem 0; }
-.article code { background: color-mix(in srgb, var(--teal) 7%, white); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
-.article pre { max-width: 100%; overflow-x: auto; }
+.article code { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
+.article pre { max-width: 100%; overflow-x: auto; padding: .9rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border: 1px solid var(--line); }
+.article pre code { background: none; padding: 0; }
 .article a:not(.hero-link) { font-weight: 650; }
 .article table { border-collapse: collapse; display: block; overflow-x: auto; contain: paint; max-width: 100%; margin: 1.4rem 0 2rem; font-size: .9rem; }
 .article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; min-width: 7rem; }
-.article th { background: color-mix(in srgb, var(--teal) 7%, white); color: var(--ink); }
+.article th { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); color: var(--ink); }
 .principle-grid { margin: 2.2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, white); padding: 1.25rem 1.4rem; }
+.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); padding: 1.25rem 1.4rem; }
 .principle-number { color: var(--orange); font: 800 .8rem ui-monospace, monospace; }
 .principle h3 { margin: .55rem 0 .4rem; font-size: 1.1rem; }
 .principle p { font-size: .9rem; margin-bottom: .7rem; }
-.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
-.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, white); border-bottom: 1px solid var(--line); }
+.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
+.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-bottom: 1px solid var(--line); }
 .reading-path > figcaption strong, .mechanism-contrast > figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; }
 .reading-path > figcaption p, .mechanism-contrast > figcaption p { margin: .3rem 0 0; font-size: .84rem; }
 .reading-path ol { list-style: none; padding: .1rem 1.3rem 1rem !important; margin: 0 !important; max-width: none !important; }
 .reading-path li { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .85rem; margin: 0 !important; padding: 1rem 0; position: relative; }
 .reading-path li:not(:last-child) { border-bottom: 1px solid var(--line); }
-.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, white); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: #fff; font: 800 .8rem ui-monospace, monospace; z-index: 1; }
-.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, white); }
+.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, var(--surface)); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--surface); font: 800 .8rem ui-monospace, monospace; z-index: 1; }
+.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, var(--surface)); }
 .path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
 .path-title h3 { margin: .05rem 0 .35rem; font-size: 1.03rem; }
 .path-title span { color: var(--orange); font-size: .74rem; font-weight: 800; }
 .path-content > p { margin: 0 0 .55rem; font-size: .91rem; }
 .path-content dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin: .6rem 0; }
-.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, white); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, white); }
+.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); }
 .path-content dt, .contrast-branch dt { color: var(--teal); font-size: .7rem; font-weight: 850; }
 .path-content dd, .contrast-branch dd { margin: .15rem 0 0; color: var(--ink-soft); font-size: .79rem; line-height: 1.5; }
 .contrast-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -198,22 +263,22 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .contrast-lead { margin: 0 0 .8rem !important; font-size: .88rem; }
 .contrast-branch dl { margin: 0 0 .8rem; }
 .contrast-branch dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
-.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, white); }
+.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, var(--surface)); }
 .archify-disclosure > summary { padding: .75rem 1rem; cursor: pointer; color: var(--teal); font-size: .85rem; font-weight: 800; }
 .archify-disclosure > summary span { margin-left: .7rem; color: var(--subtle); font-size: .76rem; font-weight: 500; }
 .archify-disclosure .archify-figure { margin: 0; border: 0; box-shadow: none; border-radius: 0; }
 .source-note { margin: .8rem 0 1.4rem; border-left: 2px solid var(--line); padding: .25rem 0 .25rem .85rem; color: var(--subtle); }
 .source-note > summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
 .source-note > p { margin: .5rem 0 0; font-size: .8rem; }
-.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, white); }
+.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
 .reading-detail > summary { cursor: pointer; padding: .8rem 0; font-weight: 750; color: var(--teal); }
 .reading-detail[open] { padding-bottom: .8rem; }
 .reading-detail > :last-child { margin-bottom: .3rem; }
-.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
 .experiment-atlas figcaption { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .experiment-atlas figcaption strong { display: block; font-size: 1.1rem; }
 .experiment-head, .experiment-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr); gap: 1.1rem; }
-.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, white); font-size: .72rem; font-weight: 800; }
+.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); font-size: .72rem; font-weight: 800; }
 .experiment-row { align-items: start; padding: .95rem 1.2rem; border-top: 1px solid var(--line); }
 .experiment-row:first-child { border-top: 0; }
 .experiment-row p { margin: 0 !important; font-size: .82rem; line-height: 1.5; }
@@ -221,25 +286,25 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .experiment-question span { color: var(--orange); font: 800 .7rem ui-monospace, monospace; }
 .experiment-question strong { font-size: .88rem; }
 .experiment-row .source-badge { margin-top: .45rem; }
-.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
+.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
 .figure-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .figure-kicker { display: block; color: var(--orange); font-size: .68rem; letter-spacing: .16em; font-weight: 900; margin-bottom: .25rem; }
 .figure-head h3 { margin: 0; font-size: 1.15rem; }
 .figure-head p { margin: .25rem 0 0; font-size: .8rem; }
-.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
-.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, white); }
-.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
+.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
 .figure-hint { display: none; }
 .figure-viewport { overflow-x: auto; }
 .figure-viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
 .paper-figure img { display: block; width: 100%; height: auto; padding: .6rem; background: #fff; }
-.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 3px solid var(--teal); font-size: 1.17rem; }
+.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 3px solid var(--teal); font-size: 1.17rem; }
 .inline-math { display: inline-block; vertical-align: -.08em; white-space: nowrap; color: var(--ink); line-height: 1; }
 .inline-math .katex { font-size: 1em; }
 .display-math .katex-display { margin: 0; }
 .segments { height: 48px; display: flex; margin: 1.4rem 1.2rem 1.1rem; border-radius: 3px; overflow: hidden; }
 .segment { display: block; }
-.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 35%, white); }
+.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 45%, var(--paper)); }.s3 { background: var(--teal-dark); }.s4 { background: color-mix(in srgb, var(--orange) 52%, var(--paper)); }.s5 { background: var(--subtle); }.s6 { background: color-mix(in srgb, var(--teal-dark) 55%, var(--orange)); }.s7 { background: color-mix(in srgb, var(--subtle) 45%, var(--paper)); }
 .segment-legend { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1.2rem 1.3rem; }
 .segment-legend > div { display: flex; align-items: baseline; gap: .35rem; font-size: .8rem; line-height: 1.4; }
 .segment-legend strong { margin-left: auto; color: var(--ink); }
@@ -249,10 +314,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .pair-row:last-child { border-bottom: 0; }
 .pair-label { font-weight: 750; font-size: .89rem; margin-bottom: .32rem; }
 .pair-track { position: relative; height: 26px; margin: 0 .42rem; }
-.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, white); border-radius: 3px; }
-.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, white); border-radius: 4px; }
-.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: #fff; }
-.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px #fff; }
+.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, var(--surface)); border-radius: 3px; }
+.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, var(--surface)); border-radius: 4px; }
+.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: var(--surface); }
+.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px var(--surface); }
 .pair-values { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .8rem; }
 .pair-values span { white-space: nowrap; }
 .pair-values strong { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -263,28 +328,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .chart-table { border-top: 1px solid var(--line); padding: .6rem 1.2rem; font-size: .79rem; }
 .chart-table summary { cursor: pointer; color: var(--teal); font-weight: 700; }
 .chart-table table { margin: .6rem 0 !important; }
-.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
-.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 2px solid var(--teal); }
+.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
+.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 2px solid var(--teal); }
 .experiment-conclusion > span { display: block; color: var(--teal); font-size: .68rem; font-weight: 850; margin-bottom: .12rem; }
 .bars-chart { padding: 1rem 1.5rem .5rem; }
 .bar-row { padding: .55rem 0 .75rem; border-bottom: 1px solid var(--line); }
 .bar-row:last-of-type { border-bottom: 0; }
 .bar-label { font-weight: 750; font-size: .85rem; margin-bottom: .3rem; }
-.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, white); border-radius: 3px; overflow: hidden; }
+.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); border-radius: 3px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
 .bar-values { color: var(--ink); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .bar-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: .2rem .25rem 0; }
-.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, white); border-top: 1px solid var(--line); font-size: .8rem; }
+.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-top: 1px solid var(--line); font-size: .8rem; }
 @media (max-width: 1000px) {
   .reading-shell { display: block; }
-  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow-x: auto; overflow-y: hidden; flex-direction: row; align-items: center; white-space: nowrap; background: color-mix(in srgb, var(--teal) 3%, white); border-bottom: 1px solid var(--line); }
-  .toc-title { flex: 0 0 auto; margin: 0 .5rem 0 0; }
-  .toc a { flex: 0 0 auto; padding: .5rem .7rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow: visible; gap: .35rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .toc-head { width: 100%; }
+  .toc-title { flex: 0 0 auto; margin: 0; }
+  .toc-toggle-label { display: inline-flex; align-items: center; gap: .3rem; }
+  .toc-toggle-label::after { content: '▾'; }
+  .toc-toggle:checked + .toc-head .toc-toggle-label { background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+  .toc-toggle:checked + .toc-head .toc-toggle-label::after { content: '▴'; }
+  .toc-links { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; gap: .15rem; }
+  .toc-toggle:checked ~ .toc-links { flex-direction: column; align-items: stretch; white-space: normal; overflow-x: hidden; overflow-y: auto; max-height: 55vh; padding-top: .25rem; border-top: 1px solid var(--line); }
+  .toc a { flex: 0 0 auto; padding: .42rem .65rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc-toggle:checked ~ .toc-links a { border-bottom: 0; border-left: 2px solid transparent; padding: .48rem .55rem; }
   .toc a:hover, .toc a:focus-visible { border-bottom-color: var(--teal); border-left: 0; }
+  .toc-toggle:checked ~ .toc-links a:hover, .toc-toggle:checked ~ .toc-links a:focus-visible { border-left: 2px solid var(--teal); border-bottom-color: transparent; }
   .article { border-left: 0; }
 }
 @media (max-width: 700px) {
-  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .7rem; padding-block: .5rem; }
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .6rem; padding-block: .5rem; }
   .topbar > span { display: none; }
   .topbar .brand { margin-right: auto; }
   .topbar > a:last-child { display: none; }
@@ -303,15 +377,16 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
   .figure-head .source-badge, .figure-head .renderer-badge { margin-top: .6rem; }
   .archify-figure iframe { height: 480px; }
   .segment-legend { grid-template-columns: 1fr; }
-  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, white); }
-  .paper-figure img { width: 900px; max-width: none; padding: .2rem; }
+  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+  .paper-figure img { width: auto; min-width: 100%; max-width: 900px; padding: .2rem; }
   /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
   .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
   .pair-delta { margin-left: 0; width: 100%; }
+  .inline-math { max-width: 100%; overflow-x: auto; vertical-align: bottom; padding-block: .18em; margin-block: -.18em; }
 }
 @media print {
   @page { margin: 14mm; }
-  body { background: #fff; font-size: 11pt; }
+  body, body:has(#dark-mode:checked), body[data-theme]:has(#dark-mode:checked) { color-scheme: light; --ink: #18313b; --ink-soft: #455b60; --subtle: #607276; --line: #dce6e2; --paper: #fff; --surface: #fff; --page: #fff; background: #fff; font-size: 11pt; }
   .topbar, .toc, .hero-link, .page-footer { display: none; }
   .hero { color: var(--ink); background: #fff; }
   .hero-inner { display: block; min-height: 0; padding: .4rem 0; }
@@ -336,17 +411,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 }
 
 /* Visible experiments keep the task and static lesson outside the sandbox. */
-.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .learning-lab figcaption, .lab-takeaway { padding: 1rem 1.2rem; }
 .learning-lab figcaption h3 { margin: .35rem 0 .75rem; }
 .learning-lab figcaption p { margin: .45rem 0; }
 .learning-lab iframe { display: block; width: 100%; border: 0; border-block: 1px solid var(--line); background: #f5f8fb; }
-.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, white); font-size: .95rem; }
+.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); font-size: .95rem; }
 .lab-takeaway .source-badge { display: none; }
 #show-sources:checked ~ .reading-shell .lab-takeaway .source-badge { display: inline-block; }
 @media print { .learning-lab iframe { display: none; } .learning-lab { break-inside: avoid; } }
 </style><link rel="canonical" href="https://xiaofengshi.github.io/paper-reading-skill/flide-deep-read.html"><meta property="og:type" content="article"><meta property="og:title" content="Flide：用精确状态分叉加速决策推断（深读） · 深读图谱"><meta property="og:url" content="https://xiaofengshi.github.io/paper-reading-skill/flide-deep-read.html"></head>
-<body data-theme="cobalt"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 50 分钟</p></div><h1>Flide：用精确状态分叉加速决策推断（深读）</h1><p class="hero-sub">决策模型（读长上下文、输出离散选项分布）是 agent 高频微决策的专用件，但 vLLM/SGLang 为文本生成设计：每问题独立序列反复算共享状态（混合架构上缓存只能在块边界恢复 GDN 状态），multi-item scoring 拼接加分隔符则污染概率分布（实测翻转最多 29% 的阈值决策）。根因是请求的逻辑树与物理执行流被绑死。Flide 把一整轮请求摊平成一条 token 流、树结构住进 GPU 元数据：ForkAttention 用可见性下标隔离兄弟问题、GDN 层两次调用让每个问题从躯干末状态重启递推，精确算术下与单独提问逐位一致（Proposition 1）；CUDA 图族形状只依赖流长，任意负载组合零重编译。最快 9.5 倍于 vLLM/SGLang，答案与 float32 参考一致率最高，可选位级确定模式代价 ≤10%。</p><p class="hero-reader"><strong>适合谁读</strong> · 关心 agent 基础设施、推理引擎与决策模型服务的读者；机制证明、全部主表与附录 A-H 都展开手算。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>看懂 ForkAttention 两层分叉：注意力 mask 可见性下标 + GDN 两次调用状态重启（不拷贝、只索引）</li><li>把成本比 ρ、9.5 倍加速、0.88ms/千 token 步进斜率逐格手算</li><li>分清快的三种来源：状态只算一遍 / CUDA 图消启动 / 一遍前向跑完整个请求</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 11</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>靶子</strong><b>三重失配</b></div><p>生成引擎把每个问题当独立 prompt 反复算状态（混合架构块边界坑）；MIS 拼接分隔符改变隐藏状态扭曲分布；动态批浮点归约顺序漂移致决策不稳定。</p><span class="source-badge">§1, Fig.1</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>诊断</strong><b>逻辑树≠物理流</b></div><p>状态是躯干、问题是枝条；生成引擎把逻辑结构强加给物理序列（慢），MIS 把物理结构强加给逻辑树（不准）——目标是分支一起跑且各算各的。</p><span class="source-badge">§1</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>形式化</strong><b>成本比 ρ</b></div><p>朴素成本 Q·Ls+Σ|q| 对 Flide 的 Ls+Σ|q|；QuALITY,all 负载理论比 14.4 倍——问题越密状态越长，结构性收益越大。</p><span class="source-badge">§3.1, Table 2</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>注意力分叉</strong><b>可见性下标</b></div><p>查询可见 = 同请求 ∧（躯干∨本问题）∧ 因果——键集合与独立序列逐元素一致；滑窗层因位置一致而同样成立。</p><span class="source-badge">§3.2.1</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>GDN 分叉</strong><b>两次调用</b></div><p>GDN 把此前 token 折叠进单一循环状态、mask 挡不住兄弟污染；拆两次调用：先算所有状态段存末状态，问题段通过状态索引从各自 S_Ls 起步——零拷贝。</p><span class="source-badge">§3.2.2</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>精确性</strong><b>Proposition 1</b></div><p>逐层归纳证明：点式层 token 独立、注意力可见集一致、GDN 从正确状态续推——任何扁平排版下每个问题等于单独计算；附录 G 测试梯队每次引擎改动都过。</p><span class="source-badge">§3.2.3, App A/G</span></div></li><li><span class="hero-map-index">07</span><div><div class="hero-map-heading"><strong>扁平图执行</strong><b>形状只看流长</b></div><p>段长/位置/键范围/状态索引全住 GPU 缓冲区，kernel 形状只由流长决定——同一族捕获图吃任意请求组合；选择性读出让末层只算问题末 token。</p><span class="source-badge">§3.3</span></div></li><li><span class="hero-map-index">08</span><div><div class="hero-map-heading"><strong>增量分叉</strong><b>0.88ms/千token</b></div><p>状态内部位置 m 打检查点（GDN float32 状态+卷积窗+注意力 KV），agent 下一步从检查点恢复只算新 token；与答题同遍前向完成。</p><span class="source-badge">§3.4, Table 7</span></div></li><li><span class="hero-map-index">09</span><div><div class="hero-map-heading"><strong>位级确定</strong><b>≤10% 代价</b></div><p>固定归约顺序+每问题独立 tile/chunk，任何负载下答案位级不变；对比 SGLang 批不变 kernel 损失 34%。</p><span class="source-badge">§3.5, Table 12, App E</span></div></li><li><span class="hero-map-index">10</span><div><div class="hero-map-heading"><strong>主证据</strong><b>9.5×且最准</b></div><p>多问题负载全尺寸全并发领先（QuALITY,all 362→37.7ms）；Agr 与 float32 参考每个负载最高、Stab 100%；消融四部件各砍一刀各讲一个成本故事。</p><span class="source-badge">§4.2-4.4, Tables 3-5</span></div></li><li><span class="hero-map-index">11</span><div><div class="hero-map-heading"><strong>生态</strong><b>29 个模型</b></div><p>通用树引擎跑赢专用 vllm-jev（约 3 倍）；Table 18 列 29 个决策模型含 Drex v1.5（2.95-7.44 倍）——决策模型四层拼图（训练/判断/执行/服务）合龙。</p><span class="source-badge">Table 6/18, App H</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>通读 arXiv 2610.42148v1 全部 20 页：正文 §1-§5、附录 A-H（证明、引擎配置、负载构造、全量结果、深入分析、复发状态、正确性测试、29 个支持模型表）。</strong><span class="source-badge">arXiv 2610.42148v1 PDF pp.1-20</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><div class="toc-title">阅读路径</div><a href="#section-1">深读对象</a><a href="#section-2">总评</a><a href="#section-3">§01 背景：决策模型与 System One 工作负载</a><a href="#section-4">§02 现有引擎的三重失配</a><a href="#section-5">§03 根因诊断：逻辑树与物理流的耦合</a><a href="#section-6">§04 问题形式化与成本账</a><a href="#section-7">§05 ForkAttention 之一：全注意力层的可见性规则</a><a href="#section-8">§06 ForkAttention 之二：Gated DeltaNet 的两次调用</a><a href="#section-9">§07 Proposition 1：精确性及其归纳证明</a><a href="#section-10">§08 扁平图执行：形状只依赖流长</a><a href="#section-11">§09 选择性读出：最后一层只算答案行</a><a href="#section-12">§10 增量状态分叉：agent 历史的检查点</a><a href="#section-13">§11 位级确定性：可选模式与代价</a><a href="#section-14">§12 实验设置：负载、基线与指标</a><a href="#section-15">§13 主结果：快在哪里，快多少</a><a href="#section-16">§14 问题数与历史长度的两条扩展曲线</a><a href="#section-17">§15 答案保真：MIS 的分隔符到底多贵</a><a href="#section-18">§16 消融：四个部件各砍一刀</a><a href="#section-19">§17 专用引擎与模型生态：通用树的胜利</a><a href="#section-20">§18 时间与内存：把开销拆到可见</a><a href="#section-21">§19 图像、启动与复发状态</a><a href="#section-22">§20 批判与边界</a><a href="#section-23">§21 paper-check 自测</a><a href="#section-24">溯源披露</a></nav><main id="content" class="article"><div class="article-inner"><!-- Deep Reading coverage
+<body data-theme="cobalt"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><label class="theme-toggle-label" for="dark-mode">深色模式</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 50 分钟</p></div><h1>Flide：用精确状态分叉加速决策推断（深读）</h1><p class="hero-sub">决策模型（读长上下文、输出离散选项分布）是 agent 高频微决策的专用件，但 vLLM/SGLang 为文本生成设计：每问题独立序列反复算共享状态（混合架构上缓存只能在块边界恢复 GDN 状态），multi-item scoring 拼接加分隔符则污染概率分布（实测翻转最多 29% 的阈值决策）。根因是请求的逻辑树与物理执行流被绑死。Flide 把一整轮请求摊平成一条 token 流、树结构住进 GPU 元数据：ForkAttention 用可见性下标隔离兄弟问题、GDN 层两次调用让每个问题从躯干末状态重启递推，精确算术下与单独提问逐位一致（Proposition 1）；CUDA 图族形状只依赖流长，任意负载组合零重编译。最快 9.5 倍于 vLLM/SGLang，答案与 float32 参考一致率最高，可选位级确定模式代价 ≤10%。</p><p class="hero-reader"><strong>适合谁读</strong> · 关心 agent 基础设施、推理引擎与决策模型服务的读者；机制证明、全部主表与附录 A-H 都展开手算。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>看懂 ForkAttention 两层分叉：注意力 mask 可见性下标 + GDN 两次调用状态重启（不拷贝、只索引）</li><li>把成本比 ρ、9.5 倍加速、0.88ms/千 token 步进斜率逐格手算</li><li>分清快的三种来源：状态只算一遍 / CUDA 图消启动 / 一遍前向跑完整个请求</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 11</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>靶子</strong><b>三重失配</b></div><p>生成引擎把每个问题当独立 prompt 反复算状态（混合架构块边界坑）；MIS 拼接分隔符改变隐藏状态扭曲分布；动态批浮点归约顺序漂移致决策不稳定。</p><span class="source-badge">§1, Fig.1</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>诊断</strong><b>逻辑树≠物理流</b></div><p>状态是躯干、问题是枝条；生成引擎把逻辑结构强加给物理序列（慢），MIS 把物理结构强加给逻辑树（不准）——目标是分支一起跑且各算各的。</p><span class="source-badge">§1</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>形式化</strong><b>成本比 ρ</b></div><p>朴素成本 Q·Ls+Σ|q| 对 Flide 的 Ls+Σ|q|；QuALITY,all 负载理论比 14.4 倍——问题越密状态越长，结构性收益越大。</p><span class="source-badge">§3.1, Table 2</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>注意力分叉</strong><b>可见性下标</b></div><p>查询可见 = 同请求 ∧（躯干∨本问题）∧ 因果——键集合与独立序列逐元素一致；滑窗层因位置一致而同样成立。</p><span class="source-badge">§3.2.1</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>GDN 分叉</strong><b>两次调用</b></div><p>GDN 把此前 token 折叠进单一循环状态、mask 挡不住兄弟污染；拆两次调用：先算所有状态段存末状态，问题段通过状态索引从各自 S_Ls 起步——零拷贝。</p><span class="source-badge">§3.2.2</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>精确性</strong><b>Proposition 1</b></div><p>逐层归纳证明：点式层 token 独立、注意力可见集一致、GDN 从正确状态续推——任何扁平排版下每个问题等于单独计算；附录 G 测试梯队每次引擎改动都过。</p><span class="source-badge">§3.2.3, App A/G</span></div></li><li><span class="hero-map-index">07</span><div><div class="hero-map-heading"><strong>扁平图执行</strong><b>形状只看流长</b></div><p>段长/位置/键范围/状态索引全住 GPU 缓冲区，kernel 形状只由流长决定——同一族捕获图吃任意请求组合；选择性读出让末层只算问题末 token。</p><span class="source-badge">§3.3</span></div></li><li><span class="hero-map-index">08</span><div><div class="hero-map-heading"><strong>增量分叉</strong><b>0.88ms/千token</b></div><p>状态内部位置 m 打检查点（GDN float32 状态+卷积窗+注意力 KV），agent 下一步从检查点恢复只算新 token；与答题同遍前向完成。</p><span class="source-badge">§3.4, Table 7</span></div></li><li><span class="hero-map-index">09</span><div><div class="hero-map-heading"><strong>位级确定</strong><b>≤10% 代价</b></div><p>固定归约顺序+每问题独立 tile/chunk，任何负载下答案位级不变；对比 SGLang 批不变 kernel 损失 34%。</p><span class="source-badge">§3.5, Table 12, App E</span></div></li><li><span class="hero-map-index">10</span><div><div class="hero-map-heading"><strong>主证据</strong><b>9.5×且最准</b></div><p>多问题负载全尺寸全并发领先（QuALITY,all 362→37.7ms）；Agr 与 float32 参考每个负载最高、Stab 100%；消融四部件各砍一刀各讲一个成本故事。</p><span class="source-badge">§4.2-4.4, Tables 3-5</span></div></li><li><span class="hero-map-index">11</span><div><div class="hero-map-heading"><strong>生态</strong><b>29 个模型</b></div><p>通用树引擎跑赢专用 vllm-jev（约 3 倍）；Table 18 列 29 个决策模型含 Drex v1.5（2.95-7.44 倍）——决策模型四层拼图（训练/判断/执行/服务）合龙。</p><span class="source-badge">Table 6/18, App H</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>通读 arXiv 2610.42148v1 全部 20 页：正文 §1-§5、附录 A-H（证明、引擎配置、负载构造、全量结果、深入分析、复发状态、正确性测试、29 个支持模型表）。</strong><span class="source-badge">arXiv 2610.42148v1 PDF pp.1-20</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">阅读路径</div><label class="toc-toggle-label" for="toc-open">展开目录（24 章）</label></div><div class="toc-links"><a href="#section-1">深读对象</a><a href="#section-2">总评</a><a href="#section-3">§01 背景：决策模型与 System One 工作负载</a><a href="#section-4">§02 现有引擎的三重失配</a><a href="#section-5">§03 根因诊断：逻辑树与物理流的耦合</a><a href="#section-6">§04 问题形式化与成本账</a><a href="#section-7">§05 ForkAttention 之一：全注意力层的可见性规则</a><a href="#section-8">§06 ForkAttention 之二：Gated DeltaNet 的两次调用</a><a href="#section-9">§07 Proposition 1：精确性及其归纳证明</a><a href="#section-10">§08 扁平图执行：形状只依赖流长</a><a href="#section-11">§09 选择性读出：最后一层只算答案行</a><a href="#section-12">§10 增量状态分叉：agent 历史的检查点</a><a href="#section-13">§11 位级确定性：可选模式与代价</a><a href="#section-14">§12 实验设置：负载、基线与指标</a><a href="#section-15">§13 主结果：快在哪里，快多少</a><a href="#section-16">§14 问题数与历史长度的两条扩展曲线</a><a href="#section-17">§15 答案保真：MIS 的分隔符到底多贵</a><a href="#section-18">§16 消融：四个部件各砍一刀</a><a href="#section-19">§17 专用引擎与模型生态：通用树的胜利</a><a href="#section-20">§18 时间与内存：把开销拆到可见</a><a href="#section-21">§19 图像、启动与复发状态</a><a href="#section-22">§20 批判与边界</a><a href="#section-23">§21 paper-check 自测</a><a href="#section-24">溯源披露</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- Deep Reading coverage
 | Source section / object | Role | Explanation location / status |
 | --- | --- | --- |
 | §1 引言（三重失配、根因诊断） | 立论 | §01-03 |

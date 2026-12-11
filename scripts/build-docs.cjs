@@ -90,24 +90,36 @@ function readingsGallery(page) {
       const [year, month, day] = r.date.split('-');
       const dateLabel = zh ? '生成于' : 'Created';
       const date = zh ? `${year}年${Number(month)}月${Number(day)}日` : r.date;
-      items.set(r.slug, `<li data-reading-lang="${r.lang}" data-reading-mode="${r.mode}" data-primary-tag="${esc(key)}" data-tags="${esc(r.tags.join(' '))}"><div class="reading-meta"><span>${langLabel}</span><span class="mode-${r.mode}">${modeLabel}</span>${badges}</div><div><strong><a href="${esc(r.slug)}-deep-read.html">${esc(r.title)}</a></strong><p class="reading-date">${dateLabel} <time datetime="${esc(r.date)}">${esc(date)}</time></p></div><details><summary>${details}</summary><p>${esc(summary)}${arxiv}${source}${tool}</p></details><a class="reading-open" href="${esc(r.slug)}-deep-read.html">${open}</a></li>`);
+      const sourceType = (r.url && !r.arxiv) ? 'article' : 'paper';
+      items.set(r.slug, `<li data-reading-lang="${r.lang}" data-reading-mode="${r.mode}" data-source-type="${sourceType}" data-primary-tag="${esc(key)}" data-tags="${esc(r.tags.join(' '))}"><div class="reading-meta"><span>${langLabel}</span><span class="mode-${r.mode}">${modeLabel}</span>${badges}</div><div><strong><a href="${esc(r.slug)}-deep-read.html">${esc(r.title)}</a></strong><p class="reading-date">${dateLabel} <time datetime="${esc(r.date)}">${esc(date)}</time></p></div><details><summary>${details}</summary><p>${esc(summary)}${arxiv}${source}${tool}</p></details><a class="reading-open" href="${esc(r.slug)}-deep-read.html">${open}</a></li>`);
     }
   }
   return `<ul id="reading-list">\n${[...enriched.map(r => items.get(r.slug)), ...headers].join('\n')}\n</ul>`;
 }
 function galleryContents(page) {
   const en = page.lang === 'en';
-  const labels = en ? ['Reading language', 'All', 'English', '中文'] : ['阅读文档语言', '全部', 'English', '中文'];
+  const enCount = readings.filter(r => r.lang === 'en').length;
+  const zhCount = readings.filter(r => r.lang === 'zh-CN').length;
+  const briefCount = readings.filter(r => r.mode === 'brief').length;
+  const deepCount = readings.filter(r => r.mode === 'deep').length;
+  const articleCount = readings.filter(r => r.url && !r.arxiv).length;
+  const paperCount = readings.length - articleCount;
+  const labels = en
+    ? ['Reading language', `All (${readings.length})`, `English (${enCount})`, `中文 (${zhCount})`]
+    : ['阅读文档语言', `全部 (${readings.length})`, `English (${enCount})`, `中文 (${zhCount})`];
   const tagLabels = en ? ['Topic', 'All'] : ['主题', '全部'];
   const tagPool = TAG_ORDER.filter(t => readings.some(r => Array.isArray(r.tags) && r.tags.includes(t)));
   const langRow = `<div class="gallery-filter-row" role="group" aria-label="${labels[0]}" data-filter-scope="lang"><span class="gallery-filter-label" aria-hidden="true">${labels[0]}</span>${['all', 'en', 'zh-CN'].map((value, index) => button(labels[index + 1], { 'data-filter-kind': 'lang', 'data-filter': value, 'aria-pressed': index === 0 })).join('')}</div>`;
+  const sourceLabel = en ? 'Source type' : '来源类型';
+  const sourceLabels = en ? ['All', `Papers & reports (${paperCount})`, `Engineering posts (${articleCount})`] : ['全部', `学术论文 (${paperCount})`, `工程文章 (${articleCount})`];
+  const sourceRow = `<div class="gallery-filter-row" role="group" aria-label="${sourceLabel}" data-filter-scope="source"><span class="gallery-filter-label" aria-hidden="true">${sourceLabel}</span>${['all', 'paper', 'article'].map((value, index) => button(sourceLabels[index], { 'data-filter-kind': 'source', 'data-filter': value, 'aria-pressed': index === 0 })).join('')}</div>`;
   const tagRow = `<div class="gallery-filter-row" role="group" aria-label="${tagLabels[0]}" data-filter-scope="tag"><span class="gallery-filter-label" aria-hidden="true">${tagLabels[0]}</span>${button(tagLabels[1], { 'data-filter-kind': 'tag', 'data-filter': 'all', 'aria-pressed': true })}${tagPool.map(t => button(t, { 'data-filter-kind': 'tag', 'data-filter': t, 'aria-pressed': false })).join('')}</div>`;
   const depthLabel = en ? 'Reading depth' : '阅读深度';
-  const modeRow = `<div class="gallery-filter-row" role="group" aria-label="${depthLabel}" data-filter-scope="mode"><span class="gallery-filter-label" aria-hidden="true">${depthLabel}</span>${['all', 'brief', 'deep'].map((value, index) => button([en ? 'All' : '全部', 'Brief', 'Deep'][index], { 'data-filter-kind': 'mode', 'data-filter': value, 'aria-pressed': index === 0 })).join('')}</div>`;
-  return `<div class="gallery-controls" hidden><label class="gallery-search">${en ? 'Find a reading' : '查找阅读文档'}<input type="search" aria-controls="reading-list" placeholder="${en ? 'Search title, topic, or arXiv ID' : '搜索标题、主题或 arXiv 编号'}"></label>${button(en ? 'Reset filters' : '重置筛选', { className: 'gallery-reset' })}<fieldset class="gallery-filter"><legend class="visually-hidden">${en ? 'Filter readings' : '筛选阅读文档'}</legend>${langRow}${modeRow}${tagRow}</fieldset><span class="gallery-status" role="status" aria-atomic="true"></span></div>
+  const modeRow = `<div class="gallery-filter-row" role="group" aria-label="${depthLabel}" data-filter-scope="mode"><span class="gallery-filter-label" aria-hidden="true">${depthLabel}</span>${['all', 'brief', 'deep'].map((value, index) => button([en ? 'All' : '全部', `Brief (${briefCount})`, `Deep (${deepCount})`][index], { 'data-filter-kind': 'mode', 'data-filter': value, 'aria-pressed': index === 0 })).join('')}</div>`;
+  return `<div class="gallery-controls" hidden><label class="gallery-search">${en ? 'Find a reading' : '查找阅读文档'}<input type="search" aria-controls="reading-list" placeholder="${en ? 'Search title, topic, or arXiv ID' : '搜索标题、主题或 arXiv 编号'}"></label>${button(en ? 'Reset filters' : '重置筛选', { className: 'gallery-reset' })}<fieldset class="gallery-filter"><legend class="visually-hidden">${en ? 'Filter readings' : '筛选阅读文档'}</legend>${langRow}${sourceRow}${modeRow}${tagRow}</fieldset><span class="gallery-status" role="status" aria-atomic="true"></span></div>
   ${readingsGallery(page)}
   <p class="gallery-empty" hidden>${en ? 'No readings found. Change your search or reset the filters above.' : '没有找到匹配的阅读文档。请更换关键词，或使用上方的“重置筛选”。'}</p>
-  <nav class="gallery-pagination" aria-label="${en ? 'Reading pages' : '阅读列表分页'}" hidden>${button(en ? '← Previous' : '← 上一页', { 'data-page': 'previous', 'aria-controls': 'reading-list' })}<span class="gallery-page"></span>${button(en ? 'Next →' : '下一页 →', { 'data-page': 'next', 'aria-controls': 'reading-list' })}</nav>`;
+  <nav class="gallery-pagination" aria-label="${en ? 'Reading pages' : '阅读列表分页'}" hidden>${button(en ? '← Previous' : '← 上一页', { 'data-page': 'previous', 'aria-controls': 'reading-list' })}<div class="gallery-pages" role="group" aria-label="${en ? 'Page numbers' : '页码跳转'}"></div><span class="gallery-page"></span>${button(en ? 'Next →' : '下一页 →', { 'data-page': 'next', 'aria-controls': 'reading-list' })}</nav>`;
 }
 
 const homePath = page => page.lang === 'en' ? './' : page.output;

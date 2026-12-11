@@ -2,16 +2,7 @@
 <!-- paper-reading-mode: deep -->
 <!-- paper-reading-theme: forest -->
 
-# Claude｜为什么 agent 的输出该用 HTML：100 行上限、8 类信息与一条导出闭环
-
-Markdown 是 agent 与人类之间最常用的输出格式：简单、可移植、有一点富文本能力，也容易改。Claude Code 团队的 Thariq Shihipar 在 2026 年 5 月 20 日的文章里说，这套优点正在失效。他自己读不完超过一百行的 Markdown 文件，也没有把握让组织里的其他人读完；他想让 Claude 画更丰富的图、上色、做交互；他还想让这些产物更容易分享。更关键的变化发生在他与文件的关系上：这些文件不再是需要亲手编辑的草稿，而是供阅读、供决策、供验证的规格与参考。需要改的时候，他让 Claude 去改。Markdown 最大的优点因此被抽走了一半。
-
-文章的替代方案是 HTML。它给出五条理由、五类用例、八条示例提示词和三问 FAQ，配了九张图。这些材料来自一位工程师的日常实践，不是对照实验：没有 token 计数，没有阅读率，没有 A/B，也没有团队调查。全文能称为硬数字的只有五处：作者的一百行可读上限、图 3 里 240 行的规格文件、一个 HTML 文件可承载的 8 类信息、Opus 4.7 的 1MM 上下文窗口，以及定制编辑器示例里的 30 张工单。其余都是论证、示例与提示词。
-
-本页按「格式表达力对比 + 闭环交互设计」两条主线重走这篇文章。表达力一侧，本页把八类信息逐类对照 Markdown 的原生能力，用图 2 的 ASCII 色板算一次信息损失；可读性一侧，本页把图 3 的 240 行拆成标签页，复算它怎样落回一百行以内；闭环一侧，本页拆开「调参、导出、回填、应用」四步，用图 9 的 18 个开关与 2 个改动算导出比；最后用 1MM 窗口复算 token 占用，说明作者的「不明显」在什么条件下成立、在什么条件下不成立。所有公式与手算都是本页的教学重建，原文没有给出公式，也没有给出这些中间量。
-
-**深读对象**为 Anthropic 官方博客 2026 年 5 月 20 日发布的文章 [Using Claude Code: The unreasonable effectiveness of HTML](https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/)，作者 Thariq Shihipar，分类 Playbooks，页面标注阅读时长 9 分钟。[点此打开原文 ↗](https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/)
-
+<!-- Deep Reading coverage
 | 原文位置 | 内容 | 处理 |
 | --- | --- | --- |
 | 导语 | Markdown 的四项优点（简单、可移植、有一定富文本能力、易编辑）与三处失效；作者从编辑者变成读者 | 01 讲解 |
@@ -34,6 +25,17 @@ Markdown 是 agent 与人类之间最常用的输出格式：简单、可移植�
 | FAQ：Is this how you’ve replaced planning | 单一计划变成一组 HTML 文件 | 14 讲解并对照 |
 | Staying in the loop | 真正的理由是保持对模型选择的参与感 | 15 讲解 |
 | 作者声明与相关文章 | 个人观点；五篇相关文章 | 15 登记，相关文章不逐一展开 |
+-->
+
+# Claude｜为什么 agent 的输出该用 HTML：100 行上限、8 类信息与一条导出闭环
+
+Markdown 是 agent 与人类之间最常用的输出格式：简单、可移植、有一点富文本能力，也容易改。Claude Code 团队的 Thariq Shihipar 在 2026 年 5 月 20 日的文章里说，这套优点正在失效。他自己读不完超过一百行的 Markdown 文件，也没有把握让组织里的其他人读完；他想让 Claude 画更丰富的图、上色、做交互；他还想让这些产物更容易分享。更关键的变化发生在他与文件的关系上：这些文件不再是需要亲手编辑的草稿，而是供阅读、供决策、供验证的规格与参考。需要改的时候，他让 Claude 去改。Markdown 最大的优点因此被抽走了一半。
+
+文章的替代方案是 HTML。它给出五条理由、五类用例、八条示例提示词和三问 FAQ，配了九张图。这些材料来自一位工程师的日常实践，不是对照实验：没有 token 计数，没有阅读率，没有 A/B，也没有团队调查。全文能称为硬数字的只有五处：作者的一百行可读上限、图 3 里 240 行的规格文件、一个 HTML 文件可承载的 8 类信息、Opus 4.7 的 1MM 上下文窗口，以及定制编辑器示例里的 30 张工单。其余都是论证、示例与提示词。
+
+本页按「格式表达力对比 + 闭环交互设计」两条主线重走这篇文章。表达力一侧，本页把八类信息逐类对照 Markdown 的原生能力，用图 2 的 ASCII 色板算一次信息损失；可读性一侧，本页把图 3 的 240 行拆成标签页，复算它怎样落回一百行以内；闭环一侧，本页拆开「调参、导出、回填、应用」四步，用图 9 的 18 个开关与 2 个改动算导出比；最后用 1MM 窗口复算 token 占用，说明作者的「不明显」在什么条件下成立、在什么条件下不成立。所有公式与手算都是本页的教学重建，原文没有给出公式，也没有给出这些中间量。
+
+**深读对象**为 Anthropic 官方博客 2026 年 5 月 20 日发布的文章 [Using Claude Code: The unreasonable effectiveness of HTML](https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/)，作者 Thariq Shihipar，分类 Playbooks，页面标注阅读时长 9 分钟。[点此打开原文 ↗](https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/)
 
 ```paper-map
 {"thesis":"当 agent 的产物从「要改的文件」变成「要读的规格」，Markdown 的可编辑优势被抽走，HTML 用八类表达手段、可导航的版面和一条导出回填的闭环，换回更高的被读概率与更紧的人机循环。原文是个人实践，硬数字五处，没有对照测量。","reader":"适合做 agent 工具、提示词与产物设计的人；需要知道 Markdown 与 HTML 各自能表达什么，也知道「产物」在 agent 工作流里扮演的角色。","goals":["说清 100 行上限是作者的经验阈值，而不是测量结论","把八类信息逐类对照 Markdown，指出哪些只能近似","用一个标签页算例复算 240 行怎样回到 100 行以内","拆开「调参、导出、回填、应用」四步，说明导出为什么必须是增量","判断 1MM 窗口下 HTML 的 token 开销何时可以忽略"],"outcome":"能判断一份产物该用 HTML 还是 Markdown，也能设计一个带导出按钮的一次性编辑器。","outcomeSource":"原文全文、图 3、图 9、FAQ","items":[{"number":"01","label":"问题","signal":"作者读不完 100 行","text":"Markdown 适合短文件与手工编辑；当文件变长、作者不再亲手改，可编辑性的价值下降，可读性与可分享性变成瓶颈。","source":"导语"},{"number":"02","label":"表达力","signal":"8 类对 3 类","text":"一个 HTML 文件能承载表格、CSS 设计、SVG 插图、代码、交互、工作流、空间布局与图片；Markdown 原生覆盖其中三类。","source":"Information density、图 1"},{"number":"03","label":"可读性","signal":"240 行拆成三个 80 行","text":"标签页不压缩内容，只改变阅读路径；每屏落到作者的一百行阈值以内。","source":"Visual clarity、图 3"},{"number":"04","label":"分享","signal":"链接对附件","text":"浏览器直接打开 HTML，链接可以转发；被读到的概率上升，才谈得上产物的价值。","source":"Ease of sharing"},{"number":"05","label":"闭环","signal":"只导出改动的键","text":"滑杆调参后用 copy as prompt 回填；配置编辑器只导出 2 个改动键，把 UI 操作变成 agent 能应用的补丁。","source":"Two-way interactions、Custom editing interfaces、图 4、图 9"},{"number":"06","label":"边界","signal":"个人实践，无测量","text":"作者自称 HTML 最大化主义者，文末声明是个人观点；没有 token 数、阅读率、团队调查或失败案例。","source":"FAQ、作者声明"}]}

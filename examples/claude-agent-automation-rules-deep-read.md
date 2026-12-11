@@ -50,36 +50,6 @@
 
 **深读对象**为 Anthropic 官方博客 2026 年 10 月 8 日发布的文章 [Building effective agent automations](https://claude.dev/blog/building-effective-agent-automations/)。[点此打开原文 ↗](https://claude.dev/blog/building-effective-agent-automations/)
 
-<details class="reading-detail">
-<summary>覆盖审计：原文每一节的去处</summary>
-
-| 原文位置 | 内容 | 处理 |
-| --- | --- | --- |
-| 引言 | 定时、后台收集、主动告知；两种静默失败 | 01 |
-| Get the code | 八个文件、ant apply、锁文件、跑在 Anthropic 侧 | 02 |
-| Overview | 六个组件；护栏是只读加单次预算 | 01、14 |
-| Sources：凭证 | vault、MCP 代理、shell 占位符换真值 | 03 |
-| Sources：书签 | 固定窗口的缺口、bookmarks.json、state 挂载 | 04 |
-| Sources：读失败 | 三条规则、显式点名不可读 | 06 |
-| Destination | 单一频道、bash 投递、无需逐次审批 | 07 |
-| Destination：确认 | 三条规则、maybe posted、run record | 07、08 |
-| Agent | 版本化配置、frontmatter、八步只示范两步 | 09 |
-| Agent：简短 | 第 4 步全文 | 09 |
-| Agent：复核 | 第 5 步全文、一比十的信任比 | 09 |
-| Schedule | deployment.md、cron、时区、手动触发 | 10 |
-| Schedule：日期 | 服务器时区把今早算成昨天 | 10 |
-| Memory | 两个存储、挂载、seed 脚本 | 11 |
-| Memory：偏好 | 每次重读、读不到就停 | 11 |
-| Memory：账本 | 四个字段、三行示例 | 08 |
-| Guardrails：能做什么 | 只读、白名单、注入残余、Slack 例外 | 13 |
-| Guardrails：预算 | 3 到 5 倍、500 美分、budget_reached | 12 |
-| Getting started | 六条规则、claude update、一键配置 | 14、16 |
-| 七张架构图 | 同一张图的七个高亮版本 | 01–13 各章 |
-
-原文没有附录、没有参考文献、没有分页。正文九个主节与十一个小节全部登记，无遗漏；两处未展开的细节（八个运行步骤中的六步、图中的心跳与轮数上限）在第 09、13 章按「原文没给」处理，不补写。
-
-</details>
-
 ```paper-map
 {"thesis":"一条定时摘要自动化的六个组件与六条规则：书签记住读到哪里，账本记住报过什么，确认之后才推进状态，读不到时明说读不到。全文没有任何成本或成功率测量，发布时为 beta。","reader":"适合做定时任务、无人值守智能体与运维自动化的读者；需要知道 cron 表达式、Slack API 返回里的 ok 字段、MCP 工具调用大致是什么。","goals":["把书签窗口与固定 24 小时窗口的漏报差异算成条数","判断一个源的行为上限何时会让书签饱和","说清 maybe posted 这个状态为什么既不前进也不后退","从 500 美分上限反推正常一次运行的成本区间"],"outcome":"能按组件走查一份定时摘要自动化的配置，并知道六条规则之外还有哪几条正文规则没有进清单。","outcomeSource":"全文与 Getting started 的六条规则","items":[{"number":"01","label":"失败面","signal":"两种点名、两种没说","text":"源失去访问权没人发现、不按偏好办事；此外窗口会漏读、投递不确定时会重复或漏报。","source":"引言、Sources、Destination"},{"number":"02","label":"部署","signal":"配置即资源","text":"八个文件经 ant apply 变成六个 API 资源，运行在 Anthropic 侧，本机不需要常驻进程。","source":"Get the code、Overview"},{"number":"03","label":"来源","signal":"书签与 50 条上限","text":"每个源一个时间戳，窗口随迟到自动拉长；源只回最新 50 条时，窗口一大就会饱和。","source":"Sources"},{"number":"04","label":"投递","signal":"确认后才记账","text":"只有返回 ok 为真且有消息 ts 才算发出；不确定时标记 maybe posted，状态原地不动。","source":"Destination"},{"number":"05","label":"记忆","signal":"偏好只读、状态读写","text":"每次运行重读偏好，读不到就停；账本一行记一个不变 ID 与最新状态。","source":"Memory"},{"number":"06","label":"护栏","signal":"只读加预算","text":"只读凭证、主机白名单、每次运行 500 美分上限；撞线是暂停而不是失败。","source":"Guardrails"}]}
 ```

@@ -128,13 +128,14 @@ test('the supported raster formats include JPEG and WebP with case-insensitive e
 }));
 
 test('inline, fenced, indented, and escaped code keeps dollar syntax literally', () => fixture(({ render }) => {
-  const html = succeeds(render('Inline `$x+y$` and ``$$\\invalid$$`` stay literal.\n\nA multiline code span `starts here\n$$\\invalid$$\nand ends here` also stays literal.\n\n```js\nconst formula = "$x+y$";\nconst invalid = "$$\\invalid$$";\n```\n\n    $x+y$\n\nEscaped \\$z\\$ and real $a+b$，follow.\n\n$$x=y$$\n'));
+  const html = succeeds(render('Inline `$x+y$` and ``$$\\invalid$$`` stay literal.\n\nA multiline code span `starts here\n$$\\invalid$$\nand ends here` also stays literal.\n\n```js\nconst formula = "$x+y$";\nconst invalid = "$$\\invalid$$";\n```\n\n    $x+y$\n\nEscaped \\$z\\$ and real $a+b$，follow.\n\nCurrency pairs stay literal: from $3.06 to $1.50, $6.20 **beats** $5.00, and 降到 $1.50，其中$x=1$ keeps math.\n\n$$x=y$$\n'));
   assert.match(html, /<code>\$x\+y\$<\/code>/);
   assert.match(html, /<code>\$\$\\invalid\$\$<\/code>/);
   assert.match(html, /<pre><code class="language-js">const formula = &quot;\$x\+y\$&quot;;/);
   assert.match(html, /<pre><code>\$x\+y\$\n<\/code><\/pre>/);
   assert.match(html, /Escaped \$z\$ and real <span class="inline-math">/);
-  assert.equal((html.match(/class="inline-math"/g) || []).length, 1);
+  assert.match(html, /from \$3\.06 to \$1\.50, \$6\.20 <strong>beats<\/strong> \$5\.00, and 降到 \$1\.50，其中<span class="inline-math">/);
+  assert.equal((html.match(/class="inline-math"/g) || []).length, 2);
   assert.equal((html.match(/class="display-math"/g) || []).length, 1);
   assert.match(html, /，<\/span>follow/);
 }));

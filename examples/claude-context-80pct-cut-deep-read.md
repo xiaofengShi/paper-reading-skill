@@ -2,6 +2,19 @@
 <!-- paper-reading-mode: deep -->
 <!-- paper-reading-theme: forest -->
 
+<!-- Deep Reading coverage
+| 原文位置 | 内容 | 处理 |
+| --- | --- | --- |
+| 引言四段 | 提示词只是上下文的一小部分；上下文工程的定义；80% 删减与编码评测；claude doctor 与 /doctor | 01、02、15 讲解，80% 复算 |
+| Unhobbling Claude 一节（连续段落）与图 1 | 系统提示、CLAUDE.md、skills 三处过度约束；单请求内的冲突；约束曾经必要；记忆、artifacts、skills 三个新来源 | 03 讲解，图 1 嵌入 |
+| Then and now 六组与图 2 | 六条旧规则各自被替换；图 2 是六组小标题的对照 | 04 至 09 逐组讲解，图 2 嵌入 |
+| Then: Give Claude examples 与图 3 | TodoWrite 描述从约 9,100 字符改为短描述加状态枚举 | 05 讲解并复算，图 3 嵌入 |
+| Applying this to your context 四节与图 4 | 上下文栈；系统提示、CLAUDE.md、Skills、References 各自该装什么 | 10 至 12 讲解，图 4 嵌入 |
+| Try simplifying | claude doctor；/doctor；Fable field guide | 15 讲解 |
+| 作者署名与相关文章 | 作者身份、发布日期、阅读时长 | 溯源块登记 |
+| 全文未给出的内容 | 评测题目与样本量、损失的定义、各条规则的单独收益、新的 TodoWrite 长度 | 02、05、14 与各章边界句登记 |
+-->
+
 # Claude｜把 Claude Code 的系统提示词删掉八成以上：Claude 5 代模型的上下文工程新规则
 
 当一个智能体接到请求时，它看到的远不止用户写下的那句话。系统提示词、CLAUDE.md、skills、记忆、被 @ 进来的文件，都会在每一次请求里重新拼装一遍。Anthropic 的 Thariq Shihipar 在 2026 年 7 月 24 日的工程博客里，把这件事称为上下文工程（context engineering），并把它和提示词工程区分开：提示词只对这一次请求有效，可以写得很具体；上下文要在许多次请求里复用，因此必须对未知的输入也成立。
@@ -13,17 +26,6 @@
 这类文章容易被读成一份「删就对了」的清单。原文的意思更窄：它报告的是 Claude Code 在一个特定代际上的做法，证据是内部的编码评测。把它搬到别的 harness、别的任务上，方向可以参考，幅度不能照搬。
 
 **深读对象**为 Anthropic 官方博客 2026 年 7 月 24 日发布的文章 [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/)。[点此打开原文 ↗](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/)
-
-| 原文位置 | 内容 | 处理 |
-| --- | --- | --- |
-| 引言四段 | 提示词只是上下文的一小部分；上下文工程的定义；80% 删减与编码评测；claude doctor 与 /doctor | 01、02、15 讲解，80% 复算 |
-| Unhobbling Claude 一节（连续段落）与图 1 | 系统提示、CLAUDE.md、skills 三处过度约束；单请求内的冲突；约束曾经必要；记忆、artifacts、skills 三个新来源 | 03 讲解，图 1 嵌入 |
-| Then and now 六组与图 2 | 六条旧规则各自被替换；图 2 是六组小标题的对照 | 04 至 09 逐组讲解，图 2 嵌入 |
-| Then: Give Claude examples 与图 3 | TodoWrite 描述从约 9,100 字符改为短描述加状态枚举 | 05 讲解并复算，图 3 嵌入 |
-| Applying this to your context 四节与图 4 | 上下文栈；系统提示、CLAUDE.md、Skills、References 各自该装什么 | 10 至 12 讲解，图 4 嵌入 |
-| Try simplifying | claude doctor；/doctor；Fable field guide | 15 讲解 |
-| 作者署名与相关文章 | 作者身份、发布日期、阅读时长 | 溯源块登记 |
-| 全文未给出的内容 | 评测题目与样本量、损失的定义、各条规则的单独收益、新的 TodoWrite 长度 | 02、05、14 与各章边界句登记 |
 
 ```paper-map
 {"thesis":"面向 Claude Opus 5、Claude Fable 5 这类模型，Claude Code 删掉系统提示词的 80% 以上，在自家编码评测上量不出损失；原文把原因归为旧规则过度约束了已有更好判断力的模型，并给出六组「旧规则到新规则」的替换。","reader":"适合做智能体、提示词与上下文工程的读者；需要知道系统提示词、CLAUDE.md、skills、记忆各是上下文的一层，token 是容量与计费单位。","goals":["分清提示词与跨请求复用的上下文，说出 80% 删减的四个限定","用一条请求里的三方冲突解释过度约束的代价","复述六组旧规则各自解决过什么问题、新规则改交了什么","按四层落位检查一份自建 harness 的上下文"],"outcome":"能判断哪些旧规则该删、哪些判断依据要留，并知道这篇文章的证据只到「内部编码评测量不出损失」为止。","outcomeSource":"引言、Then and now、Applying this to your context","items":[{"number":"01","label":"问题","signal":"常驻层","text":"提示词只是上下文的一小部分；系统提示词、CLAUDE.md、skills、记忆跨请求复用，不能写得太具体。","source":"引言"},{"number":"02","label":"证据","signal":"80%","text":"面向 Opus 5、Fable 5 一类模型，Claude Code 系统提示词删掉 80% 以上，编码评测量不出损失；原文未给评测细节。","source":"引言"},{"number":"03","label":"机制","signal":"冲突","text":"同一条上下文里，系统提示、skill 与用户请求可能互相拉扯；模型要先消解冲突再行动。","source":"Unhobbling Claude、图 1"},{"number":"04","label":"替换","signal":"六组","text":"规则到判断、示例到接口、前置到渐进披露、重复到简短描述、CLAUDE.md 记忆到自动记忆、简单 spec 到富引用。","source":"Then and now、图 2"},{"number":"05","label":"落位","signal":"四层","text":"系统提示管产品语境，CLAUDE.md 管仓库坑位，skills 管按需指南，references 管高保真细节。","source":"Applying this to your context、图 4"},{"number":"06","label":"边界","signal":"内部评测","text":"80% 只指 Claude Code 的系统提示词；六条规则的收益多为定性陈述；claude doctor 是产品入口。","source":"全文"}]}

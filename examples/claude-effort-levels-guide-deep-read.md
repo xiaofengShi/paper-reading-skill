@@ -38,23 +38,6 @@ Claude Code 里有一个 effort 参数，四档：low、medium、high、max。�
 
 **深读对象**为 Anthropic 官方博客 2026 年 9 月 25 日发布的文章 [Using Claude Code: Spending your effort](https://claude.dev/blog/spending-your-effort/)，作者 Thariq Shihipar，分类 Engineering，页面标注阅读时长 8 分钟。[点此打开原文 ↗](https://claude.dev/blog/spending-your-effort/)
 
-Deep Reading 覆盖审计表逐节登记原文的每个小节，处理一栏写明本文位置或省略理由。
-
-| 原文位置 | 内容 | 处理 |
-| --- | --- | --- |
-| 引言与 What is effort? | effort 是算力近似；12 小时与 1 小时的隐喻；高档买判断与验证 | 01，讲解并手算 |
-| Effort curves 与 FIG A | 四模型通过率对 token 的曲线；70 任务、晚三周、128k 上限 | 02，讲解并手算，原图嵌入 |
-| Underspecified build task | 健身应用四档 1.5/4/11/67 分钟 | 04，讲解并手算；截图条 omission |
-| Lightly specified design task | /config 重设计，1 分钟对 28 分钟 | 04，讲解；截图条 omission |
-| Highly specified build task | 先访谈再实现，四档 16/22/33/79 分钟 | 04、13，讲解并手算；视频条 omission |
-| Takeaways 与四步循环 | 按在环程度选档；访谈→low→low→high | 12、13，讲解并手算 |
-| TB3.0 介绍与五个任务例 | 社区供题、七类、难度画像 | 05，讲解并手算 |
-| Higher effort levels…与 FIG B | 九类失败与 370 次尝试，low→max | 06–07，讲解并手算，原图嵌入 |
-| Problem areas…与 FIG C | 七类通过率与任务数 | 08–09，讲解并手算，原图嵌入 |
-| 四个单任务解剖 | 低档一遍写法与高档验证动作 | 10，讲解并手算 |
-| When to use different effort levels | 四档用途；/effort 可中途改 | 12，讲解 |
-| 脚注 ¹ | 内部复跑、每任务 5 次、安全干预关闭、无外网 | 11、14，讲解 |
-
 ```paper-map
 {"thesis":"effort 买到的是交稿前更多的验证与边界情况测试，以及更多由模型自己下的判断；它压得下漏掉的边界，压不下选错的方法。","reader":"适合正在用 Claude Code 或自建智能体、需要为每次任务决定档位的读者；需要知道 effort 是请求级的算力信号，不是模型版本。","goals":["用 140/370 与 214/370 复算通过率的绝对与相对变化","把 74 次新增通过按九类失败逐桶对账","判断一个任务的「做对了没有」有没有模型可执行的外部标准"],"outcome":"能按任务选档位，知道每一档买到的验证值多少 token，也知道这篇文章的数字在什么条件下成立。","outcomeSource":"全文、FIG A、FIG B、FIG C 与脚注 ¹","items":[{"number":"01","label":"定义","signal":"算力报价","text":"effort 让模型知道这次愿意花多少算力；它与任务难度有关，但不是难度评分。","source":"What is effort?"},{"number":"02","label":"曲线","signal":"同涨、会平","text":"每一档同时抬高通过率与 token；Opus 5.5 从 36.6% 到 65.7%，Fable 5 在 43.4% 处走平。","source":"Effort curves、FIG A"},{"number":"03","label":"玩具","signal":"规格压平差别","text":"欠规格任务 max 是 low 的 44.7 倍用时，详规格任务是 4.94 倍；规格把低档抬高，不是把高档拉低。","source":"Building with effort"},{"number":"04","label":"基准","signal":"74 题乘 5 次","text":"Terminal-Bench 3.0 分七类；图 B 与图 C 用 74 个任务，图 A 剔除 4 个 GPU 任务后用 70 个。","source":"FIG A–C 图注"},{"number":"05","label":"机制","signal":"漏边界会降","text":"漏掉情况 59 降到 24，判断错 133 降到 107；选错读法反向从 25 升到 47。","source":"FIG B"},{"number":"06","label":"用法","signal":"按验证选档","text":"low 迭代、medium 日常、high 验证、max 自主；四步循环把实现与验证分到两档。","source":"When to use…、Takeaways"}]}
 ```

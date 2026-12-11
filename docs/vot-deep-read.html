@@ -13,6 +13,7 @@
   --orange-pale: #fff2e9;
   --line: #dce6e2;
   --paper: #fffefa;
+  --surface: #fff;
   --page: #f3f7f5;
   --hero: #14353a;
   --hero-ink: #f7fcf8;
@@ -82,25 +83,84 @@ body[data-theme="saffron"] {
   --hero-secondary: #f2aaa1;
   --hero-button-hover: #fff0cc;
 }
+body:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --ink: #e8f1f3;
+  --ink-soft: #b9cbd0;
+  --subtle: #8ea4aa;
+  --teal: #4ec4b2;
+  --teal-dark: #7de0d0;
+  --teal-pale: #173533;
+  --orange: #f0a06e;
+  --orange-pale: #33221a;
+  --line: #283a41;
+  --paper: #131c20;
+  --surface: #182328;
+  --page: #0e1518;
+}
+body[data-theme="cobalt"]:has(#dark-mode:checked) {
+  --ink: #e8effa;
+  --ink-soft: #b8c7de;
+  --subtle: #8ca0bd;
+  --teal: #6ba8ef;
+  --teal-dark: #97c4f7;
+  --teal-pale: #192b44;
+  --orange: #f2a272;
+  --orange-pale: #33231b;
+  --line: #273852;
+  --paper: #121b28;
+  --surface: #172334;
+  --page: #0d141e;
+}
+body[data-theme="plum"]:has(#dark-mode:checked) {
+  --ink: #f1eaf8;
+  --ink-soft: #c7bcd4;
+  --subtle: #9c8fae;
+  --teal: #b997e6;
+  --teal-dark: #d2baf2;
+  --teal-pale: #281f38;
+  --orange: #ee90a6;
+  --orange-pale: #362029;
+  --line: #372d47;
+  --paper: #1a1522;
+  --surface: #221c2d;
+  --page: #130f19;
+}
+body[data-theme="saffron"]:has(#dark-mode:checked) {
+  --ink: #f5eee6;
+  --ink-soft: #cbbeb2;
+  --subtle: #a39385;
+  --teal: #e2ad5f;
+  --teal-dark: #f2c987;
+  --teal-pale: #322719;
+  --orange: #e68a87;
+  --orange-pale: #362121;
+  --line: #3f362e;
+  --paper: #1e1915;
+  --surface: #26201b;
+  --page: #15120f;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
 a { color: var(--teal); text-underline-offset: 4px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; z-index: 10; }
-.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1.5rem; background: #fff; border-bottom: 1px solid var(--line); }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--surface); z-index: 10; }
+.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar .brand { font-size: .8rem; font-weight: 900; letter-spacing: .16em; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .topbar span { color: var(--subtle); font-size: .82rem; margin-right: auto; }
 .topbar > a:last-child { font-size: .82rem; font-weight: 700; text-decoration: none; }
-.source-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.source-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
+.source-toggle, .theme-toggle, .toc-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.source-toggle-label, .theme-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
 .source-toggle-label::before { content: '□'; margin-right: .4em; }
-#show-sources:checked + .topbar .source-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, white); }
-#show-sources:checked + .topbar .source-toggle-label::before { content: '☑'; }
-#show-sources:focus-visible + .topbar .source-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
-.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
-.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+.theme-toggle-label::before { content: '◐'; margin-right: .35em; }
+#show-sources:checked ~ .topbar .source-toggle-label, #dark-mode:checked ~ .topbar .theme-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+#show-sources:checked ~ .topbar .source-toggle-label::before { content: '☑'; }
+#dark-mode:checked ~ .topbar .theme-toggle-label::before { content: '☀'; }
+#show-sources:focus-visible ~ .topbar .source-toggle-label, #dark-mode:focus-visible ~ .topbar .theme-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
+.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
+.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: var(--surface); }
 .topbar .gallery-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .page-footer a { text-decoration: none; font-weight: 700; }
 #show-sources:not(:checked) ~ * .source-ref, #show-sources:not(:checked) ~ * .source-badge { display: none; }
@@ -148,9 +208,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .hero-map-outcome .source-badge { margin-top: .35rem; }
 .reading-shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 0; }
 .toc { position: sticky; top: 0; padding: 2rem 1.5rem 2rem clamp(1.5rem, 3vw, 3rem); max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: .22rem; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .toc-title { color: var(--orange); font-size: .72rem; letter-spacing: .18em; font-weight: 900; margin-bottom: .6rem; }
+.toc-toggle-label { display: none; cursor: pointer; color: var(--teal); font-size: .76rem; font-weight: 750; border: 1px solid var(--line); background: var(--surface); padding: .22rem .55rem; border-radius: 3px; white-space: nowrap; }
+.toc-toggle:focus-visible + .toc-head .toc-toggle-label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.toc-links { display: flex; flex-direction: column; gap: .22rem; }
 .toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
-.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, white); border-left-color: var(--teal); }
+.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-left-color: var(--teal); }
 .article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
 .article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
 .article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
@@ -158,36 +222,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
 .article p { margin: 0 0 1.1rem; color: var(--ink-soft); }
 .article p strong { color: var(--ink); }
-.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, white); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
 .article blockquote p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
 .article ol, .article ul { margin: 0 0 1.5rem; padding-left: 1.4rem; }
 .article li { margin: .35rem 0; }
-.article code { background: color-mix(in srgb, var(--teal) 7%, white); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
-.article pre { max-width: 100%; overflow-x: auto; }
+.article code { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
+.article pre { max-width: 100%; overflow-x: auto; padding: .9rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border: 1px solid var(--line); }
+.article pre code { background: none; padding: 0; }
 .article a:not(.hero-link) { font-weight: 650; }
 .article table { border-collapse: collapse; display: block; overflow-x: auto; contain: paint; max-width: 100%; margin: 1.4rem 0 2rem; font-size: .9rem; }
 .article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; min-width: 7rem; }
-.article th { background: color-mix(in srgb, var(--teal) 7%, white); color: var(--ink); }
+.article th { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); color: var(--ink); }
 .principle-grid { margin: 2.2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, white); padding: 1.25rem 1.4rem; }
+.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); padding: 1.25rem 1.4rem; }
 .principle-number { color: var(--orange); font: 800 .8rem ui-monospace, monospace; }
 .principle h3 { margin: .55rem 0 .4rem; font-size: 1.1rem; }
 .principle p { font-size: .9rem; margin-bottom: .7rem; }
-.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
-.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, white); border-bottom: 1px solid var(--line); }
+.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
+.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-bottom: 1px solid var(--line); }
 .reading-path > figcaption strong, .mechanism-contrast > figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; }
 .reading-path > figcaption p, .mechanism-contrast > figcaption p { margin: .3rem 0 0; font-size: .84rem; }
 .reading-path ol { list-style: none; padding: .1rem 1.3rem 1rem !important; margin: 0 !important; max-width: none !important; }
 .reading-path li { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .85rem; margin: 0 !important; padding: 1rem 0; position: relative; }
 .reading-path li:not(:last-child) { border-bottom: 1px solid var(--line); }
-.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, white); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: #fff; font: 800 .8rem ui-monospace, monospace; z-index: 1; }
-.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, white); }
+.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, var(--surface)); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--surface); font: 800 .8rem ui-monospace, monospace; z-index: 1; }
+.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, var(--surface)); }
 .path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
 .path-title h3 { margin: .05rem 0 .35rem; font-size: 1.03rem; }
 .path-title span { color: var(--orange); font-size: .74rem; font-weight: 800; }
 .path-content > p { margin: 0 0 .55rem; font-size: .91rem; }
 .path-content dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin: .6rem 0; }
-.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, white); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, white); }
+.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); }
 .path-content dt, .contrast-branch dt { color: var(--teal); font-size: .7rem; font-weight: 850; }
 .path-content dd, .contrast-branch dd { margin: .15rem 0 0; color: var(--ink-soft); font-size: .79rem; line-height: 1.5; }
 .contrast-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -198,22 +263,22 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .contrast-lead { margin: 0 0 .8rem !important; font-size: .88rem; }
 .contrast-branch dl { margin: 0 0 .8rem; }
 .contrast-branch dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
-.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, white); }
+.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, var(--surface)); }
 .archify-disclosure > summary { padding: .75rem 1rem; cursor: pointer; color: var(--teal); font-size: .85rem; font-weight: 800; }
 .archify-disclosure > summary span { margin-left: .7rem; color: var(--subtle); font-size: .76rem; font-weight: 500; }
 .archify-disclosure .archify-figure { margin: 0; border: 0; box-shadow: none; border-radius: 0; }
 .source-note { margin: .8rem 0 1.4rem; border-left: 2px solid var(--line); padding: .25rem 0 .25rem .85rem; color: var(--subtle); }
 .source-note > summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
 .source-note > p { margin: .5rem 0 0; font-size: .8rem; }
-.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, white); }
+.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
 .reading-detail > summary { cursor: pointer; padding: .8rem 0; font-weight: 750; color: var(--teal); }
 .reading-detail[open] { padding-bottom: .8rem; }
 .reading-detail > :last-child { margin-bottom: .3rem; }
-.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
 .experiment-atlas figcaption { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .experiment-atlas figcaption strong { display: block; font-size: 1.1rem; }
 .experiment-head, .experiment-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr); gap: 1.1rem; }
-.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, white); font-size: .72rem; font-weight: 800; }
+.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); font-size: .72rem; font-weight: 800; }
 .experiment-row { align-items: start; padding: .95rem 1.2rem; border-top: 1px solid var(--line); }
 .experiment-row:first-child { border-top: 0; }
 .experiment-row p { margin: 0 !important; font-size: .82rem; line-height: 1.5; }
@@ -221,25 +286,25 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .experiment-question span { color: var(--orange); font: 800 .7rem ui-monospace, monospace; }
 .experiment-question strong { font-size: .88rem; }
 .experiment-row .source-badge { margin-top: .45rem; }
-.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
+.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
 .figure-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .figure-kicker { display: block; color: var(--orange); font-size: .68rem; letter-spacing: .16em; font-weight: 900; margin-bottom: .25rem; }
 .figure-head h3 { margin: 0; font-size: 1.15rem; }
 .figure-head p { margin: .25rem 0 0; font-size: .8rem; }
-.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
-.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, white); }
-.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
+.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
 .figure-hint { display: none; }
 .figure-viewport { overflow-x: auto; }
 .figure-viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
 .paper-figure img { display: block; width: 100%; height: auto; padding: .6rem; background: #fff; }
-.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 3px solid var(--teal); font-size: 1.17rem; }
+.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 3px solid var(--teal); font-size: 1.17rem; }
 .inline-math { display: inline-block; vertical-align: -.08em; white-space: nowrap; color: var(--ink); line-height: 1; }
 .inline-math .katex { font-size: 1em; }
 .display-math .katex-display { margin: 0; }
 .segments { height: 48px; display: flex; margin: 1.4rem 1.2rem 1.1rem; border-radius: 3px; overflow: hidden; }
 .segment { display: block; }
-.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 35%, white); }
+.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 45%, var(--paper)); }.s3 { background: var(--teal-dark); }.s4 { background: color-mix(in srgb, var(--orange) 52%, var(--paper)); }.s5 { background: var(--subtle); }.s6 { background: color-mix(in srgb, var(--teal-dark) 55%, var(--orange)); }.s7 { background: color-mix(in srgb, var(--subtle) 45%, var(--paper)); }
 .segment-legend { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1.2rem 1.3rem; }
 .segment-legend > div { display: flex; align-items: baseline; gap: .35rem; font-size: .8rem; line-height: 1.4; }
 .segment-legend strong { margin-left: auto; color: var(--ink); }
@@ -249,10 +314,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .pair-row:last-child { border-bottom: 0; }
 .pair-label { font-weight: 750; font-size: .89rem; margin-bottom: .32rem; }
 .pair-track { position: relative; height: 26px; margin: 0 .42rem; }
-.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, white); border-radius: 3px; }
-.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, white); border-radius: 4px; }
-.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: #fff; }
-.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px #fff; }
+.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, var(--surface)); border-radius: 3px; }
+.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, var(--surface)); border-radius: 4px; }
+.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: var(--surface); }
+.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px var(--surface); }
 .pair-values { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .8rem; }
 .pair-values span { white-space: nowrap; }
 .pair-values strong { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -263,28 +328,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .chart-table { border-top: 1px solid var(--line); padding: .6rem 1.2rem; font-size: .79rem; }
 .chart-table summary { cursor: pointer; color: var(--teal); font-weight: 700; }
 .chart-table table { margin: .6rem 0 !important; }
-.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
-.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 2px solid var(--teal); }
+.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
+.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 2px solid var(--teal); }
 .experiment-conclusion > span { display: block; color: var(--teal); font-size: .68rem; font-weight: 850; margin-bottom: .12rem; }
 .bars-chart { padding: 1rem 1.5rem .5rem; }
 .bar-row { padding: .55rem 0 .75rem; border-bottom: 1px solid var(--line); }
 .bar-row:last-of-type { border-bottom: 0; }
 .bar-label { font-weight: 750; font-size: .85rem; margin-bottom: .3rem; }
-.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, white); border-radius: 3px; overflow: hidden; }
+.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); border-radius: 3px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
 .bar-values { color: var(--ink); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .bar-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: .2rem .25rem 0; }
-.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, white); border-top: 1px solid var(--line); font-size: .8rem; }
+.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-top: 1px solid var(--line); font-size: .8rem; }
 @media (max-width: 1000px) {
   .reading-shell { display: block; }
-  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow-x: auto; overflow-y: hidden; flex-direction: row; align-items: center; white-space: nowrap; background: color-mix(in srgb, var(--teal) 3%, white); border-bottom: 1px solid var(--line); }
-  .toc-title { flex: 0 0 auto; margin: 0 .5rem 0 0; }
-  .toc a { flex: 0 0 auto; padding: .5rem .7rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow: visible; gap: .35rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .toc-head { width: 100%; }
+  .toc-title { flex: 0 0 auto; margin: 0; }
+  .toc-toggle-label { display: inline-flex; align-items: center; gap: .3rem; }
+  .toc-toggle-label::after { content: '▾'; }
+  .toc-toggle:checked + .toc-head .toc-toggle-label { background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+  .toc-toggle:checked + .toc-head .toc-toggle-label::after { content: '▴'; }
+  .toc-links { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; gap: .15rem; }
+  .toc-toggle:checked ~ .toc-links { flex-direction: column; align-items: stretch; white-space: normal; overflow-x: hidden; overflow-y: auto; max-height: 55vh; padding-top: .25rem; border-top: 1px solid var(--line); }
+  .toc a { flex: 0 0 auto; padding: .42rem .65rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc-toggle:checked ~ .toc-links a { border-bottom: 0; border-left: 2px solid transparent; padding: .48rem .55rem; }
   .toc a:hover, .toc a:focus-visible { border-bottom-color: var(--teal); border-left: 0; }
+  .toc-toggle:checked ~ .toc-links a:hover, .toc-toggle:checked ~ .toc-links a:focus-visible { border-left: 2px solid var(--teal); border-bottom-color: transparent; }
   .article { border-left: 0; }
 }
 @media (max-width: 700px) {
-  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .7rem; padding-block: .5rem; }
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .6rem; padding-block: .5rem; }
   .topbar > span { display: none; }
   .topbar .brand { margin-right: auto; }
   .topbar > a:last-child { display: none; }
@@ -303,15 +377,16 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
   .figure-head .source-badge, .figure-head .renderer-badge { margin-top: .6rem; }
   .archify-figure iframe { height: 480px; }
   .segment-legend { grid-template-columns: 1fr; }
-  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, white); }
-  .paper-figure img { width: 900px; max-width: none; padding: .2rem; }
+  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+  .paper-figure img { width: auto; min-width: 100%; max-width: 900px; padding: .2rem; }
   /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
   .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
   .pair-delta { margin-left: 0; width: 100%; }
+  .inline-math { max-width: 100%; overflow-x: auto; vertical-align: bottom; padding-block: .18em; margin-block: -.18em; }
 }
 @media print {
   @page { margin: 14mm; }
-  body { background: #fff; font-size: 11pt; }
+  body, body:has(#dark-mode:checked), body[data-theme]:has(#dark-mode:checked) { color-scheme: light; --ink: #18313b; --ink-soft: #455b60; --subtle: #607276; --line: #dce6e2; --paper: #fff; --surface: #fff; --page: #fff; background: #fff; font-size: 11pt; }
   .topbar, .toc, .hero-link, .page-footer { display: none; }
   .hero { color: var(--ink); background: #fff; }
   .hero-inner { display: block; min-height: 0; padding: .4rem 0; }
@@ -336,17 +411,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 }
 
 /* Visible experiments keep the task and static lesson outside the sandbox. */
-.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .learning-lab figcaption, .lab-takeaway { padding: 1rem 1.2rem; }
 .learning-lab figcaption h3 { margin: .35rem 0 .75rem; }
 .learning-lab figcaption p { margin: .45rem 0; }
 .learning-lab iframe { display: block; width: 100%; border: 0; border-block: 1px solid var(--line); background: #f5f8fb; }
-.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, white); font-size: .95rem; }
+.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); font-size: .95rem; }
 .lab-takeaway .source-badge { display: none; }
 #show-sources:checked ~ .reading-shell .lab-takeaway .source-badge { display: inline-block; }
 @media print { .learning-lab iframe { display: none; } .learning-lab { break-inside: avoid; } }
 </style><link rel="canonical" href="https://xiaofengshi.github.io/paper-reading-skill/vot-deep-read.html"><meta property="og:type" content="article"><meta property="og:title" content="The Value of Thinking：混合决策模型何时该思考（深读） · 深读图谱"><meta property="og:url" content="https://xiaofengshi.github.io/paper-reading-skill/vot-deep-read.html"></head>
-<body data-theme="plum"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 45 分钟</p></div><h1>The Value of Thinking：混合决策模型何时该思考（深读）</h1><p class="hero-sub">现有自适应推理都在决定「想多长」，没有问「要不要想」——答案仍逐 token 生成。本文提出 zero-or-T 思考范式：一个问题要么在单次前向的隐式思考里直接给出决策（零生成 token），要么付 T 个 token 走完整自回归推理，由一个几百 KB 的自路由块在推理开始前决定。路由块读冻结骨干最后一层的隐藏状态与快速答案的 8 个统计量，估计「思考的价值」——慢模式比快模式预期多挣的效用（对数比），仅当价值超过按请求设定的价格 λ 时升级。无逐决策标签的情景式任务用 CDPO（PPO 变体，从回合级回报训练）。在 JevBench 上 HDM-4B 达 0.857 对 Jev 的 0.851，中位延迟 0.179s 对 0.652s（−72.5%）；MiniWoB 上省 80.1% thinking token。</p><p class="hero-reader"><strong>适合谁读</strong> · 关心推理经济学、System 1/System 2 混合架构、决策模型与 agent 成本工程的读者。机制推导、CDPO 全部主表与消融都展开手算。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>看懂 zero-or-T 范式与「思考的价值」定义：为什么置信度不能替代它、对数比形式从何而来</li><li>把效用折扣账（e^−ρT）、价格 λ、路由曲线与 BANKING77 两阶差对照逐式手算</li><li>沿本周决策模型线（Drex→Flide→MMDM→Gemini Decisions API→本文）理解「何时不思考」的理论收官</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 11</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>靶子</strong><b>想多长≠要不要想</b></div><p>现有自适应推理缩链、跳模式、级联路由——都在决定推理量而非推理有无。答案仍是 token 序列。zero-or-T 把二分推到底：要么零 token 决策，要么完整 T token 推理。</p><span class="source-badge">§1</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>价值定义</strong><b>log 比率</b></div><p>思考的价值 v_i = log P(slow✓)/P(fast✓)——慢模式预期把对率提升的对数倍数。置信度只报告快答案的确定性，不回答「想会不会改变答案」；两者在「思考毁掉对的快答案」与「两种都对」两方向分离。</p><span class="source-badge">§2, 式5</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>架构</strong><b>一个骨干两个模式</b></div><p>冻结 LLM 骨干；快模式=无 token 的分类读出（候选码 logits = softmax(W_out h_i|C_i)）；慢模式=同骨干自回归推理（KV 复用，升级不重 prefill）。自路由块读 h_i + p_i 的 8 统计量，输出两模式联合四结果分布 o_i。</p><span class="source-badge">§2.1, Fig.2</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>效用折扣</strong><b>e^−ρT</b></div><p>正确答案的价值随等待指数折扣 r = u·e^−ρT；快模式 T=0 无折扣；慢模式升级条件 v_i &gt; λ = ρ·T̄^slow（按均值定价）。λ 按请求设置、训练时从 [-0.2, 0.5] 采样——一个块覆盖全价格曲线无需重训。</p><span class="source-badge">§2.1.2, 式3,7</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>CDPO</strong><b>回合级训练</b></div><p>情景任务无逐决策标签。CDPO：PPO clip 目标 + 每决策重加权 ρ_t + 优势 A_t = G_t − Ḡ（同价格回合均值）；折扣 G_t = R·e^{−λ_t Σe_s} 按升级次数计。</p><span class="source-badge">§2.2, 式8</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>监督路径</strong><b>四路分类</b></div><p>有标签任务：跑两模式得 (a_fast, a_slow) 四结果交叉熵。损失不含 λ——一次拟合服务全价格。</p><span class="source-badge">§2.3, 式9</span></div></li><li><span class="hero-map-index">07</span><div><div class="hero-map-heading"><strong>通用 QA</strong><b>λ=0.5 省 38-47%</b></div><p>Qwen3.8-27B：MMLU-Pro 0.873 对 always-thinking 0.902（−0.029）省 38% token；AGIEval 0.890 对 0.925 省 47%。选择来自升级谁（长题优先）：38% 升级省 38% token（等长应省 62%）。</p><span class="source-badge">§3.2, Tab.1</span></div></li><li><span class="hero-map-index">08</span><div><div class="hero-map-heading"><strong>JevBench</strong><b>0.857 vs Jev 0.851</b></div><p>HDM-4B 路由 λ=0：升级 30%、精度 0.857 对 Jev 1.13.0 的 0.851、中位 0.179s 对 0.652s。HDM-27B 0.987。类型迁移：noul 是非题升级 78.4% 对 choice 41.7%——块在未训过的类型上做出方向正确的区分。</p><span class="source-badge">§3.3, Tab.2</span></div></li><li><span class="hero-map-index">09</span><div><div class="hero-map-heading"><strong>BANKING77</strong><b>两阶差 1.1 vs 140.2</b></div><p>意图任务上思考不划算（slow 0.913 &lt; fast 0.923）；路由器 λ=0.05 只升级 0.3%、花 1.1 token/题达 0.920——比 AnyJev 的 140.2 token 低两个数量级。</p><span class="source-badge">§3.3, Tab.3</span></div></li><li><span class="hero-map-index">10</span><div><div class="hero-map-heading"><strong>Agent 任务</strong><b>MiniWoB −80.1%</b></div><p>ALFWorld 回合 0.560（区间 0.463-0.642，取 54% 增益花 48% token）；MiniWoB 0.469 对 0.519，让 0.05 奖励换 80.1% thinking token 减免。CDPO 从回合级信号学出有区分度的路由。</p><span class="source-badge">§3.4, Tab.4</span></div></li><li><span class="hero-map-index">11</span><div><div class="hero-map-heading"><strong>消融</strong><b>h_i &gt; stats</b></div><p>隐藏状态携带路由信号：layer 24 原始读出 rescue AUROC 0.778 对 stats-only 0.671。最后层并非最佳（差 0.013-0.046）但为通用性保留。ThinkSwitcher 选的题不值随机抽的题（352 对 213 token）。</p><span class="source-badge">§3.5-3.6, Tab.5-6</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>通读 arXiv 2611.16961v1 全部 20 页：正文 §1-§5、附录 A-G（请求 schema、超参、模板、AUROC 消融、四路标签、CDPO 推导、逐题阅读）。</strong><span class="source-badge">arXiv 2611.16961v1 PDF pp.1-20</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><div class="toc-title">阅读路径</div><a href="#section-1">深读对象</a><a href="#section-2">总评</a><a href="#section-3">§01 靶子：自适应推理错过了真正的问题</a><a href="#section-4">§02 思考的价值：与置信度的三向分离</a><a href="#section-5">§03 效用折扣账：一个 token 乘一次 e^{−ρ}</a><a href="#section-6">§04 架构：一个冻结骨干、两个模式、一个小路由器</a><a href="#section-7">§05 隐式思考：解码器骨干为什么能当编码器用</a><a href="#section-8">§06 CDPO：回合级信号训练逐决策路由</a><a href="#section-9">§07 监督路径：有标签时走四路交叉熵</a><a href="#section-10">§09 通用 QA：价格曲线与「升级谁」</a><a href="#section-11">§10 JevBench 与 BANKING77：两端验证</a><a href="#section-12">§11 Agent 任务：CDPO 从回合学出路由</a><a href="#section-13">§12 消融：信号从哪来、块比谁强</a><a href="#section-14">§13 谱系定位：本文在三条线的交点</a><a href="#section-15">§14 与本周线的合龙：何时不思考的理论收官</a><a href="#section-16">§15 paper-check 自测</a><a href="#section-17">溯源披露</a></nav><main id="content" class="article"><div class="article-inner"><!-- Deep Reading coverage
+<body data-theme="plum"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><label class="theme-toggle-label" for="dark-mode">深色模式</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 45 分钟</p></div><h1>The Value of Thinking：混合决策模型何时该思考（深读）</h1><p class="hero-sub">现有自适应推理都在决定「想多长」，没有问「要不要想」——答案仍逐 token 生成。本文提出 zero-or-T 思考范式：一个问题要么在单次前向的隐式思考里直接给出决策（零生成 token），要么付 T 个 token 走完整自回归推理，由一个几百 KB 的自路由块在推理开始前决定。路由块读冻结骨干最后一层的隐藏状态与快速答案的 8 个统计量，估计「思考的价值」——慢模式比快模式预期多挣的效用（对数比），仅当价值超过按请求设定的价格 λ 时升级。无逐决策标签的情景式任务用 CDPO（PPO 变体，从回合级回报训练）。在 JevBench 上 HDM-4B 达 0.857 对 Jev 的 0.851，中位延迟 0.179s 对 0.652s（−72.5%）；MiniWoB 上省 80.1% thinking token。</p><p class="hero-reader"><strong>适合谁读</strong> · 关心推理经济学、System 1/System 2 混合架构、决策模型与 agent 成本工程的读者。机制推导、CDPO 全部主表与消融都展开手算。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>看懂 zero-or-T 范式与「思考的价值」定义：为什么置信度不能替代它、对数比形式从何而来</li><li>把效用折扣账（e^−ρT）、价格 λ、路由曲线与 BANKING77 两阶差对照逐式手算</li><li>沿本周决策模型线（Drex→Flide→MMDM→Gemini Decisions API→本文）理解「何时不思考」的理论收官</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 11</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>靶子</strong><b>想多长≠要不要想</b></div><p>现有自适应推理缩链、跳模式、级联路由——都在决定推理量而非推理有无。答案仍是 token 序列。zero-or-T 把二分推到底：要么零 token 决策，要么完整 T token 推理。</p><span class="source-badge">§1</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>价值定义</strong><b>log 比率</b></div><p>思考的价值 v_i = log P(slow✓)/P(fast✓)——慢模式预期把对率提升的对数倍数。置信度只报告快答案的确定性，不回答「想会不会改变答案」；两者在「思考毁掉对的快答案」与「两种都对」两方向分离。</p><span class="source-badge">§2, 式5</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>架构</strong><b>一个骨干两个模式</b></div><p>冻结 LLM 骨干；快模式=无 token 的分类读出（候选码 logits = softmax(W_out h_i|C_i)）；慢模式=同骨干自回归推理（KV 复用，升级不重 prefill）。自路由块读 h_i + p_i 的 8 统计量，输出两模式联合四结果分布 o_i。</p><span class="source-badge">§2.1, Fig.2</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>效用折扣</strong><b>e^−ρT</b></div><p>正确答案的价值随等待指数折扣 r = u·e^−ρT；快模式 T=0 无折扣；慢模式升级条件 v_i &gt; λ = ρ·T̄^slow（按均值定价）。λ 按请求设置、训练时从 [-0.2, 0.5] 采样——一个块覆盖全价格曲线无需重训。</p><span class="source-badge">§2.1.2, 式3,7</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>CDPO</strong><b>回合级训练</b></div><p>情景任务无逐决策标签。CDPO：PPO clip 目标 + 每决策重加权 ρ_t + 优势 A_t = G_t − Ḡ（同价格回合均值）；折扣 G_t = R·e^{−λ_t Σe_s} 按升级次数计。</p><span class="source-badge">§2.2, 式8</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>监督路径</strong><b>四路分类</b></div><p>有标签任务：跑两模式得 (a_fast, a_slow) 四结果交叉熵。损失不含 λ——一次拟合服务全价格。</p><span class="source-badge">§2.3, 式9</span></div></li><li><span class="hero-map-index">07</span><div><div class="hero-map-heading"><strong>通用 QA</strong><b>λ=0.5 省 38-47%</b></div><p>Qwen3.8-27B：MMLU-Pro 0.873 对 always-thinking 0.902（−0.029）省 38% token；AGIEval 0.890 对 0.925 省 47%。选择来自升级谁（长题优先）：38% 升级省 38% token（等长应省 62%）。</p><span class="source-badge">§3.2, Tab.1</span></div></li><li><span class="hero-map-index">08</span><div><div class="hero-map-heading"><strong>JevBench</strong><b>0.857 vs Jev 0.851</b></div><p>HDM-4B 路由 λ=0：升级 30%、精度 0.857 对 Jev 1.13.0 的 0.851、中位 0.179s 对 0.652s。HDM-27B 0.987。类型迁移：noul 是非题升级 78.4% 对 choice 41.7%——块在未训过的类型上做出方向正确的区分。</p><span class="source-badge">§3.3, Tab.2</span></div></li><li><span class="hero-map-index">09</span><div><div class="hero-map-heading"><strong>BANKING77</strong><b>两阶差 1.1 vs 140.2</b></div><p>意图任务上思考不划算（slow 0.913 &lt; fast 0.923）；路由器 λ=0.05 只升级 0.3%、花 1.1 token/题达 0.920——比 AnyJev 的 140.2 token 低两个数量级。</p><span class="source-badge">§3.3, Tab.3</span></div></li><li><span class="hero-map-index">10</span><div><div class="hero-map-heading"><strong>Agent 任务</strong><b>MiniWoB −80.1%</b></div><p>ALFWorld 回合 0.560（区间 0.463-0.642，取 54% 增益花 48% token）；MiniWoB 0.469 对 0.519，让 0.05 奖励换 80.1% thinking token 减免。CDPO 从回合级信号学出有区分度的路由。</p><span class="source-badge">§3.4, Tab.4</span></div></li><li><span class="hero-map-index">11</span><div><div class="hero-map-heading"><strong>消融</strong><b>h_i &gt; stats</b></div><p>隐藏状态携带路由信号：layer 24 原始读出 rescue AUROC 0.778 对 stats-only 0.671。最后层并非最佳（差 0.013-0.046）但为通用性保留。ThinkSwitcher 选的题不值随机抽的题（352 对 213 token）。</p><span class="source-badge">§3.5-3.6, Tab.5-6</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>通读 arXiv 2611.16961v1 全部 20 页：正文 §1-§5、附录 A-G（请求 schema、超参、模板、AUROC 消融、四路标签、CDPO 推导、逐题阅读）。</strong><span class="source-badge">arXiv 2611.16961v1 PDF pp.1-20</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">阅读路径</div><label class="toc-toggle-label" for="toc-open">展开目录（17 章）</label></div><div class="toc-links"><a href="#section-1">深读对象</a><a href="#section-2">总评</a><a href="#section-3">§01 靶子：自适应推理错过了真正的问题</a><a href="#section-4">§02 思考的价值：与置信度的三向分离</a><a href="#section-5">§03 效用折扣账：一个 token 乘一次 e^{−ρ}</a><a href="#section-6">§04 架构：一个冻结骨干、两个模式、一个小路由器</a><a href="#section-7">§05 隐式思考：解码器骨干为什么能当编码器用</a><a href="#section-8">§06 CDPO：回合级信号训练逐决策路由</a><a href="#section-9">§07 监督路径：有标签时走四路交叉熵</a><a href="#section-10">§09 通用 QA：价格曲线与「升级谁」</a><a href="#section-11">§10 JevBench 与 BANKING77：两端验证</a><a href="#section-12">§11 Agent 任务：CDPO 从回合学出路由</a><a href="#section-13">§12 消融：信号从哪来、块比谁强</a><a href="#section-14">§13 谱系定位：本文在三条线的交点</a><a href="#section-15">§14 与本周线的合龙：何时不思考的理论收官</a><a href="#section-16">§15 paper-check 自测</a><a href="#section-17">溯源披露</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- Deep Reading coverage
 | Source section / object | Role | Explanation location / status |
 | --- | --- | --- |
 | §1 引言（零或 T 范式） | 立论 | §01 |
@@ -432,7 +507,7 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"/></svg></span></span></
 <p>这组数字的部署含义：如果你的 agent 有一个高频意图路由组件（每次工具调用前判意图），用 AnyJev 每题 140 token 的成本 × 每天 10 万次调用 = 14M token/天；用 HDM = 11 万 token/天——<strong>成本差 127 倍但精度反而高 0.7 个点</strong>。路由器的质量在这里比骨干的大小更重要。</p>
 <h2 id="section-12">§11 Agent 任务：CDPO 从回合学出路由</h2>
 <p>ALFWorld（134 回合，每步 256 token 思考预算）：块在 150 随机路由回合上拟合一轮——即 CDPO 的训练数据只有 150 个 episode 的终末回报与逐步升级决策，没有逐步对错标签。λ=0 结果：回报 0.560，在 fast-floor 0.463 与 slow-ceiling 0.642 之间取 <strong>54% 可得增益</strong>、花 48% thinking token（6254 → 3015/回合）——从回合级信号（无逐步标签）学出的路由质量可观，尤其考虑到训练数据量只有 150 回合（相当于一个下午的 agent 交互）。MiniWoB 用三个种子取池化均值、27 个任务全部留出测——路由器在未见过的点击任务上仍然学出了有效的升级策略，泛化性进一步确认。</p>
-<p><strong>手算 5（MiniWoB 的交换比）。</strong> MiniWoB（27 点击任务，每步 512 token）：HDM 回报 0.469 对 slow-only 0.519，让 0.050 奖励；省 token 3345−664 = 2681，即 <strong>80.1%</strong>；省时 96.1−31.3 = 64.8s 即 <strong>67.4%</strong>。每让 0.01 奖励换 536 token——对高频 agent 调用（一个 episode 几十步），这个交换比在生产里非常划算。如果换成 Always-Thinking 的成本为 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.60</mn><mi mathvariant="normal">/</mi><mi>M</mi><mi>t</mi><mi>o</mi><mi>k</mi><mi>e</mi><mi>n</mi><mtext>（</mtext><mn>27</mn><mi>B</mi><mtext>模型典型推理价），每</mtext><mn>100</mn><mtext>回合</mtext><mi>H</mi><mi>D</mi><mi>M</mi><mtext>节省</mtext><mn>268</mn><mo separator="true">,</mo><mn>100</mn><mi>t</mi><mi>o</mi><mi>k</mi><mi>e</mi><mi>n</mi><mo>≈</mo></mrow><annotation encoding="application/x-tex">0.60/M token（27B 模型典型推理价），每 100 回合 HDM 节省 268,100 token ≈</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.60/</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal">t</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord cjk_fallback">（</span><span class="mord">27</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord cjk_fallback">模型典型推理价），每</span><span class="mord">100</span><span class="mord cjk_fallback">回合</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord cjk_fallback">节省</span><span class="mord">268</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">100</span><span class="mord mathnormal">t</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span></span></span></span></span>0.16/100 回合——每天 1,000 回合的 agent 节省 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.60</mn><mi mathvariant="normal">/</mi><mtext>天，一年</mtext></mrow><annotation encoding="application/x-tex">1.60/天，一年</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1.60/</span><span class="mord cjk_fallback">天，一年</span></span></span></span></span>584——只是路由层的贡献，未计延迟改善的间接收益。</p>
+<p><strong>手算 5（MiniWoB 的交换比）。</strong> MiniWoB（27 点击任务，每步 512 token）：HDM 回报 0.469 对 slow-only 0.519，让 0.050 奖励；省 token 3345−664 = 2681，即 <strong>80.1%</strong>；省时 96.1−31.3 = 64.8s 即 <strong>67.4%</strong>。每让 0.01 奖励换 536 token——对高频 agent 调用（一个 episode 几十步），这个交换比在生产里非常划算。如果换成 Always-Thinking 的成本为 $0.60/M token（27B 模型典型推理价），每 100 回合 HDM 节省 268,100 token ≈ $0.16/100 回合——每天 1,000 回合的 agent 节省 $1.60/天，一年 $584——只是路由层的贡献，未计延迟改善的间接收益。</p>
 <h2 id="section-13">§12 消融：信号从哪来、块比谁强</h2>
 <p><strong>隐藏状态 &gt; 统计量</strong>（Table 5）：路由 rescue AUROC（找「思考能把错变对」的题）——layer 24 原始读出 0.778 对 stats-only 0.671；最后层 0.765（非最佳但通用性保留——「往上 2/3 处」的层不跨骨干迁移）。去掉统计量后 right AUROC 从 0.827 掉到 0.758——两者互补。这个消融回答了一个关键问题：<strong>路由信号主要藏在骨干的中间表示里，而不是快答案的输出分布里</strong>——隐式思考的信息确实在隐藏状态中，而不全体现在候选概率的表面统计上。</p>
 <p>PCA-64 降维后 rescue 从 0.778 降到 0.730——信息密度最高的维度不超过 64 个，但全量信息确实需要完整 h_i。layer 16（前 1/3 处）rescue 0.733，layer 24（中后部）0.778，最后层 0.765——<strong>信号在骨干中后段最富集</strong>（既不像浅层只有表面特征、也不像最后层被输出 head 的投影压缩了判别方向），这为「为什么隐式思考的残余能预测思考的价值」提供了神经层面的间接证据。</p>

@@ -41,7 +41,7 @@ try {
     } else {
       console.log(`Ready: Node.js ${process.versions.node}, dependencies, and an offline synthetic smoke render passed.`);
       console.log('This checks the renderer, not paper access, scientific accuracy, or reading completeness.');
-      console.log('Restart your agent and ask it to read a PDF or paper URL deeply.');
+      console.log('Restart your agent and ask it to explain a PDF or paper URL (Brief by default, or Deep on request).');
     }
   }
 } finally {

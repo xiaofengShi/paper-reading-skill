@@ -111,3 +111,13 @@ test('published readings pin their own arXiv links to a version', () => {
     }
   }
 });
+
+test('every published reading has one unique entry in evals/reader-tasks.md', () => {
+  const { readings } = JSON.parse(fs.readFileSync(path.join(root, 'readings.json'), 'utf8'));
+  const tasks = fs.readFileSync(path.join(root, 'evals/reader-tasks.md'), 'utf8');
+  for (const { slug } of readings) {
+    const target = `../docs/${slug}-deep-read.html`;
+    const count = tasks.split(target).length - 1;
+    assert.equal(count, 1, `evals/reader-tasks.md must reference ${target} exactly once (found ${count})`);
+  }
+});

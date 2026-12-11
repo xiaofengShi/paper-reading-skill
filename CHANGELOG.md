@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased — 2026-12-11
+
+- Tighten inline math (`$...$`) boundary rules in `scripts/lib/reading-markdown.cjs` (Pandoc-style whitespace and trailing-digit checks plus CJK-currency guard) so unescaped dollar prices stay literal instead of corrupting prose into KaTeX spans.
+- Extend `paper-chart` `segments` palette in `assets/reading.css` from 3 shades to 8 theme-aware shades (`.s0`–`.s7`, cycling automatically), honor both chart-level and row-level `unit`, and format `bars` data table unit headers cleanly with parentheses.
+- Add `scripts/lint-reading.cjs` (`npm run lint:reading`) to catch draft markers, visible audit coverage tables, heading punctuation, narrow-screen math risks, invalid JSON blocks, and oversized local image inputs before rendering.
+- Upgrade `scripts/render-reading.cjs`: add `--help`, `--gallery` (keeping personal standalone topbars clean while `build-examples.cjs` keeps public gallery links), `--no-size-warning`, built-in >5 MiB size advisory, on-demand KaTeX CSS/font embedding (skipping ~360 KiB of fonts on math-free pages), automatic output directory creation, and block-identifying JSON parse errors.
+- Shrink the lightweight runtime package built by `scripts/pack-skill.cjs` by excluding gallery-only evaluation keys (`evals/reader-tasks.md`, `evals/skill-runs.md`, `evals/fixtures/`), and update personal `git clone` instructions to `--depth 1`.
+- Add an Engineering post / Playbook / Postmortem route to `references/paper-types.md`, scope the Chinese Deep Reading length/equation diagnostic floor in `references/deep-reading.md` to mathematical/empirical papers so qualitative posts are not padded with manufactured formulas, and add a compact quick cheat sheet to `references/renderer-format.md`.
+- Upgrade single-page reader ergonomics with zero-JS dark mode across all four themes (forced back to light for printing), collapsible mobile chapter navigation, responsive mobile figure widths, and narrow-screen `.inline-math` overflow protection.
+- Upgrade reading catalogues with a Papers vs Engineering posts source-type filter, filter counts, 12 readings per page, numbered page-jump buttons, and URL query state persistence across browser Back navigation.
+- Clean affected gallery readings: move 13 leaked coverage tables into audit comments, repair 2 stray math typos, deduplicate `evals/reader-tasks.md` and add the missing `claude-task-cost-opus-5-5` tasks (with an automated 1-to-1 coverage test), and optimize oversized >5 MiB gallery figures per `references/figure-extraction.md`.
+
 ## Unreleased — 2026-12-09
 
 - Show an estimated reading time beside the hero kicker on every reading page (“约 N 分钟” / “N min read”). The renderer counts the visible prose and adds a fixed allowance per figure, display equation, custom card, inline expression and table; an optional `paper-reading-minutes` header marker overrides the estimate. The rates live in `scripts/lib/reading-time.cjs`.

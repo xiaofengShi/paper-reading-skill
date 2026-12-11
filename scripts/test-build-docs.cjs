@@ -92,6 +92,8 @@ test('the catalogues are independently addressable, switch language, and include
     assert.ok(html.includes('href="driving-data-learning.html"'));
     assert.ok(html.includes('href="downloads/driving-data-learning-labs.zip"'));
     assert.ok(html.includes('data-filter="zh-CN"'));
+    assert.ok(html.includes('data-filter-kind="source"'));
+    assert.ok(html.includes('class="gallery-pages"'));
     assert.ok(html.includes('<script src="site.js" defer>'));
     assert.doesNotMatch(html, /id="get-started"|class="copy-block"/);
     assert.ok(sitemap.includes(`<loc>${site}${gallery}</loc>`));

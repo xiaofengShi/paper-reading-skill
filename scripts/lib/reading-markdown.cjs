@@ -56,8 +56,16 @@ function renderReadingMarkdown(Marked, source, { esc, imageData, katex, labels, 
         start: text => text.indexOf('$'),
         tokenizer(text) {
           if (this.lexer.state.inRawBlock) return;
-          const match = /^\$([^$\n]+)\$([，。；：、,.;:]?)/.exec(text);
-          if (match) return { type: 'readingInlineMath', raw: match[0], math: match[1].trim(), punctuation: match[2] };
+          // Pandoc-style $...$ boundaries avoid mistaking currency pairs ("$3.06 to $1.50")
+          // for inline KaTeX math: opening $ cannot precede whitespace, and closing $
+          // cannot follow whitespace, an escape backslash, or precede an ASCII digit.
+          const match = /^\$(?!\s)([^$\n]*?[^\s$\\])\$(?![0-9])([，。；：、,.;:]?)/.exec(text)
+            || /^\$([^\s$\\])\$(?![0-9])([，。；：、,.;:]?)/.exec(text);
+          if (!match) return;
+          const math = match[1].trim();
+          // Also reject a currency amount followed by CJK prose when adjacent to a later $math$.
+          if (/^\d[\d,.]*(?:[-–]\d[\d,.]*)?(?:\/[A-Za-z]+)?[\s、，。；：（）()]*[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/.test(math)) return;
+          return { type: 'readingInlineMath', raw: match[0], math, punctuation: match[2] };
         },
         renderer: token => `<span class="inline-math">${katex.renderToString(token.math, { output: 'htmlAndMathml', throwOnError: true })}${esc(token.punctuation)}</span>`,
       },
@@ -98,9 +106,17 @@ function renderReadingMarkdown(Marked, source, { esc, imageData, katex, labels, 
             throw new Error('Custom visual blocks and display math must be at the top level');
           }
         });
+        const blockCounts = new Map();
         for (const token of tokens) {
           if (token.type !== 'code' || !Object.hasOwn(blocks, token.lang)) continue;
-          const data = JSON.parse(token.text);
+          const index = (blockCounts.get(token.lang) || 0) + 1;
+          blockCounts.set(token.lang, index);
+          let data;
+          try {
+            data = JSON.parse(token.text);
+          } catch (error) {
+            throw new SyntaxError(`Invalid JSON in ${token.lang} block #${index}: ${error.message}`);
+          }
           let html;
           if (token.lang === 'paper-map' && !heroMap) {
             blocks[token.lang](data); // Validate before lifting the first map into the hero.

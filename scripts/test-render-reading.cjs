@@ -311,7 +311,7 @@ test('path stages can name a cost, experiment rows a conclusion, and bars charts
     assert.match(html, /bar-fill" style="width:42\.7%/);
     assert.match(html, /<strong>71\.9M<\/strong>/);
     assert.match(html, /<span>0<\/span><span>71\.9M<\/span>/);
-    assert.match(html, /<th>数值M<\/th>/);
+    assert.match(html, /<th>数值（M）<\/th>/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -337,6 +337,22 @@ test('bars charts reject negative values and honor domainMax', () => {
     assert.match(html, /bar-fill" style="width:80%"/);
     assert.match(html, /<strong>≈80%<\/strong>/);
     assert.match(html, /<span>0<\/span><span>100%<\/span>/);
+    assert.match(html, /<th>Value \(%\)<\/th>/);
+    fs.writeFileSync(source, `<!-- paper-reading-lang: en -->
+# Paper
+
+## 01 / Segments
+
+\`\`\`paper-chart
+{"type":"segments","title":"Six buckets","unit":"%","source":"PDF p. 2","rows":[{"label":"A","value":40},{"label":"B","value":20},{"label":"C","value":15},{"label":"D","value":10},{"label":"E","value":10},{"label":"F","value":5,"unit":" pct"}]}
+\`\`\`
+`);
+    execFileSync(process.execPath, [renderer, source, output]);
+    const segHtml = fs.readFileSync(output, 'utf8');
+    assert.match(segHtml, /class="segment s5"/);
+    assert.match(segHtml, /\.s5 \{ background:/);
+    assert.match(segHtml, /<strong>40%<\/strong>/);
+    assert.match(segHtml, /<strong>5 pct<\/strong>/);
     fs.writeFileSync(source, `<!-- paper-reading-lang: en -->
 # Paper
 
@@ -501,6 +517,39 @@ test('paper-contrast labels describe mechanism rather than learning', () => {
     html = fs.readFileSync(output, 'utf8');
     assert.match(html, /<dt>How it works<\/dt><dd>M<\/dd>/);
     assert.doesNotMatch(html, /How it shapes learning/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('renderer supports --help, creates output dirs, embeds KaTeX on demand, separates personal vs --gallery topbar, and names invalid JSON blocks', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'paper-reading-cli-'));
+  try {
+    const { spawnSync } = require('node:child_process');
+    const help = spawnSync(process.execPath, [renderer, '--help'], { encoding: 'utf8' });
+    assert.equal(help.status, 0, help.stderr);
+    assert.match(help.stdout, /--gallery/);
+
+    const source = path.join(dir, 'plain.md');
+    const nestedOut = path.join(dir, 'nested/deep/plain.html');
+    fs.writeFileSync(source, '<!-- paper-reading-lang: en -->\n# Plain Paper\n\n## 01 / Overview\n\nNo equations here.\n');
+    const personal = spawnSync(process.execPath, [renderer, source, nestedOut], { encoding: 'utf8' });
+    assert.equal(personal.status, 0, personal.stderr);
+    const personalHtml = fs.readFileSync(nestedOut, 'utf8');
+    assert.doesNotMatch(personalHtml, /data:font\/woff2;base64,/, 'zero-math pages omit KaTeX fonts');
+    assert.doesNotMatch(personalHtml, /class="gallery-link"/, 'personal pages omit the public gallery topbar button');
+    assert.match(personalHtml, /Paper Reading Skill<\/a> · Single-file reading page/);
+
+    const galleryOut = path.join(dir, 'gallery.html');
+    const gallery = spawnSync(process.execPath, [renderer, source, galleryOut, '--gallery'], { encoding: 'utf8' });
+    assert.equal(gallery.status, 0, gallery.stderr);
+    assert.match(fs.readFileSync(galleryOut, 'utf8'), /class="gallery-link"/);
+
+    const badJson = path.join(dir, 'bad.md');
+    fs.writeFileSync(badJson, '<!-- paper-reading-lang: en -->\n# Bad\n\n```paper-chart\n{oops}\n```\n');
+    const failed = spawnSync(process.execPath, [renderer, badJson, path.join(dir, 'bad.html')], { encoding: 'utf8' });
+    assert.notEqual(failed.status, 0);
+    assert.match(failed.stderr, /Invalid JSON in paper-chart block #1/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

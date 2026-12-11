@@ -120,10 +120,15 @@
 .readings #reading-list > .gallery-group { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; padding: 16px 0 4px; border: 0; border-radius: 0; background: none; }
 .readings .gallery-group h2 { @apply text-title-3-semibold; margin: 0; }
 .gallery-group > span { @apply text-caption-1-regular; color: var(--color-text-secondary); }
-.gallery-pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.gallery-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
 .gallery-pagination button { min-height: 44px; }
 .gallery-pagination button:disabled { opacity: .5; cursor: default; }
-.gallery-page { @apply text-body-regular; color: var(--color-text-secondary); text-align: center; }
+.gallery-pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.gallery-page-num { @apply text-body-medium; min-width: 40px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--color-border-button-default); border-radius: 999px; background: var(--color-background-primary-default); color: var(--color-text-primary); }
+.gallery-page-num:hover { border-color: var(--color-border-button-hover); background: var(--color-background-secondary-default); }
+.gallery-page-num[aria-current="page"] { color: var(--color-text-white); background: var(--color-accent-700); border-color: var(--color-accent-700); }
+.gallery-page-gap { padding: 0 4px; color: var(--color-text-secondary); }
+.gallery-page { @apply text-caption-1-regular; color: var(--color-text-secondary); text-align: center; }
 .gallery-empty { padding: 32px; text-align: center; background: var(--color-background-secondary-default); border-radius: 16px; }
 .deliverables ol, .method ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; list-style: none; counter-reset: item; }
 .deliverables li, .method li { @apply text-body-regular; counter-increment: item; margin: 0; padding: 24px; border: 1px solid var(--color-border-button-default); border-radius: 24px; color: var(--color-text-secondary); }

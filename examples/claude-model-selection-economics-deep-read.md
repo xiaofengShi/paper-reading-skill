@@ -34,23 +34,6 @@
 
 **深读对象**为 Anthropic 开发者博客 claude.dev 2026 年 11 月 9 日发布的文章 [Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku](https://claude.dev/blog/which-claude-model-should-you-build-with/)，作者 Addy Osmani，栏目 Playbooks，页面标注阅读时长 15 分钟。[点此打开原文 ↗](https://claude.dev/blog/which-claude-model-should-you-build-with/)
 
-| 原文位置 | 内容 | 本页处理 |
-| --- | --- | --- |
-| 引言、TL;DR | 四档通用模型；默认 Opus 5.5 medium；向下 Sonnet、Haiku，向上 Fable；先调 effort 再换模型 | 01、03、04、05 讲解 |
-| Pick a model by task | 十一行任务映射，含「清楚规格不等于简单任务」的例外 | 03、04 逐行转录并解读 |
-| The four models side by side | 价格、缓存读、上下文、输出上限、thinking、默认 effort、fast mode | 02 全表转录，复算价格梯度 |
-| Capability and cost per finished task | Terminal-Bench 3.0、FrontierCode 2.0、20 题搜索基准的 43% | 01、07 讲解并手算 |
-| Latency against accuracy | 快 30%、effort 与延迟、SWE-bench Pro 三档、失败重跑、fast mode | 05、06、08 讲解并手算 |
-| Context against cost | 1M 上下文、缓存读、150K 与 20K 的单轮成本、Haiku 双档 | 09 讲解并手算 |
-| Switch at a natural break | 缓存归属、首轮缓存写、compact 与摘要、思考块可读矩阵 | 10 讲解并手算 |
-| Put subagents on smaller models | 子代理独立上下文、model 设置、log-reader、Explore、opusplan | 11 讲解并转录代码 |
-| Escalate hard decisions to an advisor | advisor beta、四组配对、90.1% 与 2.92 美元、顾问矩阵 | 12 讲解并手算 |
-| Delegate bulk work to cheaper workers | 2,200 万 token、Opus 领导加 25 个 Sonnet 工人、省约三分之一 | 12 讲解并手算 |
-| Check compatibility before migrating | preserved thinking、thinking、forced tool use、computer use、Haiku 迁移、安全回退 | 13 六条全覆盖 |
-| Measure on your own work | 抽样、结果检查、分 session、score-spend 图、影子流量 | 14 讲解 |
-| Learn more、Related posts | 文档与文章链接清单 | 15 次要省略：不承载论证 |
-| FIG A–E | 五段演示视频，无数据坐标 | 02、04、11、12 嵌入五张视频静帧并讲解；画面数字不作数据 |
-
 ```paper-map
 {"thesis":"选型的计价单位是每完成一件任务的成本，不是每百万 token 的标价。Opus 5.5 的标价是 Fable 5.2 的一半；Terminal-Bench 3.0 上 Opus 5.5 high 以一半 token 得 58.9%，FrontierCode 2.0 上 Fable 5.2 high 以约一半每任务成本得 45.3%。","reader":"适合用 Claude API 或 Claude Code 搭建应用的读者；需要知道 token、上下文窗口与 effort 档位是什么，不需要先读过价格文档。","goals":["用输入与输出单价复算四档模型的标价梯度，并说明它为什么不等于每任务成本","用 SWE-bench Pro 的三档数字算 effort 的边际成本，判断何时该换模型","用通过率与单次成本判断两段式重跑是否划算","说清换模型时缓存与思考块会丢什么"],"outcome":"能按每完成任务成本做一次选型，并知道哪些结论有原文数字支撑、哪些只是本页的教学推导。","outcomeSource":"全文与 FIG A–E、四模型价格表","items":[{"number":"01","label":"单位","signal":"两题占四成三","text":"标价便宜不等于每件任务便宜；20 题搜索基准里 2 题占 43% 花费，定价要按最难的题算。","source":"Capability and cost per finished task"},{"number":"02","label":"阵型","signal":"一比二十比四十比八十","text":"以 Haiku 5.5 短档输入价为 1，Sonnet、Opus、Fable 依次是 20、40、80；输出价同比例，都是输入价的五倍。","source":"The four models side by side"},{"number":"03","label":"起点","signal":"Opus 5.5 medium","text":"多数工作从 Opus 5.5 的 medium 档起步；它是 Claude Code 的默认模型，标价为 Fable 5.2 的一半。","source":"TL;DR、Pick a model by task"},{"number":"04","label":"旋钮","signal":"超过 high 很贵","text":"SWE-bench Pro 上 medium 比 high 低约 2.5 分只花七成成本，xhigh 高约 1.4 分却要 2.5 倍成本；超过 high 时先试大模型低档。","source":"Latency against accuracy"},{"number":"05","label":"混用","signal":"三种分工","text":"换模型要在自然断点、子代理下沉小模型、advisor 只在被问时帮忙、批量活交给便宜工人；每种都有适用条件。","source":"Mixing models"},{"number":"06","label":"边界","signal":"自报基准","text":"基准与价格均为 Anthropic 自报，无区间；五张图是演示，不含分数；最终要在自己的任务上画 score-spend 图。","source":"全文、Measure on your own work"}]}
 ```

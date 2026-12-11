@@ -13,6 +13,7 @@
   --orange-pale: #fff2e9;
   --line: #dce6e2;
   --paper: #fffefa;
+  --surface: #fff;
   --page: #f3f7f5;
   --hero: #14353a;
   --hero-ink: #f7fcf8;
@@ -82,25 +83,84 @@ body[data-theme="saffron"] {
   --hero-secondary: #f2aaa1;
   --hero-button-hover: #fff0cc;
 }
+body:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --ink: #e8f1f3;
+  --ink-soft: #b9cbd0;
+  --subtle: #8ea4aa;
+  --teal: #4ec4b2;
+  --teal-dark: #7de0d0;
+  --teal-pale: #173533;
+  --orange: #f0a06e;
+  --orange-pale: #33221a;
+  --line: #283a41;
+  --paper: #131c20;
+  --surface: #182328;
+  --page: #0e1518;
+}
+body[data-theme="cobalt"]:has(#dark-mode:checked) {
+  --ink: #e8effa;
+  --ink-soft: #b8c7de;
+  --subtle: #8ca0bd;
+  --teal: #6ba8ef;
+  --teal-dark: #97c4f7;
+  --teal-pale: #192b44;
+  --orange: #f2a272;
+  --orange-pale: #33231b;
+  --line: #273852;
+  --paper: #121b28;
+  --surface: #172334;
+  --page: #0d141e;
+}
+body[data-theme="plum"]:has(#dark-mode:checked) {
+  --ink: #f1eaf8;
+  --ink-soft: #c7bcd4;
+  --subtle: #9c8fae;
+  --teal: #b997e6;
+  --teal-dark: #d2baf2;
+  --teal-pale: #281f38;
+  --orange: #ee90a6;
+  --orange-pale: #362029;
+  --line: #372d47;
+  --paper: #1a1522;
+  --surface: #221c2d;
+  --page: #130f19;
+}
+body[data-theme="saffron"]:has(#dark-mode:checked) {
+  --ink: #f5eee6;
+  --ink-soft: #cbbeb2;
+  --subtle: #a39385;
+  --teal: #e2ad5f;
+  --teal-dark: #f2c987;
+  --teal-pale: #322719;
+  --orange: #e68a87;
+  --orange-pale: #362121;
+  --line: #3f362e;
+  --paper: #1e1915;
+  --surface: #26201b;
+  --page: #15120f;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
 a { color: var(--teal); text-underline-offset: 4px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; z-index: 10; }
-.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1.5rem; background: #fff; border-bottom: 1px solid var(--line); }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--surface); z-index: 10; }
+.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar .brand { font-size: .8rem; font-weight: 900; letter-spacing: .16em; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .topbar span { color: var(--subtle); font-size: .82rem; margin-right: auto; }
 .topbar > a:last-child { font-size: .82rem; font-weight: 700; text-decoration: none; }
-.source-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.source-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
+.source-toggle, .theme-toggle, .toc-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.source-toggle-label, .theme-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
 .source-toggle-label::before { content: '□'; margin-right: .4em; }
-#show-sources:checked + .topbar .source-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, white); }
-#show-sources:checked + .topbar .source-toggle-label::before { content: '☑'; }
-#show-sources:focus-visible + .topbar .source-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
-.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
-.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+.theme-toggle-label::before { content: '◐'; margin-right: .35em; }
+#show-sources:checked ~ .topbar .source-toggle-label, #dark-mode:checked ~ .topbar .theme-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+#show-sources:checked ~ .topbar .source-toggle-label::before { content: '☑'; }
+#dark-mode:checked ~ .topbar .theme-toggle-label::before { content: '☀'; }
+#show-sources:focus-visible ~ .topbar .source-toggle-label, #dark-mode:focus-visible ~ .topbar .theme-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
+.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
+.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: var(--surface); }
 .topbar .gallery-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .page-footer a { text-decoration: none; font-weight: 700; }
 #show-sources:not(:checked) ~ * .source-ref, #show-sources:not(:checked) ~ * .source-badge { display: none; }
@@ -148,9 +208,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .hero-map-outcome .source-badge { margin-top: .35rem; }
 .reading-shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 0; }
 .toc { position: sticky; top: 0; padding: 2rem 1.5rem 2rem clamp(1.5rem, 3vw, 3rem); max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: .22rem; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .toc-title { color: var(--orange); font-size: .72rem; letter-spacing: .18em; font-weight: 900; margin-bottom: .6rem; }
+.toc-toggle-label { display: none; cursor: pointer; color: var(--teal); font-size: .76rem; font-weight: 750; border: 1px solid var(--line); background: var(--surface); padding: .22rem .55rem; border-radius: 3px; white-space: nowrap; }
+.toc-toggle:focus-visible + .toc-head .toc-toggle-label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.toc-links { display: flex; flex-direction: column; gap: .22rem; }
 .toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
-.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, white); border-left-color: var(--teal); }
+.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-left-color: var(--teal); }
 .article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
 .article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
 .article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
@@ -158,36 +222,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
 .article p { margin: 0 0 1.1rem; color: var(--ink-soft); }
 .article p strong { color: var(--ink); }
-.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, white); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
 .article blockquote p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
 .article ol, .article ul { margin: 0 0 1.5rem; padding-left: 1.4rem; }
 .article li { margin: .35rem 0; }
-.article code { background: color-mix(in srgb, var(--teal) 7%, white); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
-.article pre { max-width: 100%; overflow-x: auto; }
+.article code { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
+.article pre { max-width: 100%; overflow-x: auto; padding: .9rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border: 1px solid var(--line); }
+.article pre code { background: none; padding: 0; }
 .article a:not(.hero-link) { font-weight: 650; }
 .article table { border-collapse: collapse; display: block; overflow-x: auto; contain: paint; max-width: 100%; margin: 1.4rem 0 2rem; font-size: .9rem; }
 .article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; min-width: 7rem; }
-.article th { background: color-mix(in srgb, var(--teal) 7%, white); color: var(--ink); }
+.article th { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); color: var(--ink); }
 .principle-grid { margin: 2.2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, white); padding: 1.25rem 1.4rem; }
+.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); padding: 1.25rem 1.4rem; }
 .principle-number { color: var(--orange); font: 800 .8rem ui-monospace, monospace; }
 .principle h3 { margin: .55rem 0 .4rem; font-size: 1.1rem; }
 .principle p { font-size: .9rem; margin-bottom: .7rem; }
-.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
-.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, white); border-bottom: 1px solid var(--line); }
+.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
+.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-bottom: 1px solid var(--line); }
 .reading-path > figcaption strong, .mechanism-contrast > figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; }
 .reading-path > figcaption p, .mechanism-contrast > figcaption p { margin: .3rem 0 0; font-size: .84rem; }
 .reading-path ol { list-style: none; padding: .1rem 1.3rem 1rem !important; margin: 0 !important; max-width: none !important; }
 .reading-path li { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .85rem; margin: 0 !important; padding: 1rem 0; position: relative; }
 .reading-path li:not(:last-child) { border-bottom: 1px solid var(--line); }
-.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, white); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: #fff; font: 800 .8rem ui-monospace, monospace; z-index: 1; }
-.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, white); }
+.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, var(--surface)); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--surface); font: 800 .8rem ui-monospace, monospace; z-index: 1; }
+.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, var(--surface)); }
 .path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
 .path-title h3 { margin: .05rem 0 .35rem; font-size: 1.03rem; }
 .path-title span { color: var(--orange); font-size: .74rem; font-weight: 800; }
 .path-content > p { margin: 0 0 .55rem; font-size: .91rem; }
 .path-content dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin: .6rem 0; }
-.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, white); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, white); }
+.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); }
 .path-content dt, .contrast-branch dt { color: var(--teal); font-size: .7rem; font-weight: 850; }
 .path-content dd, .contrast-branch dd { margin: .15rem 0 0; color: var(--ink-soft); font-size: .79rem; line-height: 1.5; }
 .contrast-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -198,22 +263,22 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .contrast-lead { margin: 0 0 .8rem !important; font-size: .88rem; }
 .contrast-branch dl { margin: 0 0 .8rem; }
 .contrast-branch dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
-.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, white); }
+.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, var(--surface)); }
 .archify-disclosure > summary { padding: .75rem 1rem; cursor: pointer; color: var(--teal); font-size: .85rem; font-weight: 800; }
 .archify-disclosure > summary span { margin-left: .7rem; color: var(--subtle); font-size: .76rem; font-weight: 500; }
 .archify-disclosure .archify-figure { margin: 0; border: 0; box-shadow: none; border-radius: 0; }
 .source-note { margin: .8rem 0 1.4rem; border-left: 2px solid var(--line); padding: .25rem 0 .25rem .85rem; color: var(--subtle); }
 .source-note > summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
 .source-note > p { margin: .5rem 0 0; font-size: .8rem; }
-.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, white); }
+.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
 .reading-detail > summary { cursor: pointer; padding: .8rem 0; font-weight: 750; color: var(--teal); }
 .reading-detail[open] { padding-bottom: .8rem; }
 .reading-detail > :last-child { margin-bottom: .3rem; }
-.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
 .experiment-atlas figcaption { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .experiment-atlas figcaption strong { display: block; font-size: 1.1rem; }
 .experiment-head, .experiment-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr); gap: 1.1rem; }
-.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, white); font-size: .72rem; font-weight: 800; }
+.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); font-size: .72rem; font-weight: 800; }
 .experiment-row { align-items: start; padding: .95rem 1.2rem; border-top: 1px solid var(--line); }
 .experiment-row:first-child { border-top: 0; }
 .experiment-row p { margin: 0 !important; font-size: .82rem; line-height: 1.5; }
@@ -221,25 +286,25 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .experiment-question span { color: var(--orange); font: 800 .7rem ui-monospace, monospace; }
 .experiment-question strong { font-size: .88rem; }
 .experiment-row .source-badge { margin-top: .45rem; }
-.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
+.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
 .figure-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .figure-kicker { display: block; color: var(--orange); font-size: .68rem; letter-spacing: .16em; font-weight: 900; margin-bottom: .25rem; }
 .figure-head h3 { margin: 0; font-size: 1.15rem; }
 .figure-head p { margin: .25rem 0 0; font-size: .8rem; }
-.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
-.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, white); }
-.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
+.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
 .figure-hint { display: none; }
 .figure-viewport { overflow-x: auto; }
 .figure-viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
 .paper-figure img { display: block; width: 100%; height: auto; padding: .6rem; background: #fff; }
-.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 3px solid var(--teal); font-size: 1.17rem; }
+.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 3px solid var(--teal); font-size: 1.17rem; }
 .inline-math { display: inline-block; vertical-align: -.08em; white-space: nowrap; color: var(--ink); line-height: 1; }
 .inline-math .katex { font-size: 1em; }
 .display-math .katex-display { margin: 0; }
 .segments { height: 48px; display: flex; margin: 1.4rem 1.2rem 1.1rem; border-radius: 3px; overflow: hidden; }
 .segment { display: block; }
-.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 35%, white); }
+.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 45%, var(--paper)); }.s3 { background: var(--teal-dark); }.s4 { background: color-mix(in srgb, var(--orange) 52%, var(--paper)); }.s5 { background: var(--subtle); }.s6 { background: color-mix(in srgb, var(--teal-dark) 55%, var(--orange)); }.s7 { background: color-mix(in srgb, var(--subtle) 45%, var(--paper)); }
 .segment-legend { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1.2rem 1.3rem; }
 .segment-legend > div { display: flex; align-items: baseline; gap: .35rem; font-size: .8rem; line-height: 1.4; }
 .segment-legend strong { margin-left: auto; color: var(--ink); }
@@ -249,10 +314,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .pair-row:last-child { border-bottom: 0; }
 .pair-label { font-weight: 750; font-size: .89rem; margin-bottom: .32rem; }
 .pair-track { position: relative; height: 26px; margin: 0 .42rem; }
-.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, white); border-radius: 3px; }
-.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, white); border-radius: 4px; }
-.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: #fff; }
-.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px #fff; }
+.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, var(--surface)); border-radius: 3px; }
+.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, var(--surface)); border-radius: 4px; }
+.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: var(--surface); }
+.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px var(--surface); }
 .pair-values { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .8rem; }
 .pair-values span { white-space: nowrap; }
 .pair-values strong { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -263,28 +328,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .chart-table { border-top: 1px solid var(--line); padding: .6rem 1.2rem; font-size: .79rem; }
 .chart-table summary { cursor: pointer; color: var(--teal); font-weight: 700; }
 .chart-table table { margin: .6rem 0 !important; }
-.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
-.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 2px solid var(--teal); }
+.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
+.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 2px solid var(--teal); }
 .experiment-conclusion > span { display: block; color: var(--teal); font-size: .68rem; font-weight: 850; margin-bottom: .12rem; }
 .bars-chart { padding: 1rem 1.5rem .5rem; }
 .bar-row { padding: .55rem 0 .75rem; border-bottom: 1px solid var(--line); }
 .bar-row:last-of-type { border-bottom: 0; }
 .bar-label { font-weight: 750; font-size: .85rem; margin-bottom: .3rem; }
-.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, white); border-radius: 3px; overflow: hidden; }
+.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); border-radius: 3px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
 .bar-values { color: var(--ink); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .bar-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: .2rem .25rem 0; }
-.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, white); border-top: 1px solid var(--line); font-size: .8rem; }
+.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-top: 1px solid var(--line); font-size: .8rem; }
 @media (max-width: 1000px) {
   .reading-shell { display: block; }
-  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow-x: auto; overflow-y: hidden; flex-direction: row; align-items: center; white-space: nowrap; background: color-mix(in srgb, var(--teal) 3%, white); border-bottom: 1px solid var(--line); }
-  .toc-title { flex: 0 0 auto; margin: 0 .5rem 0 0; }
-  .toc a { flex: 0 0 auto; padding: .5rem .7rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow: visible; gap: .35rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .toc-head { width: 100%; }
+  .toc-title { flex: 0 0 auto; margin: 0; }
+  .toc-toggle-label { display: inline-flex; align-items: center; gap: .3rem; }
+  .toc-toggle-label::after { content: '▾'; }
+  .toc-toggle:checked + .toc-head .toc-toggle-label { background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+  .toc-toggle:checked + .toc-head .toc-toggle-label::after { content: '▴'; }
+  .toc-links { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; gap: .15rem; }
+  .toc-toggle:checked ~ .toc-links { flex-direction: column; align-items: stretch; white-space: normal; overflow-x: hidden; overflow-y: auto; max-height: 55vh; padding-top: .25rem; border-top: 1px solid var(--line); }
+  .toc a { flex: 0 0 auto; padding: .42rem .65rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc-toggle:checked ~ .toc-links a { border-bottom: 0; border-left: 2px solid transparent; padding: .48rem .55rem; }
   .toc a:hover, .toc a:focus-visible { border-bottom-color: var(--teal); border-left: 0; }
+  .toc-toggle:checked ~ .toc-links a:hover, .toc-toggle:checked ~ .toc-links a:focus-visible { border-left: 2px solid var(--teal); border-bottom-color: transparent; }
   .article { border-left: 0; }
 }
 @media (max-width: 700px) {
-  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .7rem; padding-block: .5rem; }
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .6rem; padding-block: .5rem; }
   .topbar > span { display: none; }
   .topbar .brand { margin-right: auto; }
   .topbar > a:last-child { display: none; }
@@ -303,15 +377,16 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
   .figure-head .source-badge, .figure-head .renderer-badge { margin-top: .6rem; }
   .archify-figure iframe { height: 480px; }
   .segment-legend { grid-template-columns: 1fr; }
-  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, white); }
-  .paper-figure img { width: 900px; max-width: none; padding: .2rem; }
+  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+  .paper-figure img { width: auto; min-width: 100%; max-width: 900px; padding: .2rem; }
   /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
   .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
   .pair-delta { margin-left: 0; width: 100%; }
+  .inline-math { max-width: 100%; overflow-x: auto; vertical-align: bottom; padding-block: .18em; margin-block: -.18em; }
 }
 @media print {
   @page { margin: 14mm; }
-  body { background: #fff; font-size: 11pt; }
+  body, body:has(#dark-mode:checked), body[data-theme]:has(#dark-mode:checked) { color-scheme: light; --ink: #18313b; --ink-soft: #455b60; --subtle: #607276; --line: #dce6e2; --paper: #fff; --surface: #fff; --page: #fff; background: #fff; font-size: 11pt; }
   .topbar, .toc, .hero-link, .page-footer { display: none; }
   .hero { color: var(--ink); background: #fff; }
   .hero-inner { display: block; min-height: 0; padding: .4rem 0; }
@@ -336,80 +411,36 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 }
 
 /* Visible experiments keep the task and static lesson outside the sandbox. */
-.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .learning-lab figcaption, .lab-takeaway { padding: 1rem 1.2rem; }
 .learning-lab figcaption h3 { margin: .35rem 0 .75rem; }
 .learning-lab figcaption p { margin: .45rem 0; }
 .learning-lab iframe { display: block; width: 100%; border: 0; border-block: 1px solid var(--line); background: #f5f8fb; }
-.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, white); font-size: .95rem; }
+.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); font-size: .95rem; }
 .lab-takeaway .source-badge { display: none; }
 #show-sources:checked ~ .reading-shell .lab-takeaway .source-badge { display: inline-block; }
 @media print { .learning-lab iframe { display: none; } .learning-lab { break-inside: avoid; } }
 </style><link rel="canonical" href="https://xiaofengshi.github.io/paper-reading-skill/claude-ai-3x-perf-sprint-deep-read.html"><meta property="og:type" content="article"><meta property="og:title" content="Claude｜两周提速到 3 倍：claude.ai 如何把毫秒换成可以一路下调的指标 · 深读图谱"><meta property="og:url" content="https://xiaofengshi.github.io/paper-reading-skill/claude-ai-3x-perf-sprint-deep-read.html"></head>
-<body data-theme="forest"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 80 分钟</p></div><h1>Claude｜两周提速到 3 倍：claude.ai 如何把毫秒换成可以一路下调的指标</h1><p class="hero-sub">两周里，claude.ai 与桌面端的核心体验约为原来的 3 倍：四段占 95% 用户活动的旅程被拆成十三项测量，代理指标经证明后当上 CI 门槛，胜利由棘轮锁住。</p><p class="hero-reader"><strong>适合谁读</strong> · 适合做前端性能、工程效能与智能体工作流的读者；需要知道 p75、CI、feature flag 与 React 渲染这些日常概念，不需要机器学习背景。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>用十三行毫秒数复算每一行的倍数，并验证 3.1 倍是几何平均</li><li>解释为什么指令数可以当 CI 门槛，而毫秒不行</li><li>把「测量—基准—PR—开关—现场读数—棘轮」这条回路复述到每一步的失效方式</li><li>判断 3 倍、数万用户小时与零回滚各自能支持什么结论</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 06</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>起点</strong><b>四段旅程 95%</b></div><p>按 Datadog 用量挑出四段旅程，拆成十三项从用户交互到结果渲染的测量，客户端与服务端分开计。</p><span class="source-badge">导语、THE BRIEF</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>计划</strong><b>第三天 12/13</b></div><p>约二十个项目，Claude 逐项估毫秒收益并汇总成目标；第三天结束时，十三项目标已达成十二项。</p><span class="source-badge">THE BRIEF</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>尺子</strong><b>48% 对 78%</b></div><p>墙钟太抖不能当门槛；改用指令数、React 提交、样式重算、DOM 变异等确定性计数，先证明它们跟随墙钟。</p><span class="source-badge">ANYTHING CAN BE HILL CLIMBED</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>棘轮</strong><b>只降不升</b></div><p>任何推高计数的 PR 让 CI 失败；每日任务把上限调到实测最好值，胜利不会被后来的改动吃掉。</p><span class="source-badge">同节末尾</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>规模</strong><b>150+ 线程</b></div><p>单条线程可提五十到一百个 PR；两周合并三千多个改动，近两百个开关过半已清理，零客户事故与回滚。</p><span class="source-badge">SCALING HORIZONTALLY、GUARDRAILS</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>边界</strong><b>p75 与几何平均</b></div><p>3 倍是十三项 p75 的几何平均；未给 p95、样本量、误差条与冲刺成本，数万用户小时是估计。</p><span class="source-badge">WHAT'S NEXT、导语</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>能按「先对齐旅程、再建确定性基准、证明它跟随墙钟、再爬坡并锁住」的顺序，判断一次性能冲刺该先补哪一环。</strong><span class="source-badge">全文与 Core user journeys、Does the count track the clock?、One thread in the loop、FIG A、FIG B</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><div class="toc-title">阅读路径</div><a href="#section-1">01 / 起点：一个 Slack 频道，四段旅程，十三项度量</a><a href="#section-2">02 / 目标的算术：二十个项目与第三天的那十二个</a><a href="#section-3">03 / 十三根柱子：3 倍是怎样算出来的</a><a href="#section-4">04 / 毫秒太抖：换一把确定性的尺</a><a href="#section-5">05 / 证明的责任：48% 的指令与 78% 的墙钟</a><a href="#section-6">06 / 棘轮：让一次胜利只降不升</a><a href="#section-7">07 / 循环：一条线程从录屏走到棘轮</a><a href="#section-8">08 / 案例一：CLS 看不见的那 31%</a><a href="#section-9">09 / 案例二：一个 em dash 让整页卡住一秒</a><a href="#section-10">10 / 案例三：Chrome 的 56 像素页脚</a><a href="#section-11">11 / 规模：一百五十条线程的账</a><a href="#section-12">12 / 护栏：三千个改动为什么没有回滚</a><a href="#section-13">13 / 静态 composer：一个设计上脆弱的胜利</a><a href="#section-14">14 / 转向：野心、品味、方向</a><a href="#section-15">15 / 8.33 毫秒：把帧也变成可数的东西</a><a href="#section-16">16 / 边界：3 倍没有说的那一半</a><a href="#section-17">17 / 自测</a></nav><main id="content" class="article"><div class="article-inner"><p>2026 年 8 月，Anthropic 用一个两周冲刺，把 claude.ai 与 Claude 桌面端的核心体验提速到原来的约 3 倍。触发点很朴素：用户一直在说它慢，团队核对之后认为批评是对的。整个冲刺跑在一个 Slack 频道里，Claude 在每一条线程里。团队先按 Datadog 的用量数据挑出四段旅程——启动应用、开始一段对话、打开已有对话、发送一条消息——它们合计占用户活动的 95%，再把网页端、桌面端与各产品的口径对齐，拆成十三项可以直接比较的测量。</p>
+<body data-theme="forest"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><label class="theme-toggle-label" for="dark-mode">深色模式</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 80 分钟</p></div><h1>Claude｜两周提速到 3 倍：claude.ai 如何把毫秒换成可以一路下调的指标</h1><p class="hero-sub">两周里，claude.ai 与桌面端的核心体验约为原来的 3 倍：四段占 95% 用户活动的旅程被拆成十三项测量，代理指标经证明后当上 CI 门槛，胜利由棘轮锁住。</p><p class="hero-reader"><strong>适合谁读</strong> · 适合做前端性能、工程效能与智能体工作流的读者；需要知道 p75、CI、feature flag 与 React 渲染这些日常概念，不需要机器学习背景。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>用十三行毫秒数复算每一行的倍数，并验证 3.1 倍是几何平均</li><li>解释为什么指令数可以当 CI 门槛，而毫秒不行</li><li>把「测量—基准—PR—开关—现场读数—棘轮」这条回路复述到每一步的失效方式</li><li>判断 3 倍、数万用户小时与零回滚各自能支持什么结论</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 06</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>起点</strong><b>四段旅程 95%</b></div><p>按 Datadog 用量挑出四段旅程，拆成十三项从用户交互到结果渲染的测量，客户端与服务端分开计。</p><span class="source-badge">导语、THE BRIEF</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>计划</strong><b>第三天 12/13</b></div><p>约二十个项目，Claude 逐项估毫秒收益并汇总成目标；第三天结束时，十三项目标已达成十二项。</p><span class="source-badge">THE BRIEF</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>尺子</strong><b>48% 对 78%</b></div><p>墙钟太抖不能当门槛；改用指令数、React 提交、样式重算、DOM 变异等确定性计数，先证明它们跟随墙钟。</p><span class="source-badge">ANYTHING CAN BE HILL CLIMBED</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>棘轮</strong><b>只降不升</b></div><p>任何推高计数的 PR 让 CI 失败；每日任务把上限调到实测最好值，胜利不会被后来的改动吃掉。</p><span class="source-badge">同节末尾</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>规模</strong><b>150+ 线程</b></div><p>单条线程可提五十到一百个 PR；两周合并三千多个改动，近两百个开关过半已清理，零客户事故与回滚。</p><span class="source-badge">SCALING HORIZONTALLY、GUARDRAILS</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>边界</strong><b>p75 与几何平均</b></div><p>3 倍是十三项 p75 的几何平均；未给 p95、样本量、误差条与冲刺成本，数万用户小时是估计。</p><span class="source-badge">WHAT'S NEXT、导语</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>能按「先对齐旅程、再建确定性基准、证明它跟随墙钟、再爬坡并锁住」的顺序，判断一次性能冲刺该先补哪一环。</strong><span class="source-badge">全文与 Core user journeys、Does the count track the clock?、One thread in the loop、FIG A、FIG B</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">阅读路径</div><label class="toc-toggle-label" for="toc-open">展开目录（17 章）</label></div><div class="toc-links"><a href="#section-1">01 / 起点：一个 Slack 频道，四段旅程，十三项度量</a><a href="#section-2">02 / 目标的算术：二十个项目与第三天的那十二个</a><a href="#section-3">03 / 十三根柱子：3 倍是怎样算出来的</a><a href="#section-4">04 / 毫秒太抖：换一把确定性的尺</a><a href="#section-5">05 / 证明的责任：48% 的指令与 78% 的墙钟</a><a href="#section-6">06 / 棘轮：让一次胜利只降不升</a><a href="#section-7">07 / 循环：一条线程从录屏走到棘轮</a><a href="#section-8">08 / 案例一：CLS 看不见的那 31%</a><a href="#section-9">09 / 案例二：一个 em dash 让整页卡住一秒</a><a href="#section-10">10 / 案例三：Chrome 的 56 像素页脚</a><a href="#section-11">11 / 规模：一百五十条线程的账</a><a href="#section-12">12 / 护栏：三千个改动为什么没有回滚</a><a href="#section-13">13 / 静态 composer：一个设计上脆弱的胜利</a><a href="#section-14">14 / 转向：野心、品味、方向</a><a href="#section-15">15 / 8.33 毫秒：把帧也变成可数的东西</a><a href="#section-16">16 / 边界：3 倍没有说的那一半</a><a href="#section-17">17 / 自测</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- Deep Reading coverage
+| 原文位置 | 内容 | 处理 |
+| --- | --- | --- |
+| 标题、导语、Core user journeys, p75 | 两周约 3 倍；四段旅程占 95%；十三项度量；三个 p75 数字；数万用户小时；三千多个改动 | 01、03、16 章·逐行复算并核对口径 |
+| THE BRIEF | 常设职责书；Datadog MCP；约二十个项目；第三天达成 12/13；提前落地的五类改动 | 01、02 章·手算目标与达成率 |
+| ANYTHING CAN BE HILL CLIMBED | 墙钟太抖；确定性计数阶梯；十一分钟开五条线程；48/31 对 78/44；两条棘轮 | 04 至 06 章·复算弹性并拆差额 |
+| THE LOOP, THREAD BY THREAD | 六步循环；侧边栏抖动；CLS 0.008；Layout Instability API；20/20；31% | 07、08 章·手算阈值与重现 |
+| SCALING HORIZONTALLY | 150+ 线程；每条 50–100 个 PR；hook 普查；:root:has()；location.reload()；IndexedDB；em dash | 09、11 章·手算吞吐与页面成本 |
+| GUARDRAILS | 自动评审加一人批准；单元测试先行；约 200 个 flag；静态 composer 四重守护；增量发布；Chrome 56 像素 | 10、12、13 章·手算 0.18×56 |
+| STEERING | 野心、品味、方向；三句原话；900 行 PR 的一行回复 | 14 章·接回帧预算 |
+| AN 8-MILLISECOND BUDGET | 120Hz；8.33 毫秒；240 帧；近 60 个 PR；750→200 毫秒；三分之一 CPU | 15 章·手算帧预算与帧数 |
+| WHAT'S NEXT | p95、其他旅程、长会话；上游贡献；频道还在 | 16 章·边界 |
+| 相关文章列表、贡献者名单 | 站内导航与致谢 | 不处理（与论证无关） |
+-->
+
+<p>2026 年 8 月，Anthropic 用一个两周冲刺，把 claude.ai 与 Claude 桌面端的核心体验提速到原来的约 3 倍。触发点很朴素：用户一直在说它慢，团队核对之后认为批评是对的。整个冲刺跑在一个 Slack 频道里，Claude 在每一条线程里。团队先按 Datadog 的用量数据挑出四段旅程——启动应用、开始一段对话、打开已有对话、发送一条消息——它们合计占用户活动的 95%，再把网页端、桌面端与各产品的口径对齐，拆成十三项可以直接比较的测量。</p>
 <p>结果的头部数字是三个 p75：全新加载 claude.ai 到页面可以输入，从 3.1 秒降到 0.55 秒；新开一个 Claude Code 会话，从 0.8 秒降到 0.3 秒；加载一个 Claude Cowork 云会话，从 2.6 秒降到 0.73 秒。团队估计，这些改动合计每天省下数万个用户小时的等待。两周里合并了三千多个改动，没有一次面向客户的事故，也没有一次回滚。</p>
 <p>实现这一点的不是某一个大招，而是一条可以重复的回路。Claude 找瓶颈、建基准、提改动、盯着部署；人设定目标、做取舍、批准每一次变更。文章把这条回路的中心结论写成一句话：能度量，就能爬坡。在此之前，度量是第零步——先加指标，等数据，再理解问题；有了 Claude，度量成了爬坡的第一步：只要有一个要打败的数字，优化就可以开始。于是杠杆最高的事情，变成了找更多可以度量的东西。</p>
 <p>本页按文章的论证顺序走一遍，并把能写成算术的地方写成算术：用原文图 1 的十三行读数复算每一行的倍数与整体的几何平均，核对导语里三个四舍五入过的数字；解释为什么指令数可以当 CI 门槛，以及它和墙钟之间 48% 对 78% 的差额从哪里来；拆开三个案例的机制——看不见的布局位移、一个 em dash 触发的两字节路径、Chrome 的 56 像素页脚；再把护栏、转向与 8.33 毫秒的帧预算接回同一条回路。文中标为「教学重建」的模型与「本页自设」的参数，都不属于原文。</p>
 <p><strong>深读对象</strong>为 Anthropic 官方博客 2026 年 9 月 23 日发布的文章 <a href="https://claude.dev/blog/how-we-made-claude-ai-faster/">How we made claude.ai 3x faster in two weeks</a>。<a href="https://claude.dev/blog/how-we-made-claude-ai-faster/">点此打开原文 ↗</a></p>
-<table>
-<thead>
-<tr>
-<th>原文位置</th>
-<th>内容</th>
-<th>处理</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>标题、导语、Core user journeys, p75</td>
-<td>两周约 3 倍；四段旅程占 95%；十三项度量；三个 p75 数字；数万用户小时；三千多个改动</td>
-<td>01、03、16 章·逐行复算并核对口径</td>
-</tr>
-<tr>
-<td>THE BRIEF</td>
-<td>常设职责书；Datadog MCP；约二十个项目；第三天达成 12/13；提前落地的五类改动</td>
-<td>01、02 章·手算目标与达成率</td>
-</tr>
-<tr>
-<td>ANYTHING CAN BE HILL CLIMBED</td>
-<td>墙钟太抖；确定性计数阶梯；十一分钟开五条线程；48/31 对 78/44；两条棘轮</td>
-<td>04 至 06 章·复算弹性并拆差额</td>
-</tr>
-<tr>
-<td>THE LOOP, THREAD BY THREAD</td>
-<td>六步循环；侧边栏抖动；CLS 0.008；Layout Instability API；20/20；31%</td>
-<td>07、08 章·手算阈值与重现</td>
-</tr>
-<tr>
-<td>SCALING HORIZONTALLY</td>
-<td>150+ 线程；每条 50–100 个 PR；hook 普查；:root:has()；location.reload()；IndexedDB；em dash</td>
-<td>09、11 章·手算吞吐与页面成本</td>
-</tr>
-<tr>
-<td>GUARDRAILS</td>
-<td>自动评审加一人批准；单元测试先行；约 200 个 flag；静态 composer 四重守护；增量发布；Chrome 56 像素</td>
-<td>10、12、13 章·手算 0.18×56</td>
-</tr>
-<tr>
-<td>STEERING</td>
-<td>野心、品味、方向；三句原话；900 行 PR 的一行回复</td>
-<td>14 章·接回帧预算</td>
-</tr>
-<tr>
-<td>AN 8-MILLISECOND BUDGET</td>
-<td>120Hz；8.33 毫秒；240 帧；近 60 个 PR；750→200 毫秒；三分之一 CPU</td>
-<td>15 章·手算帧预算与帧数</td>
-</tr>
-<tr>
-<td>WHAT&#39;S NEXT</td>
-<td>p95、其他旅程、长会话；上游贡献；频道还在</td>
-<td>16 章·边界</td>
-</tr>
-<tr>
-<td>相关文章列表、贡献者名单</td>
-<td>站内导航与致谢</td>
-<td>不处理（与论证无关）</td>
-</tr>
-</tbody></table>
 <h2 id="section-1">01 / 起点：一个 Slack 频道，四段旅程，十三项度量</h2>
 <h3>一份写给 Claude 的常设职责书</h3>
 <p>冲刺开始前，团队建了一个 Slack 频道，置顶一份常设指令。指令的收件人是 @Claude，职责列得很具体：监控部署有没有性能回退，评估现有遥测的准确性与完整性，维护观测面板，主动实现已经看到的问题与低垂果实，提出性能项目，和人类队友沟通。指令的最后一句是这篇文章里最该被记住的边界：这个频道的终极目标是让 Claude 尽可能自主，但团队清楚，今天还做不到。</p>
@@ -581,7 +612,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 <h3>p75 不是平均</h3>
 <p>三个头部数字都标着 p75。p75 是第 75 百分位：把加载按耗时从慢到快排，排在 75% 位置的那一次。它比中位数慢，比最慢的一批快。用 p75 报进展有它的道理——它描述的是「相当一部分用户实际遇到的速度」，而不是被少数极快样本拉低的平均。但它也不是「典型用户」的速度：仍然有四分之一的加载比这个数更慢；文章最后点名还有改进空间的，是最慢的 5%（p95）、别的旅程与很长的对话。</p>
 <p>十三项测量里，桌面端冷启动的绝对值最大：优化后仍有 3,328 毫秒，是十三行里唯一还在三秒以上的。它的绝对耗时最大，倍数是 1.90；13 行里倍数最小的是开始·Chat 网页，1.52 倍。文章没有把这一行藏起来，但「3 倍」这个总括很容易让人以为每一段旅程都变成了三分之一。</p>
-<figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本文重绘 · 原文 Core user journeys 图的十三项读数，按旅程分组取几何平均</span><h3>四段旅程各自的几何平均提速</h3></div><span class="source-badge">原文 Core user journeys, p75 图与导语</span></div><div class="bars-chart"><div class="bar-row"><div class="bar-label">发送消息</div><div class="bar-track" role="img" aria-label="发送消息：4.99倍"><span class="bar-fill" style="width:90.73%"></span></div><div class="bar-values"><strong>4.99倍</strong></div></div><div class="bar-row"><div class="bar-label">启动应用</div><div class="bar-track" role="img" aria-label="启动应用：3.26倍"><span class="bar-fill" style="width:59.27%"></span></div><div class="bar-values"><strong>3.26倍</strong></div></div><div class="bar-row"><div class="bar-label">加载对话</div><div class="bar-track" role="img" aria-label="加载对话：2.65倍"><span class="bar-fill" style="width:48.18%"></span></div><div class="bar-values"><strong>2.65倍</strong></div></div><div class="bar-row"><div class="bar-label">开始对话</div><div class="bar-track" role="img" aria-label="开始对话：1.96倍"><span class="bar-fill" style="width:35.64%"></span></div><div class="bar-values"><strong>1.96倍</strong></div></div><div class="bar-axis" aria-hidden="true"><span>0</span><span>5.5倍</span></div></div><details class="chart-table"><summary>查看图表数据</summary><table><thead><tr><th>项目</th><th>数值倍</th></tr></thead><tbody><tr><th>发送消息</th><td>4.99</td></tr><tr><th>启动应用</th><td>3.26</td></tr><tr><th>加载对话</th><td>2.65</td></tr><tr><th>开始对话</th><td>1.96</td></tr></tbody></table></details><figcaption class="data-note">每组是组内各项倍数的几何平均，由本页从图上十三行毫秒数复算；原文只给十三项合计的 3.1 倍，分组平均不是原文数字。发送一组由 Cowork 的 19.33 倍拉动。</figcaption></figure><h2 id="section-4">04 / 毫秒太抖：换一把确定性的尺</h2>
+<figure class="data-figure"><div class="figure-head"><div><span class="figure-kicker">本文重绘 · 原文 Core user journeys 图的十三项读数，按旅程分组取几何平均</span><h3>四段旅程各自的几何平均提速</h3></div><span class="source-badge">原文 Core user journeys, p75 图与导语</span></div><div class="bars-chart"><div class="bar-row"><div class="bar-label">发送消息</div><div class="bar-track" role="img" aria-label="发送消息：4.99倍"><span class="bar-fill" style="width:90.73%"></span></div><div class="bar-values"><strong>4.99倍</strong></div></div><div class="bar-row"><div class="bar-label">启动应用</div><div class="bar-track" role="img" aria-label="启动应用：3.26倍"><span class="bar-fill" style="width:59.27%"></span></div><div class="bar-values"><strong>3.26倍</strong></div></div><div class="bar-row"><div class="bar-label">加载对话</div><div class="bar-track" role="img" aria-label="加载对话：2.65倍"><span class="bar-fill" style="width:48.18%"></span></div><div class="bar-values"><strong>2.65倍</strong></div></div><div class="bar-row"><div class="bar-label">开始对话</div><div class="bar-track" role="img" aria-label="开始对话：1.96倍"><span class="bar-fill" style="width:35.64%"></span></div><div class="bar-values"><strong>1.96倍</strong></div></div><div class="bar-axis" aria-hidden="true"><span>0</span><span>5.5倍</span></div></div><details class="chart-table"><summary>查看图表数据</summary><table><thead><tr><th>项目</th><th>数值（倍）</th></tr></thead><tbody><tr><th>发送消息</th><td>4.99</td></tr><tr><th>启动应用</th><td>3.26</td></tr><tr><th>加载对话</th><td>2.65</td></tr><tr><th>开始对话</th><td>1.96</td></tr></tbody></table></details><figcaption class="data-note">每组是组内各项倍数的几何平均，由本页从图上十三行毫秒数复算；原文只给十三项合计的 3.1 倍，分组平均不是原文数字。发送一组由 Cowork 的 19.33 倍拉动。</figcaption></figure><h2 id="section-4">04 / 毫秒太抖：换一把确定性的尺</h2>
 <h3>墙钟为什么不能当门槛</h3>
 <p>墙钟时间就是用户感受到的时间，但它很吵。同一段代码在同一台机器上跑两次，差几毫秒是常事；机器负载、垃圾回收、JIT 状态都会影响读数。把毫秒当 CI 的门槛，结果是一批本来没问题的改动被拦下，或者一批真问题被噪声盖住。文章的判断很直接：毫秒太抖，不能当 CI 的门槛。</p>
 <p>这里的「抖」不是工程上的小毛病，而是决定方法论的分岔。一个带噪声的指标可以当监控，因为它看的是趋势；但它很难当闸门，因为闸门要在单次运行上判对错。文章后面所有关于「确定性计数」的选择，都是为了把「单次运行可判」这件事拿回来。</p>

@@ -13,6 +13,7 @@
   --orange-pale: #fff2e9;
   --line: #dce6e2;
   --paper: #fffefa;
+  --surface: #fff;
   --page: #f3f7f5;
   --hero: #14353a;
   --hero-ink: #f7fcf8;
@@ -82,25 +83,84 @@ body[data-theme="saffron"] {
   --hero-secondary: #f2aaa1;
   --hero-button-hover: #fff0cc;
 }
+body:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --ink: #e8f1f3;
+  --ink-soft: #b9cbd0;
+  --subtle: #8ea4aa;
+  --teal: #4ec4b2;
+  --teal-dark: #7de0d0;
+  --teal-pale: #173533;
+  --orange: #f0a06e;
+  --orange-pale: #33221a;
+  --line: #283a41;
+  --paper: #131c20;
+  --surface: #182328;
+  --page: #0e1518;
+}
+body[data-theme="cobalt"]:has(#dark-mode:checked) {
+  --ink: #e8effa;
+  --ink-soft: #b8c7de;
+  --subtle: #8ca0bd;
+  --teal: #6ba8ef;
+  --teal-dark: #97c4f7;
+  --teal-pale: #192b44;
+  --orange: #f2a272;
+  --orange-pale: #33231b;
+  --line: #273852;
+  --paper: #121b28;
+  --surface: #172334;
+  --page: #0d141e;
+}
+body[data-theme="plum"]:has(#dark-mode:checked) {
+  --ink: #f1eaf8;
+  --ink-soft: #c7bcd4;
+  --subtle: #9c8fae;
+  --teal: #b997e6;
+  --teal-dark: #d2baf2;
+  --teal-pale: #281f38;
+  --orange: #ee90a6;
+  --orange-pale: #362029;
+  --line: #372d47;
+  --paper: #1a1522;
+  --surface: #221c2d;
+  --page: #130f19;
+}
+body[data-theme="saffron"]:has(#dark-mode:checked) {
+  --ink: #f5eee6;
+  --ink-soft: #cbbeb2;
+  --subtle: #a39385;
+  --teal: #e2ad5f;
+  --teal-dark: #f2c987;
+  --teal-pale: #322719;
+  --orange: #e68a87;
+  --orange-pale: #362121;
+  --line: #3f362e;
+  --paper: #1e1915;
+  --surface: #26201b;
+  --page: #15120f;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
 a { color: var(--teal); text-underline-offset: 4px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; z-index: 10; }
-.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1.5rem; background: #fff; border-bottom: 1px solid var(--line); }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--surface); z-index: 10; }
+.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar .brand { font-size: .8rem; font-weight: 900; letter-spacing: .16em; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .topbar span { color: var(--subtle); font-size: .82rem; margin-right: auto; }
 .topbar > a:last-child { font-size: .82rem; font-weight: 700; text-decoration: none; }
-.source-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.source-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
+.source-toggle, .theme-toggle, .toc-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.source-toggle-label, .theme-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
 .source-toggle-label::before { content: '□'; margin-right: .4em; }
-#show-sources:checked + .topbar .source-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, white); }
-#show-sources:checked + .topbar .source-toggle-label::before { content: '☑'; }
-#show-sources:focus-visible + .topbar .source-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
-.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
-.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+.theme-toggle-label::before { content: '◐'; margin-right: .35em; }
+#show-sources:checked ~ .topbar .source-toggle-label, #dark-mode:checked ~ .topbar .theme-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+#show-sources:checked ~ .topbar .source-toggle-label::before { content: '☑'; }
+#dark-mode:checked ~ .topbar .theme-toggle-label::before { content: '☀'; }
+#show-sources:focus-visible ~ .topbar .source-toggle-label, #dark-mode:focus-visible ~ .topbar .theme-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
+.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
+.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: var(--surface); }
 .topbar .gallery-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .page-footer a { text-decoration: none; font-weight: 700; }
 #show-sources:not(:checked) ~ * .source-ref, #show-sources:not(:checked) ~ * .source-badge { display: none; }
@@ -148,9 +208,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .hero-map-outcome .source-badge { margin-top: .35rem; }
 .reading-shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 0; }
 .toc { position: sticky; top: 0; padding: 2rem 1.5rem 2rem clamp(1.5rem, 3vw, 3rem); max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: .22rem; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .toc-title { color: var(--orange); font-size: .72rem; letter-spacing: .18em; font-weight: 900; margin-bottom: .6rem; }
+.toc-toggle-label { display: none; cursor: pointer; color: var(--teal); font-size: .76rem; font-weight: 750; border: 1px solid var(--line); background: var(--surface); padding: .22rem .55rem; border-radius: 3px; white-space: nowrap; }
+.toc-toggle:focus-visible + .toc-head .toc-toggle-label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.toc-links { display: flex; flex-direction: column; gap: .22rem; }
 .toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
-.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, white); border-left-color: var(--teal); }
+.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-left-color: var(--teal); }
 .article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
 .article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
 .article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
@@ -158,36 +222,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
 .article p { margin: 0 0 1.1rem; color: var(--ink-soft); }
 .article p strong { color: var(--ink); }
-.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, white); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
 .article blockquote p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
 .article ol, .article ul { margin: 0 0 1.5rem; padding-left: 1.4rem; }
 .article li { margin: .35rem 0; }
-.article code { background: color-mix(in srgb, var(--teal) 7%, white); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
-.article pre { max-width: 100%; overflow-x: auto; }
+.article code { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
+.article pre { max-width: 100%; overflow-x: auto; padding: .9rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border: 1px solid var(--line); }
+.article pre code { background: none; padding: 0; }
 .article a:not(.hero-link) { font-weight: 650; }
 .article table { border-collapse: collapse; display: block; overflow-x: auto; contain: paint; max-width: 100%; margin: 1.4rem 0 2rem; font-size: .9rem; }
 .article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; min-width: 7rem; }
-.article th { background: color-mix(in srgb, var(--teal) 7%, white); color: var(--ink); }
+.article th { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); color: var(--ink); }
 .principle-grid { margin: 2.2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, white); padding: 1.25rem 1.4rem; }
+.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); padding: 1.25rem 1.4rem; }
 .principle-number { color: var(--orange); font: 800 .8rem ui-monospace, monospace; }
 .principle h3 { margin: .55rem 0 .4rem; font-size: 1.1rem; }
 .principle p { font-size: .9rem; margin-bottom: .7rem; }
-.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
-.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, white); border-bottom: 1px solid var(--line); }
+.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
+.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-bottom: 1px solid var(--line); }
 .reading-path > figcaption strong, .mechanism-contrast > figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; }
 .reading-path > figcaption p, .mechanism-contrast > figcaption p { margin: .3rem 0 0; font-size: .84rem; }
 .reading-path ol { list-style: none; padding: .1rem 1.3rem 1rem !important; margin: 0 !important; max-width: none !important; }
 .reading-path li { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .85rem; margin: 0 !important; padding: 1rem 0; position: relative; }
 .reading-path li:not(:last-child) { border-bottom: 1px solid var(--line); }
-.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, white); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: #fff; font: 800 .8rem ui-monospace, monospace; z-index: 1; }
-.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, white); }
+.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, var(--surface)); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--surface); font: 800 .8rem ui-monospace, monospace; z-index: 1; }
+.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, var(--surface)); }
 .path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
 .path-title h3 { margin: .05rem 0 .35rem; font-size: 1.03rem; }
 .path-title span { color: var(--orange); font-size: .74rem; font-weight: 800; }
 .path-content > p { margin: 0 0 .55rem; font-size: .91rem; }
 .path-content dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin: .6rem 0; }
-.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, white); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, white); }
+.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); }
 .path-content dt, .contrast-branch dt { color: var(--teal); font-size: .7rem; font-weight: 850; }
 .path-content dd, .contrast-branch dd { margin: .15rem 0 0; color: var(--ink-soft); font-size: .79rem; line-height: 1.5; }
 .contrast-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -198,22 +263,22 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .contrast-lead { margin: 0 0 .8rem !important; font-size: .88rem; }
 .contrast-branch dl { margin: 0 0 .8rem; }
 .contrast-branch dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
-.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, white); }
+.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, var(--surface)); }
 .archify-disclosure > summary { padding: .75rem 1rem; cursor: pointer; color: var(--teal); font-size: .85rem; font-weight: 800; }
 .archify-disclosure > summary span { margin-left: .7rem; color: var(--subtle); font-size: .76rem; font-weight: 500; }
 .archify-disclosure .archify-figure { margin: 0; border: 0; box-shadow: none; border-radius: 0; }
 .source-note { margin: .8rem 0 1.4rem; border-left: 2px solid var(--line); padding: .25rem 0 .25rem .85rem; color: var(--subtle); }
 .source-note > summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
 .source-note > p { margin: .5rem 0 0; font-size: .8rem; }
-.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, white); }
+.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
 .reading-detail > summary { cursor: pointer; padding: .8rem 0; font-weight: 750; color: var(--teal); }
 .reading-detail[open] { padding-bottom: .8rem; }
 .reading-detail > :last-child { margin-bottom: .3rem; }
-.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
 .experiment-atlas figcaption { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .experiment-atlas figcaption strong { display: block; font-size: 1.1rem; }
 .experiment-head, .experiment-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr); gap: 1.1rem; }
-.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, white); font-size: .72rem; font-weight: 800; }
+.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); font-size: .72rem; font-weight: 800; }
 .experiment-row { align-items: start; padding: .95rem 1.2rem; border-top: 1px solid var(--line); }
 .experiment-row:first-child { border-top: 0; }
 .experiment-row p { margin: 0 !important; font-size: .82rem; line-height: 1.5; }
@@ -221,25 +286,25 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .experiment-question span { color: var(--orange); font: 800 .7rem ui-monospace, monospace; }
 .experiment-question strong { font-size: .88rem; }
 .experiment-row .source-badge { margin-top: .45rem; }
-.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
+.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
 .figure-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .figure-kicker { display: block; color: var(--orange); font-size: .68rem; letter-spacing: .16em; font-weight: 900; margin-bottom: .25rem; }
 .figure-head h3 { margin: 0; font-size: 1.15rem; }
 .figure-head p { margin: .25rem 0 0; font-size: .8rem; }
-.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
-.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, white); }
-.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
+.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
 .figure-hint { display: none; }
 .figure-viewport { overflow-x: auto; }
 .figure-viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
 .paper-figure img { display: block; width: 100%; height: auto; padding: .6rem; background: #fff; }
-.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 3px solid var(--teal); font-size: 1.17rem; }
+.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 3px solid var(--teal); font-size: 1.17rem; }
 .inline-math { display: inline-block; vertical-align: -.08em; white-space: nowrap; color: var(--ink); line-height: 1; }
 .inline-math .katex { font-size: 1em; }
 .display-math .katex-display { margin: 0; }
 .segments { height: 48px; display: flex; margin: 1.4rem 1.2rem 1.1rem; border-radius: 3px; overflow: hidden; }
 .segment { display: block; }
-.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 35%, white); }
+.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 45%, var(--paper)); }.s3 { background: var(--teal-dark); }.s4 { background: color-mix(in srgb, var(--orange) 52%, var(--paper)); }.s5 { background: var(--subtle); }.s6 { background: color-mix(in srgb, var(--teal-dark) 55%, var(--orange)); }.s7 { background: color-mix(in srgb, var(--subtle) 45%, var(--paper)); }
 .segment-legend { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1.2rem 1.3rem; }
 .segment-legend > div { display: flex; align-items: baseline; gap: .35rem; font-size: .8rem; line-height: 1.4; }
 .segment-legend strong { margin-left: auto; color: var(--ink); }
@@ -249,10 +314,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .pair-row:last-child { border-bottom: 0; }
 .pair-label { font-weight: 750; font-size: .89rem; margin-bottom: .32rem; }
 .pair-track { position: relative; height: 26px; margin: 0 .42rem; }
-.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, white); border-radius: 3px; }
-.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, white); border-radius: 4px; }
-.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: #fff; }
-.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px #fff; }
+.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, var(--surface)); border-radius: 3px; }
+.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, var(--surface)); border-radius: 4px; }
+.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: var(--surface); }
+.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px var(--surface); }
 .pair-values { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .8rem; }
 .pair-values span { white-space: nowrap; }
 .pair-values strong { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -263,28 +328,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .chart-table { border-top: 1px solid var(--line); padding: .6rem 1.2rem; font-size: .79rem; }
 .chart-table summary { cursor: pointer; color: var(--teal); font-weight: 700; }
 .chart-table table { margin: .6rem 0 !important; }
-.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
-.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 2px solid var(--teal); }
+.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
+.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 2px solid var(--teal); }
 .experiment-conclusion > span { display: block; color: var(--teal); font-size: .68rem; font-weight: 850; margin-bottom: .12rem; }
 .bars-chart { padding: 1rem 1.5rem .5rem; }
 .bar-row { padding: .55rem 0 .75rem; border-bottom: 1px solid var(--line); }
 .bar-row:last-of-type { border-bottom: 0; }
 .bar-label { font-weight: 750; font-size: .85rem; margin-bottom: .3rem; }
-.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, white); border-radius: 3px; overflow: hidden; }
+.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); border-radius: 3px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
 .bar-values { color: var(--ink); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .bar-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: .2rem .25rem 0; }
-.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, white); border-top: 1px solid var(--line); font-size: .8rem; }
+.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-top: 1px solid var(--line); font-size: .8rem; }
 @media (max-width: 1000px) {
   .reading-shell { display: block; }
-  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow-x: auto; overflow-y: hidden; flex-direction: row; align-items: center; white-space: nowrap; background: color-mix(in srgb, var(--teal) 3%, white); border-bottom: 1px solid var(--line); }
-  .toc-title { flex: 0 0 auto; margin: 0 .5rem 0 0; }
-  .toc a { flex: 0 0 auto; padding: .5rem .7rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow: visible; gap: .35rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .toc-head { width: 100%; }
+  .toc-title { flex: 0 0 auto; margin: 0; }
+  .toc-toggle-label { display: inline-flex; align-items: center; gap: .3rem; }
+  .toc-toggle-label::after { content: '▾'; }
+  .toc-toggle:checked + .toc-head .toc-toggle-label { background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+  .toc-toggle:checked + .toc-head .toc-toggle-label::after { content: '▴'; }
+  .toc-links { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; gap: .15rem; }
+  .toc-toggle:checked ~ .toc-links { flex-direction: column; align-items: stretch; white-space: normal; overflow-x: hidden; overflow-y: auto; max-height: 55vh; padding-top: .25rem; border-top: 1px solid var(--line); }
+  .toc a { flex: 0 0 auto; padding: .42rem .65rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc-toggle:checked ~ .toc-links a { border-bottom: 0; border-left: 2px solid transparent; padding: .48rem .55rem; }
   .toc a:hover, .toc a:focus-visible { border-bottom-color: var(--teal); border-left: 0; }
+  .toc-toggle:checked ~ .toc-links a:hover, .toc-toggle:checked ~ .toc-links a:focus-visible { border-left: 2px solid var(--teal); border-bottom-color: transparent; }
   .article { border-left: 0; }
 }
 @media (max-width: 700px) {
-  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .7rem; padding-block: .5rem; }
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .6rem; padding-block: .5rem; }
   .topbar > span { display: none; }
   .topbar .brand { margin-right: auto; }
   .topbar > a:last-child { display: none; }
@@ -303,15 +377,16 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
   .figure-head .source-badge, .figure-head .renderer-badge { margin-top: .6rem; }
   .archify-figure iframe { height: 480px; }
   .segment-legend { grid-template-columns: 1fr; }
-  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, white); }
-  .paper-figure img { width: 900px; max-width: none; padding: .2rem; }
+  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+  .paper-figure img { width: auto; min-width: 100%; max-width: 900px; padding: .2rem; }
   /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
   .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
   .pair-delta { margin-left: 0; width: 100%; }
+  .inline-math { max-width: 100%; overflow-x: auto; vertical-align: bottom; padding-block: .18em; margin-block: -.18em; }
 }
 @media print {
   @page { margin: 14mm; }
-  body { background: #fff; font-size: 11pt; }
+  body, body:has(#dark-mode:checked), body[data-theme]:has(#dark-mode:checked) { color-scheme: light; --ink: #18313b; --ink-soft: #455b60; --subtle: #607276; --line: #dce6e2; --paper: #fff; --surface: #fff; --page: #fff; background: #fff; font-size: 11pt; }
   .topbar, .toc, .hero-link, .page-footer { display: none; }
   .hero { color: var(--ink); background: #fff; }
   .hero-inner { display: block; min-height: 0; padding: .4rem 0; }
@@ -336,129 +411,45 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 }
 
 /* Visible experiments keep the task and static lesson outside the sandbox. */
-.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .learning-lab figcaption, .lab-takeaway { padding: 1rem 1.2rem; }
 .learning-lab figcaption h3 { margin: .35rem 0 .75rem; }
 .learning-lab figcaption p { margin: .45rem 0; }
 .learning-lab iframe { display: block; width: 100%; border: 0; border-block: 1px solid var(--line); background: #f5f8fb; }
-.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, white); font-size: .95rem; }
+.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); font-size: .95rem; }
 .lab-takeaway .source-badge { display: none; }
 #show-sources:checked ~ .reading-shell .lab-takeaway .source-badge { display: inline-block; }
 @media print { .learning-lab iframe { display: none; } .learning-lab { break-inside: avoid; } }
 </style><link rel="canonical" href="https://xiaofengshi.github.io/paper-reading-skill/claude-html-not-markdown-deep-read.html"><meta property="og:type" content="article"><meta property="og:title" content="Claude｜为什么 agent 的输出该用 HTML：100 行上限、8 类信息与一条导出闭环 · 深读图谱"><meta property="og:url" content="https://xiaofengshi.github.io/paper-reading-skill/claude-html-not-markdown-deep-read.html"></head>
-<body data-theme="forest"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 85 分钟</p></div><h1>Claude｜为什么 agent 的输出该用 HTML：100 行上限、8 类信息与一条导出闭环</h1><p class="hero-sub">当 agent 的产物从「要改的文件」变成「要读的规格」，Markdown 的可编辑优势被抽走，HTML 用八类表达手段、可导航的版面和一条导出回填的闭环，换回更高的被读概率与更紧的人机循环。原文是个人实践，硬数字五处，没有对照测量。</p><p class="hero-reader"><strong>适合谁读</strong> · 适合做 agent 工具、提示词与产物设计的人；需要知道 Markdown 与 HTML 各自能表达什么，也知道「产物」在 agent 工作流里扮演的角色。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>说清 100 行上限是作者的经验阈值，而不是测量结论</li><li>把八类信息逐类对照 Markdown，指出哪些只能近似</li><li>用一个标签页算例复算 240 行怎样回到 100 行以内</li><li>拆开「调参、导出、回填、应用」四步，说明导出为什么必须是增量</li><li>判断 1MM 窗口下 HTML 的 token 开销何时可以忽略</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 06</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>问题</strong><b>作者读不完 100 行</b></div><p>Markdown 适合短文件与手工编辑；当文件变长、作者不再亲手改，可编辑性的价值下降，可读性与可分享性变成瓶颈。</p><span class="source-badge">导语</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>表达力</strong><b>8 类对 3 类</b></div><p>一个 HTML 文件能承载表格、CSS 设计、SVG 插图、代码、交互、工作流、空间布局与图片；Markdown 原生覆盖其中三类。</p><span class="source-badge">Information density、图 1</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>可读性</strong><b>240 行拆成三个 80 行</b></div><p>标签页不压缩内容，只改变阅读路径；每屏落到作者的一百行阈值以内。</p><span class="source-badge">Visual clarity、图 3</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>分享</strong><b>链接对附件</b></div><p>浏览器直接打开 HTML，链接可以转发；被读到的概率上升，才谈得上产物的价值。</p><span class="source-badge">Ease of sharing</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>闭环</strong><b>只导出改动的键</b></div><p>滑杆调参后用 copy as prompt 回填；配置编辑器只导出 2 个改动键，把 UI 操作变成 agent 能应用的补丁。</p><span class="source-badge">Two-way interactions、Custom editing interfaces、图 4、图 9</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>边界</strong><b>个人实践，无测量</b></div><p>作者自称 HTML 最大化主义者，文末声明是个人观点；没有 token 数、阅读率、团队调查或失败案例。</p><span class="source-badge">FAQ、作者声明</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>能判断一份产物该用 HTML 还是 Markdown，也能设计一个带导出按钮的一次性编辑器。</strong><span class="source-badge">原文全文、图 3、图 9、FAQ</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><div class="toc-title">阅读路径</div><a href="#section-1">01 / 论点：当输出从「文件」变成「读物」</a><a href="#section-2">02 / 100 行：一个注意力预算</a><a href="#section-3">03 / 八类信息：表达力的清单</a><a href="#section-4">04 / 标签页：把 240 行拆成三个 80 行</a><a href="#section-5">05 / 分享：链接改变的是「被读到」的概率</a><a href="#section-6">06 / 交互：滑杆把参数空间变成可摸的</a><a href="#section-7">07 / 导出：闭环的最后一米</a><a href="#section-8">08 / 上下文：HTML 在哪里生成，决定它知道什么</a><a href="#section-9">09 / 五类用例：同一种骨架</a><a href="#section-10">10 / 并排与批注：比较和评审的两种版面</a><a href="#section-11">11 / 渲染与折叠：设计 token 与解释页</a><a href="#section-12">12 / 定制编辑器：30 张工单的排序</a><a href="#section-13">13 / token 账：1MM 窗口下的占用</a><a href="#section-14">14 / 规划：从一个 plan 到一组文件</a><a href="#section-15">15 / 边界与判断清单</a><a href="#section-16">16 / 自测</a></nav><main id="content" class="article"><div class="article-inner"><p>Markdown 是 agent 与人类之间最常用的输出格式：简单、可移植、有一点富文本能力，也容易改。Claude Code 团队的 Thariq Shihipar 在 2026 年 5 月 20 日的文章里说，这套优点正在失效。他自己读不完超过一百行的 Markdown 文件，也没有把握让组织里的其他人读完；他想让 Claude 画更丰富的图、上色、做交互；他还想让这些产物更容易分享。更关键的变化发生在他与文件的关系上：这些文件不再是需要亲手编辑的草稿，而是供阅读、供决策、供验证的规格与参考。需要改的时候，他让 Claude 去改。Markdown 最大的优点因此被抽走了一半。</p>
+<body data-theme="forest"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><label class="theme-toggle-label" for="dark-mode">深色模式</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 80 分钟</p></div><h1>Claude｜为什么 agent 的输出该用 HTML：100 行上限、8 类信息与一条导出闭环</h1><p class="hero-sub">当 agent 的产物从「要改的文件」变成「要读的规格」，Markdown 的可编辑优势被抽走，HTML 用八类表达手段、可导航的版面和一条导出回填的闭环，换回更高的被读概率与更紧的人机循环。原文是个人实践，硬数字五处，没有对照测量。</p><p class="hero-reader"><strong>适合谁读</strong> · 适合做 agent 工具、提示词与产物设计的人；需要知道 Markdown 与 HTML 各自能表达什么，也知道「产物」在 agent 工作流里扮演的角色。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>说清 100 行上限是作者的经验阈值，而不是测量结论</li><li>把八类信息逐类对照 Markdown，指出哪些只能近似</li><li>用一个标签页算例复算 240 行怎样回到 100 行以内</li><li>拆开「调参、导出、回填、应用」四步，说明导出为什么必须是增量</li><li>判断 1MM 窗口下 HTML 的 token 开销何时可以忽略</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 06</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>问题</strong><b>作者读不完 100 行</b></div><p>Markdown 适合短文件与手工编辑；当文件变长、作者不再亲手改，可编辑性的价值下降，可读性与可分享性变成瓶颈。</p><span class="source-badge">导语</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>表达力</strong><b>8 类对 3 类</b></div><p>一个 HTML 文件能承载表格、CSS 设计、SVG 插图、代码、交互、工作流、空间布局与图片；Markdown 原生覆盖其中三类。</p><span class="source-badge">Information density、图 1</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>可读性</strong><b>240 行拆成三个 80 行</b></div><p>标签页不压缩内容，只改变阅读路径；每屏落到作者的一百行阈值以内。</p><span class="source-badge">Visual clarity、图 3</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>分享</strong><b>链接对附件</b></div><p>浏览器直接打开 HTML，链接可以转发；被读到的概率上升，才谈得上产物的价值。</p><span class="source-badge">Ease of sharing</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>闭环</strong><b>只导出改动的键</b></div><p>滑杆调参后用 copy as prompt 回填；配置编辑器只导出 2 个改动键，把 UI 操作变成 agent 能应用的补丁。</p><span class="source-badge">Two-way interactions、Custom editing interfaces、图 4、图 9</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>边界</strong><b>个人实践，无测量</b></div><p>作者自称 HTML 最大化主义者，文末声明是个人观点；没有 token 数、阅读率、团队调查或失败案例。</p><span class="source-badge">FAQ、作者声明</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>能判断一份产物该用 HTML 还是 Markdown，也能设计一个带导出按钮的一次性编辑器。</strong><span class="source-badge">原文全文、图 3、图 9、FAQ</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">阅读路径</div><label class="toc-toggle-label" for="toc-open">展开目录（16 章）</label></div><div class="toc-links"><a href="#section-1">01 / 论点：当输出从「文件」变成「读物」</a><a href="#section-2">02 / 100 行：一个注意力预算</a><a href="#section-3">03 / 八类信息：表达力的清单</a><a href="#section-4">04 / 标签页：把 240 行拆成三个 80 行</a><a href="#section-5">05 / 分享：链接改变的是「被读到」的概率</a><a href="#section-6">06 / 交互：滑杆把参数空间变成可摸的</a><a href="#section-7">07 / 导出：闭环的最后一米</a><a href="#section-8">08 / 上下文：HTML 在哪里生成，决定它知道什么</a><a href="#section-9">09 / 五类用例：同一种骨架</a><a href="#section-10">10 / 并排与批注：比较和评审的两种版面</a><a href="#section-11">11 / 渲染与折叠：设计 token 与解释页</a><a href="#section-12">12 / 定制编辑器：30 张工单的排序</a><a href="#section-13">13 / token 账：1MM 窗口下的占用</a><a href="#section-14">14 / 规划：从一个 plan 到一组文件</a><a href="#section-15">15 / 边界与判断清单</a><a href="#section-16">16 / 自测</a></div></nav><main id="content" class="article"><div class="article-inner"><!-- Deep Reading coverage
+| 原文位置 | 内容 | 处理 |
+| --- | --- | --- |
+| 导语 | Markdown 的四项优点（简单、可移植、有一定富文本能力、易编辑）与三处失效；作者从编辑者变成读者 | 01 讲解 |
+| Why use HTML 引言 | 五条理由的总起 | 01、03 讲解 |
+| Information density，图 1 | 八类信息清单与「几乎无不可表示」的论断 | 03 讲解并手算 |
+| Information density，图 2（FIG A） | Markdown 里用 ASCII 阴影字符冒充色板 | 03 讲解并手算 |
+| Visual clarity and ease of reading，图 3 | 100 行上限；240 行 Markdown 对三标签页 HTML | 02、04 讲解并手算 |
+| Ease of sharing | 浏览器不原生渲染 Markdown；链接代替附件 | 05 讲解并手算 |
+| Two-way interactions，图 4 | 滑杆、开关与 copy as prompt | 06 讲解并手算 |
+| Data ingestion | 文件系统、MCP、浏览器、git 历史；本文插图由此生成 | 08 讲解 |
+| Getting started | 先直接提示，常见模式再沉淀成技能 | 09 讲解 |
+| Use cases 引言 | 五类用例与 GitHub 画廊 | 09 讲解并清点 |
+| Specs, planning, exploration，图 5（FIG B） | 方案并排、利弊标签、选中状态 | 09、10 讲解并手算 |
+| Code review and understanding，图 6（FIG C） | PR #482 的 diff 与按行批注 | 10 讲解并手算 |
+| Design and prototypes，图 7（FIG D） | 色板、字阶、间距阶与三种按钮 | 11 讲解并手算 |
+| Reports, research, learning，图 8（FIG E） | 目录、TL;DR、四步折叠、标签页片段 | 11 讲解并手算 |
+| Custom editing interfaces，图 9 | flags.yaml 表单、依赖告警、copy diff | 07、12 讲解并手算 |
+| FAQ：Isn’t it less efficient | Markdown 更省 token；1MM 窗口下开销不明显 | 13 讲解并手算 |
+| FAQ：When do you use Markdown | 作者几乎不再用 Markdown，自称 HTML 最大化主义者 | 13、15 讲解 |
+| FAQ：Is this how you’ve replaced planning | 单一计划变成一组 HTML 文件 | 14 讲解并对照 |
+| Staying in the loop | 真正的理由是保持对模型选择的参与感 | 15 讲解 |
+| 作者声明与相关文章 | 个人观点；五篇相关文章 | 15 登记，相关文章不逐一展开 |
+-->
+
+<p>Markdown 是 agent 与人类之间最常用的输出格式：简单、可移植、有一点富文本能力，也容易改。Claude Code 团队的 Thariq Shihipar 在 2026 年 5 月 20 日的文章里说，这套优点正在失效。他自己读不完超过一百行的 Markdown 文件，也没有把握让组织里的其他人读完；他想让 Claude 画更丰富的图、上色、做交互；他还想让这些产物更容易分享。更关键的变化发生在他与文件的关系上：这些文件不再是需要亲手编辑的草稿，而是供阅读、供决策、供验证的规格与参考。需要改的时候，他让 Claude 去改。Markdown 最大的优点因此被抽走了一半。</p>
 <p>文章的替代方案是 HTML。它给出五条理由、五类用例、八条示例提示词和三问 FAQ，配了九张图。这些材料来自一位工程师的日常实践，不是对照实验：没有 token 计数，没有阅读率，没有 A/B，也没有团队调查。全文能称为硬数字的只有五处：作者的一百行可读上限、图 3 里 240 行的规格文件、一个 HTML 文件可承载的 8 类信息、Opus 4.7 的 1MM 上下文窗口，以及定制编辑器示例里的 30 张工单。其余都是论证、示例与提示词。</p>
 <p>本页按「格式表达力对比 + 闭环交互设计」两条主线重走这篇文章。表达力一侧，本页把八类信息逐类对照 Markdown 的原生能力，用图 2 的 ASCII 色板算一次信息损失；可读性一侧，本页把图 3 的 240 行拆成标签页，复算它怎样落回一百行以内；闭环一侧，本页拆开「调参、导出、回填、应用」四步，用图 9 的 18 个开关与 2 个改动算导出比；最后用 1MM 窗口复算 token 占用，说明作者的「不明显」在什么条件下成立、在什么条件下不成立。所有公式与手算都是本页的教学重建，原文没有给出公式，也没有给出这些中间量。</p>
 <p><strong>深读对象</strong>为 Anthropic 官方博客 2026 年 5 月 20 日发布的文章 <a href="https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/">Using Claude Code: The unreasonable effectiveness of HTML</a>，作者 Thariq Shihipar，分类 Playbooks，页面标注阅读时长 9 分钟。<a href="https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/">点此打开原文 ↗</a></p>
-<table>
-<thead>
-<tr>
-<th>原文位置</th>
-<th>内容</th>
-<th>处理</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>导语</td>
-<td>Markdown 的四项优点（简单、可移植、有一定富文本能力、易编辑）与三处失效；作者从编辑者变成读者</td>
-<td>01 讲解</td>
-</tr>
-<tr>
-<td>Why use HTML 引言</td>
-<td>五条理由的总起</td>
-<td>01、03 讲解</td>
-</tr>
-<tr>
-<td>Information density，图 1</td>
-<td>八类信息清单与「几乎无不可表示」的论断</td>
-<td>03 讲解并手算</td>
-</tr>
-<tr>
-<td>Information density，图 2（FIG A）</td>
-<td>Markdown 里用 ASCII 阴影字符冒充色板</td>
-<td>03 讲解并手算</td>
-</tr>
-<tr>
-<td>Visual clarity and ease of reading，图 3</td>
-<td>100 行上限；240 行 Markdown 对三标签页 HTML</td>
-<td>02、04 讲解并手算</td>
-</tr>
-<tr>
-<td>Ease of sharing</td>
-<td>浏览器不原生渲染 Markdown；链接代替附件</td>
-<td>05 讲解并手算</td>
-</tr>
-<tr>
-<td>Two-way interactions，图 4</td>
-<td>滑杆、开关与 copy as prompt</td>
-<td>06 讲解并手算</td>
-</tr>
-<tr>
-<td>Data ingestion</td>
-<td>文件系统、MCP、浏览器、git 历史；本文插图由此生成</td>
-<td>08 讲解</td>
-</tr>
-<tr>
-<td>Getting started</td>
-<td>先直接提示，常见模式再沉淀成技能</td>
-<td>09 讲解</td>
-</tr>
-<tr>
-<td>Use cases 引言</td>
-<td>五类用例与 GitHub 画廊</td>
-<td>09 讲解并清点</td>
-</tr>
-<tr>
-<td>Specs, planning, exploration，图 5（FIG B）</td>
-<td>方案并排、利弊标签、选中状态</td>
-<td>09、10 讲解并手算</td>
-</tr>
-<tr>
-<td>Code review and understanding，图 6（FIG C）</td>
-<td>PR #482 的 diff 与按行批注</td>
-<td>10 讲解并手算</td>
-</tr>
-<tr>
-<td>Design and prototypes，图 7（FIG D）</td>
-<td>色板、字阶、间距阶与三种按钮</td>
-<td>11 讲解并手算</td>
-</tr>
-<tr>
-<td>Reports, research, learning，图 8（FIG E）</td>
-<td>目录、TL;DR、四步折叠、标签页片段</td>
-<td>11 讲解并手算</td>
-</tr>
-<tr>
-<td>Custom editing interfaces，图 9</td>
-<td>flags.yaml 表单、依赖告警、copy diff</td>
-<td>07、12 讲解并手算</td>
-</tr>
-<tr>
-<td>FAQ：Isn’t it less efficient</td>
-<td>Markdown 更省 token；1MM 窗口下开销不明显</td>
-<td>13 讲解并手算</td>
-</tr>
-<tr>
-<td>FAQ：When do you use Markdown</td>
-<td>作者几乎不再用 Markdown，自称 HTML 最大化主义者</td>
-<td>13、15 讲解</td>
-</tr>
-<tr>
-<td>FAQ：Is this how you’ve replaced planning</td>
-<td>单一计划变成一组 HTML 文件</td>
-<td>14 讲解并对照</td>
-</tr>
-<tr>
-<td>Staying in the loop</td>
-<td>真正的理由是保持对模型选择的参与感</td>
-<td>15 讲解</td>
-</tr>
-<tr>
-<td>作者声明与相关文章</td>
-<td>个人观点；五篇相关文章</td>
-<td>15 登记，相关文章不逐一展开</td>
-</tr>
-</tbody></table>
 <h2 id="section-1">01 / 论点：当输出从「文件」变成「读物」</h2>
 <h3>Markdown 的三条优点与三处失效</h3>
 <p>文章开头先承认 Markdown 的地位：它是 agent 与人类沟通时占主导的文件格式，简单、可移植、有一些富文本能力、容易编辑。Claude 甚至已经擅长在 Markdown 里用 ASCII 画示意图。这段承认不是客套，它决定了后面论证的形状：作者不是不知道 Markdown 的好处，而是说这些好处对应的场景正在减少。</p>

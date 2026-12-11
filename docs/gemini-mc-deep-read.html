@@ -13,6 +13,7 @@
   --orange-pale: #fff2e9;
   --line: #dce6e2;
   --paper: #fffefa;
+  --surface: #fff;
   --page: #f3f7f5;
   --hero: #14353a;
   --hero-ink: #f7fcf8;
@@ -82,25 +83,84 @@ body[data-theme="saffron"] {
   --hero-secondary: #f2aaa1;
   --hero-button-hover: #fff0cc;
 }
+body:has(#dark-mode:checked) {
+  color-scheme: dark;
+  --ink: #e8f1f3;
+  --ink-soft: #b9cbd0;
+  --subtle: #8ea4aa;
+  --teal: #4ec4b2;
+  --teal-dark: #7de0d0;
+  --teal-pale: #173533;
+  --orange: #f0a06e;
+  --orange-pale: #33221a;
+  --line: #283a41;
+  --paper: #131c20;
+  --surface: #182328;
+  --page: #0e1518;
+}
+body[data-theme="cobalt"]:has(#dark-mode:checked) {
+  --ink: #e8effa;
+  --ink-soft: #b8c7de;
+  --subtle: #8ca0bd;
+  --teal: #6ba8ef;
+  --teal-dark: #97c4f7;
+  --teal-pale: #192b44;
+  --orange: #f2a272;
+  --orange-pale: #33231b;
+  --line: #273852;
+  --paper: #121b28;
+  --surface: #172334;
+  --page: #0d141e;
+}
+body[data-theme="plum"]:has(#dark-mode:checked) {
+  --ink: #f1eaf8;
+  --ink-soft: #c7bcd4;
+  --subtle: #9c8fae;
+  --teal: #b997e6;
+  --teal-dark: #d2baf2;
+  --teal-pale: #281f38;
+  --orange: #ee90a6;
+  --orange-pale: #362029;
+  --line: #372d47;
+  --paper: #1a1522;
+  --surface: #221c2d;
+  --page: #130f19;
+}
+body[data-theme="saffron"]:has(#dark-mode:checked) {
+  --ink: #f5eee6;
+  --ink-soft: #cbbeb2;
+  --subtle: #a39385;
+  --teal: #e2ad5f;
+  --teal-dark: #f2c987;
+  --teal-pale: #322719;
+  --orange: #e68a87;
+  --orange-pale: #362121;
+  --line: #3f362e;
+  --paper: #1e1915;
+  --surface: #26201b;
+  --page: #15120f;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
 a { color: var(--teal); text-underline-offset: 4px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; z-index: 10; }
-.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1.5rem; background: #fff; border-bottom: 1px solid var(--line); }
+.skip-link:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--surface); z-index: 10; }
+.topbar { height: 56px; padding: 0 clamp(1rem, 4vw, 4rem); display: flex; align-items: center; gap: 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar .brand { font-size: .8rem; font-weight: 900; letter-spacing: .16em; text-decoration: none; color: var(--ink); white-space: nowrap; }
 .topbar span { color: var(--subtle); font-size: .82rem; margin-right: auto; }
 .topbar > a:last-child { font-size: .82rem; font-weight: 700; text-decoration: none; }
-.source-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.source-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
+.source-toggle, .theme-toggle, .toc-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.source-toggle-label, .theme-toggle-label { cursor: pointer; color: var(--ink-soft); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); padding: .3rem .65rem; border-radius: 3px; }
 .source-toggle-label::before { content: '□'; margin-right: .4em; }
-#show-sources:checked + .topbar .source-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, white); }
-#show-sources:checked + .topbar .source-toggle-label::before { content: '☑'; }
-#show-sources:focus-visible + .topbar .source-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
-.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
-.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+.theme-toggle-label::before { content: '◐'; margin-right: .35em; }
+#show-sources:checked ~ .topbar .source-toggle-label, #dark-mode:checked ~ .topbar .theme-toggle-label { color: var(--teal); background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+#show-sources:checked ~ .topbar .source-toggle-label::before { content: '☑'; }
+#dark-mode:checked ~ .topbar .theme-toggle-label::before { content: '☀'; }
+#show-sources:focus-visible ~ .topbar .source-toggle-label, #dark-mode:focus-visible ~ .topbar .theme-toggle-label { outline: 3px solid var(--orange); outline-offset: 3px; }
+.topbar .gallery-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 800; text-decoration: none; color: var(--teal-dark); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .3rem .68rem; border-radius: 3px; white-space: nowrap; }
+.topbar .gallery-link:hover { background: var(--teal); border-color: var(--teal); color: var(--surface); }
 .topbar .gallery-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .page-footer a { text-decoration: none; font-weight: 700; }
 #show-sources:not(:checked) ~ * .source-ref, #show-sources:not(:checked) ~ * .source-badge { display: none; }
@@ -148,9 +208,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .hero-map-outcome .source-badge { margin-top: .35rem; }
 .reading-shell { max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 0; }
 .toc { position: sticky; top: 0; padding: 2rem 1.5rem 2rem clamp(1.5rem, 3vw, 3rem); max-height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: .22rem; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .toc-title { color: var(--orange); font-size: .72rem; letter-spacing: .18em; font-weight: 900; margin-bottom: .6rem; }
+.toc-toggle-label { display: none; cursor: pointer; color: var(--teal); font-size: .76rem; font-weight: 750; border: 1px solid var(--line); background: var(--surface); padding: .22rem .55rem; border-radius: 3px; white-space: nowrap; }
+.toc-toggle:focus-visible + .toc-head .toc-toggle-label { outline: 3px solid var(--orange); outline-offset: 2px; }
+.toc-links { display: flex; flex-direction: column; gap: .22rem; }
 .toc a { display: block; padding: .48rem .55rem; color: var(--ink-soft); font-size: .82rem; line-height: 1.35; text-decoration: none; border-left: 2px solid transparent; }
-.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, white); border-left-color: var(--teal); }
+.toc a:hover, .toc a:focus-visible { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-left-color: var(--teal); }
 .article { min-width: 0; background: var(--paper); border-left: 1px solid var(--line); }
 .article-inner { max-width: 1040px; margin: 0 auto; padding: 2.3rem clamp(1.5rem, 5vw, 5.5rem) 6rem; overflow-wrap: break-word; }
 .article h2 { scroll-margin-top: 1rem; margin: 4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.24; letter-spacing: -.035em; }
@@ -158,36 +222,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .article h3 { margin: 2.7rem 0 .8rem; font-size: 1.2rem; line-height: 1.35; }
 .article p { margin: 0 0 1.1rem; color: var(--ink-soft); }
 .article p strong { color: var(--ink); }
-.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, white); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+.article > .article-inner > blockquote { border-left: 3px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
 .article blockquote p { margin: 0; color: var(--ink-soft); font-size: .9rem; }
 .article ol, .article ul { margin: 0 0 1.5rem; padding-left: 1.4rem; }
 .article li { margin: .35rem 0; }
-.article code { background: color-mix(in srgb, var(--teal) 7%, white); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
-.article pre { max-width: 100%; overflow-x: auto; }
+.article code { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .1em .28em; border-radius: 3px; color: var(--ink); overflow-wrap: anywhere; }
+.article pre { max-width: 100%; overflow-x: auto; padding: .9rem 1.1rem; border-radius: 6px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border: 1px solid var(--line); }
+.article pre code { background: none; padding: 0; }
 .article a:not(.hero-link) { font-weight: 650; }
 .article table { border-collapse: collapse; display: block; overflow-x: auto; contain: paint; max-width: 100%; margin: 1.4rem 0 2rem; font-size: .9rem; }
 .article th, .article td { border-bottom: 1px solid var(--line); padding: .65rem .9rem; text-align: left; min-width: 7rem; }
-.article th { background: color-mix(in srgb, var(--teal) 7%, white); color: var(--ink); }
+.article th { background: color-mix(in srgb, var(--teal) 7%, var(--surface)); color: var(--ink); }
 .principle-grid { margin: 2.2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, white); padding: 1.25rem 1.4rem; }
+.principle { min-width: 0; overflow-wrap: anywhere; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); padding: 1.25rem 1.4rem; }
 .principle-number { color: var(--orange); font: 800 .8rem ui-monospace, monospace; }
 .principle h3 { margin: .55rem 0 .4rem; font-size: 1.1rem; }
 .principle p { font-size: .9rem; margin-bottom: .7rem; }
-.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: #fff; box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
-.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, white); border-bottom: 1px solid var(--line); }
+.reading-path, .mechanism-contrast { margin: 2rem 0 2.3rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); box-shadow: 0 10px 25px #18362e0b; overflow: hidden; }
+.reading-path > figcaption, .mechanism-contrast > figcaption { display: block; padding: 1.15rem 1.3rem; background: color-mix(in srgb, var(--teal) 6%, var(--surface)); border-bottom: 1px solid var(--line); }
 .reading-path > figcaption strong, .mechanism-contrast > figcaption strong { display: block; font-size: 1.15rem; line-height: 1.35; }
 .reading-path > figcaption p, .mechanism-contrast > figcaption p { margin: .3rem 0 0; font-size: .84rem; }
 .reading-path ol { list-style: none; padding: .1rem 1.3rem 1rem !important; margin: 0 !important; max-width: none !important; }
 .reading-path li { display: grid; grid-template-columns: 2.4rem minmax(0,1fr); gap: .85rem; margin: 0 !important; padding: 1rem 0; position: relative; }
 .reading-path li:not(:last-child) { border-bottom: 1px solid var(--line); }
-.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, white); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: #fff; font: 800 .8rem ui-monospace, monospace; z-index: 1; }
-.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, white); }
+.path-index { width: 2.25rem; height: 2.25rem; border: 2px solid color-mix(in srgb, var(--teal) 55%, var(--surface)); border-radius: 50%; display: grid; place-items: center; color: var(--teal); background: var(--surface); font: 800 .8rem ui-monospace, monospace; z-index: 1; }
+.reading-path li:not(:last-child)::before { content: ''; position: absolute; left: 1.07rem; top: 3.25rem; bottom: -1rem; width: 2px; background: color-mix(in srgb, var(--teal) 55%, var(--surface)); }
 .path-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .7rem; }
 .path-title h3 { margin: .05rem 0 .35rem; font-size: 1.03rem; }
 .path-title span { color: var(--orange); font-size: .74rem; font-weight: 800; }
 .path-content > p { margin: 0 0 .55rem; font-size: .91rem; }
 .path-content dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; margin: .6rem 0; }
-.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, white); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, white); }
+.path-content dl > div { padding: .55rem .7rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-left: 2px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); }
 .path-content dt, .contrast-branch dt { color: var(--teal); font-size: .7rem; font-weight: 850; }
 .path-content dd, .contrast-branch dd { margin: .15rem 0 0; color: var(--ink-soft); font-size: .79rem; line-height: 1.5; }
 .contrast-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -198,22 +263,22 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .contrast-lead { margin: 0 0 .8rem !important; font-size: .88rem; }
 .contrast-branch dl { margin: 0 0 .8rem; }
 .contrast-branch dl > div { padding: .55rem 0; border-top: 1px solid var(--line); }
-.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, white); }
+.archify-disclosure { margin: 1.2rem 0 2rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 4%, var(--surface)); }
 .archify-disclosure > summary { padding: .75rem 1rem; cursor: pointer; color: var(--teal); font-size: .85rem; font-weight: 800; }
 .archify-disclosure > summary span { margin-left: .7rem; color: var(--subtle); font-size: .76rem; font-weight: 500; }
 .archify-disclosure .archify-figure { margin: 0; border: 0; box-shadow: none; border-radius: 0; }
 .source-note { margin: .8rem 0 1.4rem; border-left: 2px solid var(--line); padding: .25rem 0 .25rem .85rem; color: var(--subtle); }
 .source-note > summary { cursor: pointer; font-size: .8rem; font-weight: 700; }
 .source-note > p { margin: .5rem 0 0; font-size: .8rem; }
-.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, white); }
+.reading-detail { margin: 1.3rem 0 1.8rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
 .reading-detail > summary { cursor: pointer; padding: .8rem 0; font-weight: 750; color: var(--teal); }
 .reading-detail[open] { padding-bottom: .8rem; }
 .reading-detail > :last-child { margin-bottom: .3rem; }
-.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.experiment-atlas { margin: 1.7rem 0 2.3rem; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
 .experiment-atlas figcaption { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .experiment-atlas figcaption strong { display: block; font-size: 1.1rem; }
 .experiment-head, .experiment-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr); gap: 1.1rem; }
-.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, white); font-size: .72rem; font-weight: 800; }
+.experiment-head { padding: .5rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 6%, var(--surface)); font-size: .72rem; font-weight: 800; }
 .experiment-row { align-items: start; padding: .95rem 1.2rem; border-top: 1px solid var(--line); }
 .experiment-row:first-child { border-top: 0; }
 .experiment-row p { margin: 0 !important; font-size: .82rem; line-height: 1.5; }
@@ -221,25 +286,25 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .experiment-question span { color: var(--orange); font: 800 .7rem ui-monospace, monospace; }
 .experiment-question strong { font-size: .88rem; }
 .experiment-row .source-badge { margin-top: .45rem; }
-.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, white); background: color-mix(in srgb, var(--teal) 7%, white); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
+.source-badge, .renderer-badge { display: inline-block; color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--surface)); background: color-mix(in srgb, var(--teal) 7%, var(--surface)); padding: .25rem .48rem; border-radius: 3px; font-size: .72rem; line-height: 1.4; font-weight: 700; white-space: normal; }
 .figure-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--line); }
 .figure-kicker { display: block; color: var(--orange); font-size: .68rem; letter-spacing: .16em; font-weight: 900; margin-bottom: .25rem; }
 .figure-head h3 { margin: 0; font-size: 1.15rem; }
 .figure-head p { margin: .25rem 0 0; font-size: .8rem; }
-.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
-.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, white); }
-.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
+.archify-figure, .data-figure, .paper-figure { max-width: 100%; margin: 2rem 0 2.4rem; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 25px #18362e0b; border-radius: 7px; overflow: hidden; }
+.archify-figure iframe { display: block; width: 100%; height: 610px; border: 0; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+.archify-figure figcaption, .paper-figure figcaption { padding: .7rem 1.2rem; color: var(--subtle); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .83rem; line-height: 1.5; }
 .figure-hint { display: none; }
 .figure-viewport { overflow-x: auto; }
 .figure-viewport:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
 .paper-figure img { display: block; width: 100%; height: auto; padding: .6rem; background: #fff; }
-.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 3px solid var(--teal); font-size: 1.17rem; }
+.display-math { overflow-x: auto; padding: 1rem 1.2rem; margin: 1.5rem 0; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 3px solid var(--teal); font-size: 1.17rem; }
 .inline-math { display: inline-block; vertical-align: -.08em; white-space: nowrap; color: var(--ink); line-height: 1; }
 .inline-math .katex { font-size: 1em; }
 .display-math .katex-display { margin: 0; }
 .segments { height: 48px; display: flex; margin: 1.4rem 1.2rem 1.1rem; border-radius: 3px; overflow: hidden; }
 .segment { display: block; }
-.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 35%, white); }
+.s0 { background: var(--teal); }.s1 { background: var(--orange); }.s2 { background: color-mix(in srgb, var(--teal) 45%, var(--paper)); }.s3 { background: var(--teal-dark); }.s4 { background: color-mix(in srgb, var(--orange) 52%, var(--paper)); }.s5 { background: var(--subtle); }.s6 { background: color-mix(in srgb, var(--teal-dark) 55%, var(--orange)); }.s7 { background: color-mix(in srgb, var(--subtle) 45%, var(--paper)); }
 .segment-legend { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; padding: 0 1.2rem 1.3rem; }
 .segment-legend > div { display: flex; align-items: baseline; gap: .35rem; font-size: .8rem; line-height: 1.4; }
 .segment-legend strong { margin-left: auto; color: var(--ink); }
@@ -249,10 +314,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .pair-row:last-child { border-bottom: 0; }
 .pair-label { font-weight: 750; font-size: .89rem; margin-bottom: .32rem; }
 .pair-track { position: relative; height: 26px; margin: 0 .42rem; }
-.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, white); border-radius: 3px; }
-.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, white); border-radius: 4px; }
-.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: #fff; }
-.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px #fff; }
+.pair-track::before { content: ''; position: absolute; inset: 11px 0 auto; height: 3px; background: color-mix(in srgb, var(--teal) 20%, var(--surface)); border-radius: 3px; }
+.pair-connector { position: absolute; top: 9px; height: 7px; background: color-mix(in srgb, var(--teal) 50%, var(--surface)); border-radius: 4px; }
+.pair-point { position: absolute; top: 5px; width: 16px; height: 16px; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--teal); background: var(--surface); }
+.pair-point.after { z-index: 1; background: var(--teal); box-shadow: 0 0 0 2px var(--surface); }
 .pair-values { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; color: var(--ink-soft); font-size: .8rem; }
 .pair-values span { white-space: nowrap; }
 .pair-values strong { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -263,28 +328,37 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 .chart-table { border-top: 1px solid var(--line); padding: .6rem 1.2rem; font-size: .79rem; }
 .chart-table summary { cursor: pointer; color: var(--teal); font-weight: 700; }
 .chart-table table { margin: .6rem 0 !important; }
-.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, white); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
-.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, white); border-left: 2px solid var(--teal); }
+.data-note { padding: .7rem 1.2rem; color: var(--ink-soft); background: color-mix(in srgb, var(--teal) 2%, var(--surface)); border-top: 1px solid var(--line); font-size: .82rem; line-height: 1.5; }
+.experiment-conclusion { margin-top: .45rem !important; padding: .45rem .65rem; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); border-left: 2px solid var(--teal); }
 .experiment-conclusion > span { display: block; color: var(--teal); font-size: .68rem; font-weight: 850; margin-bottom: .12rem; }
 .bars-chart { padding: 1rem 1.5rem .5rem; }
 .bar-row { padding: .55rem 0 .75rem; border-bottom: 1px solid var(--line); }
 .bar-row:last-of-type { border-bottom: 0; }
 .bar-label { font-weight: 750; font-size: .85rem; margin-bottom: .3rem; }
-.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, white); border-radius: 3px; overflow: hidden; }
+.bar-track { height: 18px; margin: 0 .25rem .28rem; background: color-mix(in srgb, var(--teal) 12%, var(--surface)); border-radius: 3px; overflow: hidden; }
 .bar-fill { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
 .bar-values { color: var(--ink); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .bar-axis { display: flex; justify-content: space-between; color: var(--subtle); font: 600 .67rem ui-monospace, monospace; margin: .2rem .25rem 0; }
-.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, white); border-top: 1px solid var(--line); font-size: .8rem; }
+.page-footer { display: flex; justify-content: space-between; padding: 1.5rem clamp(1rem, 4vw, 4rem); color: var(--subtle); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); border-top: 1px solid var(--line); font-size: .8rem; }
 @media (max-width: 1000px) {
   .reading-shell { display: block; }
-  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow-x: auto; overflow-y: hidden; flex-direction: row; align-items: center; white-space: nowrap; background: color-mix(in srgb, var(--teal) 3%, white); border-bottom: 1px solid var(--line); }
-  .toc-title { flex: 0 0 auto; margin: 0 .5rem 0 0; }
-  .toc a { flex: 0 0 auto; padding: .5rem .7rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc { position: sticky; top: 0; z-index: 3; width: 100%; max-height: none; padding: .45rem .8rem; overflow: visible; gap: .35rem; background: color-mix(in srgb, var(--teal) 3%, var(--surface)); border-bottom: 1px solid var(--line); }
+  .toc-head { width: 100%; }
+  .toc-title { flex: 0 0 auto; margin: 0; }
+  .toc-toggle-label { display: inline-flex; align-items: center; gap: .3rem; }
+  .toc-toggle-label::after { content: '▾'; }
+  .toc-toggle:checked + .toc-head .toc-toggle-label { background: var(--teal-pale); border-color: color-mix(in srgb, var(--teal) 35%, var(--surface)); }
+  .toc-toggle:checked + .toc-head .toc-toggle-label::after { content: '▴'; }
+  .toc-links { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; white-space: nowrap; gap: .15rem; }
+  .toc-toggle:checked ~ .toc-links { flex-direction: column; align-items: stretch; white-space: normal; overflow-x: hidden; overflow-y: auto; max-height: 55vh; padding-top: .25rem; border-top: 1px solid var(--line); }
+  .toc a { flex: 0 0 auto; padding: .42rem .65rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc-toggle:checked ~ .toc-links a { border-bottom: 0; border-left: 2px solid transparent; padding: .48rem .55rem; }
   .toc a:hover, .toc a:focus-visible { border-bottom-color: var(--teal); border-left: 0; }
+  .toc-toggle:checked ~ .toc-links a:hover, .toc-toggle:checked ~ .toc-links a:focus-visible { border-left: 2px solid var(--teal); border-bottom-color: transparent; }
   .article { border-left: 0; }
 }
 @media (max-width: 700px) {
-  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .7rem; padding-block: .5rem; }
+  .topbar { height: auto; min-height: 56px; flex-wrap: wrap; gap: .4rem .6rem; padding-block: .5rem; }
   .topbar > span { display: none; }
   .topbar .brand { margin-right: auto; }
   .topbar > a:last-child { display: none; }
@@ -303,15 +377,16 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
   .figure-head .source-badge, .figure-head .renderer-badge { margin-top: .6rem; }
   .archify-figure iframe { height: 480px; }
   .segment-legend { grid-template-columns: 1fr; }
-  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, white); }
-  .paper-figure img { width: 900px; max-width: none; padding: .2rem; }
+  .figure-hint { display: block; padding: .45rem .65rem; color: var(--subtle); font-size: .72rem; background: color-mix(in srgb, var(--teal) 2%, var(--surface)); }
+  .paper-figure img { width: auto; min-width: 100%; max-width: 900px; padding: .2rem; }
   /* Three- and four-column tables fit a phone: short columns give way to long names; wider tables keep scrolling. */
   .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) th, .article table:has(td:nth-child(3)):not(:has(td:nth-child(5))) td { min-width: 4.4rem; padding: .55rem .6rem; }
   .pair-delta { margin-left: 0; width: 100%; }
+  .inline-math { max-width: 100%; overflow-x: auto; vertical-align: bottom; padding-block: .18em; margin-block: -.18em; }
 }
 @media print {
   @page { margin: 14mm; }
-  body { background: #fff; font-size: 11pt; }
+  body, body:has(#dark-mode:checked), body[data-theme]:has(#dark-mode:checked) { color-scheme: light; --ink: #18313b; --ink-soft: #455b60; --subtle: #607276; --line: #dce6e2; --paper: #fff; --surface: #fff; --page: #fff; background: #fff; font-size: 11pt; }
   .topbar, .toc, .hero-link, .page-footer { display: none; }
   .hero { color: var(--ink); background: #fff; }
   .hero-inner { display: block; min-height: 0; padding: .4rem 0; }
@@ -336,17 +411,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outli
 }
 
 /* Visible experiments keep the task and static lesson outside the sandbox. */
-.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.learning-lab { margin: 2rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
 .learning-lab figcaption, .lab-takeaway { padding: 1rem 1.2rem; }
 .learning-lab figcaption h3 { margin: .35rem 0 .75rem; }
 .learning-lab figcaption p { margin: .45rem 0; }
 .learning-lab iframe { display: block; width: 100%; border: 0; border-block: 1px solid var(--line); background: #f5f8fb; }
-.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, white); font-size: .95rem; }
+.lab-takeaway { background: color-mix(in srgb, var(--teal) 5%, var(--surface)); font-size: .95rem; }
 .lab-takeaway .source-badge { display: none; }
 #show-sources:checked ~ .reading-shell .lab-takeaway .source-badge { display: inline-block; }
 @media print { .learning-lab iframe { display: none; } .learning-lab { break-inside: avoid; } }
 </style><link rel="canonical" href="https://xiaofengshi.github.io/paper-reading-skill/gemini-mc-deep-read.html"><meta property="og:type" content="article"><meta property="og:title" content="四个 Gemini Agent 通关 Minecraft 深读：长程自主编程与多智能体涌现协作 · 深读图谱"><meta property="og:url" content="https://xiaofengshi.github.io/paper-reading-skill/gemini-mc-deep-read.html"></head>
-<body data-theme="plum"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 50 分钟</p></div><h1>四个 Gemini Agent 通关 Minecraft 深读：长程自主编程与多智能体涌现协作</h1><p class="hero-sub">Google DeepMind 把四个通用 Gemini 4 Argon 编程 agent 放进随机生成的 Minecraft 生存世界，只给一段话目标「击败末影龙」——无预分配角色、无人类编写的游戏逻辑、无技能库，仅凭开源 Mineflayer 库。27 小时 14 分钟后龙倒下：2,783 个自写程序、63,313 行 JavaScript、229 条聊天消息、605 次死亡、约 $520 API 成本。团队自组织分工（第 10 分钟）、损失转规则（Ghast 事件）、三角定位要塞（43m 精度）、12 眼 despawn 极限救援、以及龙的内部状态逆向——所有行为未被指令提及，全部涌现。这是首次端到端自主通关 Minecraft 的 AI 记录（无游戏专用工具）。</p><p class="hero-reader"><strong>适合谁读</strong> · 关心长程 agent 自主性、多智能体协作与涌现行为的读者；把 2,783 程序的节奏、成本、死亡、消息统计全部拆成可复算的量。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>走通 Agent→程序→Mineflayer→世界 的完整技术栈与指令设计</li><li>把 27h14min/$520/2783 程序/605 死亡逐项手算对账</li><li>分清涌现的证据与边界：Mineflayer 透传的墙后信息、Easy 难度、先验知识、单次运行</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 08</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>设置</strong><b>零游戏工具</b></div><p>四个通用编程 agent + 标准 Mineflayer + 一段话目标；程序运行不能起进程/写文件/发网络请求（2,839 个程序零例外）；第五个 Observer 只见证不出手。</p><span class="source-badge">§2, Fig.2</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>节奏</strong><b>102 程序/时</b></div><p>中位程序 33.5 秒、每玩家 ~40% 时间有程序在跑；63,313 行 JS / 2,783 程序 ≈ 23 行/个；22% 程序以报错收尾。</p><span class="source-badge">§2, §3</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>自组织</strong><b>10 分钟定分工</b></div><p>第 10 分钟 janesick 提分工、auratian 提替代方案、1 分钟内角色定型——无任何指令提及角色概念。</p><span class="source-badge">§3.1, Fig.5</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>损失→规则</strong><b>Ghast 事件</b></div><p>烈焰粉被 Ghast 毁掉后，auratian 2 分钟内发全队规则、janesick 跟进根因与修法——失败被转化为可复用的集体知识。</p><span class="source-badge">§3.2, Fig.6</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>三角定位</strong><b>43m 精度</b></div><p>janesick 从两处扔末影之眼、50ms 采样飞行轨迹、Cramer 法则求两射线交点——距真门 43m（1.3km 外），代码是 agent 自己写的。</p><span class="source-badge">§3.3, Fig.7</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>despawn 极限救援</strong><b>2.5 分钟余量</b></div><p>auratian 携全部 12 眼溺亡；两名队友秒发精确坐标与消失死线（5 分钟规则），bulicame 提前 2.5 分钟捡回全部。</p><span class="source-badge">§3.3, Fig.8</span></div></li><li><span class="hero-map-index">07</span><div><div class="hero-map-heading"><strong>逆向龙的</strong><b>状态机</b></div><p>终界 69 次死亡后 agent 从游戏内部读龙的 phase 编号与 HP metadata，写出三条交战规则——含主动跳虚空重置卡住的龙。</p><span class="source-badge">§3.4, Fig.10-12</span></div></li><li><span class="hero-map-index">08</span><div><div class="hero-map-heading"><strong>成本与边界</strong><b>$520/单次</b></div><p>1.35B 输入 token（91% 缓存）+16M 输出 ≈ $520；局限：代码感知（非像素）、Easy、先验知识、单次运行无可靠性度量。</p><span class="source-badge">§6, §8</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>通读 arXiv 2610.22319v1 全部 17 页：正文 9 节 + 参考文献全部、含 10 组逐字聊天记录与三角定位源代码。</strong><span class="source-badge">arXiv 2610.22319v1 PDF pp.1-17</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><div class="toc-title">阅读路径</div><a href="#section-1">01 / 定位：首次端到端通关为什么是里程碑</a><a href="#section-2">02 / 技术栈：Agent → 程序 → Mineflayer → 世界</a><a href="#section-3">03 / 指令设计：一段话目标 + 通用工程守则</a><a href="#section-4">04 / Observer：独立见证者的协议</a><a href="#section-5">05 / 运行总览：数字带逐项对账</a><a href="#section-6">06 / Hour 0：团队在第 10 分钟自组织</a><a href="#section-7">07 / 下界（2-11h）：Enderman 几何与损失→规则</a><a href="#section-8">08 / 要塞三角定位：agent 写的 Cramer 法则</a><a href="#section-9">09 / Hour 13：12 眼的 despawn 极限救援</a><a href="#section-10">10 / 终界（13-27h）：逆向龙的状态机</a><a href="#section-11">11 / 涌现行为：229 条消息的五分类</a><a href="#section-12">12 / 自造工具与共享记忆的量化</a><a href="#section-13">13 / 纠错文化：未防护的脚本分支</a><a href="#section-14">14 / 成本账本与验证</a><a href="#section-15">15 / 谱系、局限与诚实边界</a><a href="#section-16">16 / 互证与定位：本周 agent 研究图景的第四块拼图</a></nav><main id="content" class="article"><div class="article-inner"><p>深读对象：<a href="https://arxiv.org/abs/2610.22319v1">A team of Gemini 4 Argon agents beats Minecraft</a>（arXiv 2610.22319v1，2026-10-15，Google DeepMind，Maxence Faldor / Satinder Singh / Roberta Raileanu，PDF 17 页）——<a href="https://arxiv.org/abs/2610.22319v1">点此打开原文 ↗</a>。这篇报告的位置很特殊：它不是方法论文（没有新算法、没有消融），而是一次<strong>受控长程演示的完整取证</strong>——四个不被任何游戏特定工具武装的通用编程 agent，在一个随机种子的生存世界里，从徒手到屠龙。数字先立在这：27 小时 14 分钟、2,783 个自写程序、63,313 行 JavaScript、229 条聊天、605 次死亡、约 $520（按公开 API 牌价）——复杂现实世界的软件工程与企业任务需要的正是同一种「长程编程 + 多 agent 协调」能力，这正是论文选择 Minecraft 作为测试场的论证。本页按细章跟读：技术栈与指令设计逐层拆开、运行时间线按小时段还原、十组逐字聊天记录逐条解读、三角定位的 agent 源码逐行核验（43m 误差独立复算）、涌现行为按消息模式分类统计、成本账本逐项手算、六条局限诚实对账；与本周 AgentBaton/Drex/Claude 编排文的互证在 §16 收束。</p>
+<body data-theme="plum"><a class="skip-link" href="#content">跳到正文</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>图解阅读 · 机制与证据</span><label class="source-toggle-label" for="show-sources">显示资料标注</label><label class="theme-toggle-label" for="dark-mode">深色模式</label><a class="gallery-link" href="https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html">阅读目录 <span aria-hidden="true">↗</span></a><a href="#content">开始阅读 ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">论文深读图谱 · 中文</p><p class="eyebrow-time">约 50 分钟</p></div><h1>四个 Gemini Agent 通关 Minecraft 深读：长程自主编程与多智能体涌现协作</h1><p class="hero-sub">Google DeepMind 把四个通用 Gemini 4 Argon 编程 agent 放进随机生成的 Minecraft 生存世界，只给一段话目标「击败末影龙」——无预分配角色、无人类编写的游戏逻辑、无技能库，仅凭开源 Mineflayer 库。27 小时 14 分钟后龙倒下：2,783 个自写程序、63,313 行 JavaScript、229 条聊天消息、605 次死亡、约 $520 API 成本。团队自组织分工（第 10 分钟）、损失转规则（Ghast 事件）、三角定位要塞（43m 精度）、12 眼 despawn 极限救援、以及龙的内部状态逆向——所有行为未被指令提及，全部涌现。这是首次端到端自主通关 Minecraft 的 AI 记录（无游戏专用工具）。</p><p class="hero-reader"><strong>适合谁读</strong> · 关心长程 agent 自主性、多智能体协作与涌现行为的读者；把 2,783 程序的节奏、成本、死亡、消息统计全部拆成可复算的量。</p><div class="hero-goals"><p>读完可以尝试</p><ul><li>走通 Agent→程序→Mineflayer→世界 的完整技术栈与指令设计</li><li>把 27h14min/$520/2783 程序/605 死亡逐项手算对账</li><li>分清涌现的证据与边界：Mineflayer 透传的墙后信息、Easy 难度、先验知识、单次运行</li></ul></div><a class="hero-link" href="#section-1">进入论文图谱 <span aria-hidden="true">↘</span></a></div><div class="hero-map"><p class="hero-map-title">论文全局图 <span>01 — 08</span></p><ol><li><span class="hero-map-index">01</span><div><div class="hero-map-heading"><strong>设置</strong><b>零游戏工具</b></div><p>四个通用编程 agent + 标准 Mineflayer + 一段话目标；程序运行不能起进程/写文件/发网络请求（2,839 个程序零例外）；第五个 Observer 只见证不出手。</p><span class="source-badge">§2, Fig.2</span></div></li><li><span class="hero-map-index">02</span><div><div class="hero-map-heading"><strong>节奏</strong><b>102 程序/时</b></div><p>中位程序 33.5 秒、每玩家 ~40% 时间有程序在跑；63,313 行 JS / 2,783 程序 ≈ 23 行/个；22% 程序以报错收尾。</p><span class="source-badge">§2, §3</span></div></li><li><span class="hero-map-index">03</span><div><div class="hero-map-heading"><strong>自组织</strong><b>10 分钟定分工</b></div><p>第 10 分钟 janesick 提分工、auratian 提替代方案、1 分钟内角色定型——无任何指令提及角色概念。</p><span class="source-badge">§3.1, Fig.5</span></div></li><li><span class="hero-map-index">04</span><div><div class="hero-map-heading"><strong>损失→规则</strong><b>Ghast 事件</b></div><p>烈焰粉被 Ghast 毁掉后，auratian 2 分钟内发全队规则、janesick 跟进根因与修法——失败被转化为可复用的集体知识。</p><span class="source-badge">§3.2, Fig.6</span></div></li><li><span class="hero-map-index">05</span><div><div class="hero-map-heading"><strong>三角定位</strong><b>43m 精度</b></div><p>janesick 从两处扔末影之眼、50ms 采样飞行轨迹、Cramer 法则求两射线交点——距真门 43m（1.3km 外），代码是 agent 自己写的。</p><span class="source-badge">§3.3, Fig.7</span></div></li><li><span class="hero-map-index">06</span><div><div class="hero-map-heading"><strong>despawn 极限救援</strong><b>2.5 分钟余量</b></div><p>auratian 携全部 12 眼溺亡；两名队友秒发精确坐标与消失死线（5 分钟规则），bulicame 提前 2.5 分钟捡回全部。</p><span class="source-badge">§3.3, Fig.8</span></div></li><li><span class="hero-map-index">07</span><div><div class="hero-map-heading"><strong>逆向龙的</strong><b>状态机</b></div><p>终界 69 次死亡后 agent 从游戏内部读龙的 phase 编号与 HP metadata，写出三条交战规则——含主动跳虚空重置卡住的龙。</p><span class="source-badge">§3.4, Fig.10-12</span></div></li><li><span class="hero-map-index">08</span><div><div class="hero-map-heading"><strong>成本与边界</strong><b>$520/单次</b></div><p>1.35B 输入 token（91% 缓存）+16M 输出 ≈ $520；局限：代码感知（非像素）、Easy、先验知识、单次运行无可靠性度量。</p><span class="source-badge">§6, §8</span></div></li></ol><div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>通读 arXiv 2610.22319v1 全部 17 页：正文 9 节 + 参考文献全部、含 10 组逐字聊天记录与三角定位源代码。</strong><span class="source-badge">arXiv 2610.22319v1 PDF pp.1-17</span></div></div></div></div></div><div class="reading-shell"><nav class="toc" aria-label="本文目录"><input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">阅读路径</div><label class="toc-toggle-label" for="toc-open">展开目录（16 章）</label></div><div class="toc-links"><a href="#section-1">01 / 定位：首次端到端通关为什么是里程碑</a><a href="#section-2">02 / 技术栈：Agent → 程序 → Mineflayer → 世界</a><a href="#section-3">03 / 指令设计：一段话目标 + 通用工程守则</a><a href="#section-4">04 / Observer：独立见证者的协议</a><a href="#section-5">05 / 运行总览：数字带逐项对账</a><a href="#section-6">06 / Hour 0：团队在第 10 分钟自组织</a><a href="#section-7">07 / 下界（2-11h）：Enderman 几何与损失→规则</a><a href="#section-8">08 / 要塞三角定位：agent 写的 Cramer 法则</a><a href="#section-9">09 / Hour 13：12 眼的 despawn 极限救援</a><a href="#section-10">10 / 终界（13-27h）：逆向龙的状态机</a><a href="#section-11">11 / 涌现行为：229 条消息的五分类</a><a href="#section-12">12 / 自造工具与共享记忆的量化</a><a href="#section-13">13 / 纠错文化：未防护的脚本分支</a><a href="#section-14">14 / 成本账本与验证</a><a href="#section-15">15 / 谱系、局限与诚实边界</a><a href="#section-16">16 / 互证与定位：本周 agent 研究图景的第四块拼图</a></div></nav><main id="content" class="article"><div class="article-inner"><p>深读对象：<a href="https://arxiv.org/abs/2610.22319v1">A team of Gemini 4 Argon agents beats Minecraft</a>（arXiv 2610.22319v1，2026-10-15，Google DeepMind，Maxence Faldor / Satinder Singh / Roberta Raileanu，PDF 17 页）——<a href="https://arxiv.org/abs/2610.22319v1">点此打开原文 ↗</a>。这篇报告的位置很特殊：它不是方法论文（没有新算法、没有消融），而是一次<strong>受控长程演示的完整取证</strong>——四个不被任何游戏特定工具武装的通用编程 agent，在一个随机种子的生存世界里，从徒手到屠龙。数字先立在这：27 小时 14 分钟、2,783 个自写程序、63,313 行 JavaScript、229 条聊天、605 次死亡、约 $520（按公开 API 牌价）——复杂现实世界的软件工程与企业任务需要的正是同一种「长程编程 + 多 agent 协调」能力，这正是论文选择 Minecraft 作为测试场的论证。本页按细章跟读：技术栈与指令设计逐层拆开、运行时间线按小时段还原、十组逐字聊天记录逐条解读、三角定位的 agent 源码逐行核验（43m 误差独立复算）、涌现行为按消息模式分类统计、成本账本逐项手算、六条局限诚实对账；与本周 AgentBaton/Drex/Claude 编排文的互证在 §16 收束。</p>
 <!-- Deep Reading coverage
 | Source section / object | Role | Explanation location / status |
 | --- | --- | --- |
@@ -541,7 +616,7 @@ $<span class="inline-math"><span class="katex"><span class="katex-mathml"><math 
 <h3>「未防护的脚本分支」的工程语义</h3>
 <p>这个措辞值得展开（教学整理）：auratian 的聊天消息是由它自己的程序自动发的——程序里有一个分支「如果检测到眼数达标就向全队广播成功」，但这个分支没有防护条件「确认程序自身的存活状态与存档一致性」。程序死后（服务器重启回滚到死亡前），残留的广播分支基于<strong>过期的内存状态</strong>发出了假成功。教训的普适性：<strong>agent 系统里的自动通信必须绑定验证前提</strong>——这与 Claude subagents 文的「让主 agent 拿真实数据验证子代理结论」、Drex 的「裁判覆盖验证答案」是同一个问题在不同层的投影：任何「观察→报告」链路都有报告时刻与观察时刻之间的状态漂移窗口，未防护的链路在漂移发生时产出虚假声明。auratian 的两分钟自纠说明：<strong>诚实的 agent 会主动回查这个窗口</strong>——但更稳的设计是让通信原语自带前提校验（协议层而非习惯层解决）。</p>
 <h2 id="section-14">14 / 成本账本与验证</h2>
-<p>§6 的成本数字逐项手算：输入 1.35B token（<strong>91% 走上下文缓存</strong>→ 未缓存仅 121.5M）；输出 16M（含 4M thinking）；约 24,000 次模型调用 → <strong>平均每次调用输入 56.25K token、输出 667 token</strong>——超长上下文 + 程序式输出的典型形态。按 Gemini 4 Argon 公开牌价（介绍价）约 <strong>$520</strong>（标准价 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>040</mn><mtext>）；含</mtext><mi>O</mi><mi>b</mi><mi>s</mi><mi>e</mi><mi>r</mi><mi>v</mi><mi>e</mi><mi>r</mi><mtext>与胜后一天的整个</mtext><mi>s</mi><mi>e</mi><mi>s</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mtext>约</mtext></mrow><annotation encoding="application/x-tex">1,040）；含 Observer 与胜后一天的整个 session 约</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">040</span><span class="mord cjk_fallback">）；含</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal">b</span><span class="mord mathnormal" style="margin-right:0.0278em;">ser</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span><span class="mord cjk_fallback">与胜后一天的整个</span><span class="mord mathnormal">sess</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord cjk_fallback">约</span></span></span></span></span>810（$1,620）。</p>
+<p>§6 的成本数字逐项手算：输入 1.35B token（<strong>91% 走上下文缓存</strong>→ 未缓存仅 121.5M）；输出 16M（含 4M thinking）；约 24,000 次模型调用 → <strong>平均每次调用输入 56.25K token、输出 667 token</strong>——超长上下文 + 程序式输出的典型形态。按 Gemini 4 Argon 公开牌价（介绍价）约 <strong>$520</strong>（标准价 $1,040）；含 Observer 与胜后一天的整个 session 约 $810（$1,620）。</p>
 <div class="display-math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">$</mi><mn>520</mn></mrow><mrow><mn>2783</mn><mtext> 程序</mtext></mrow></mfrac><mo>≈</mo><mi mathvariant="normal">$</mi><mn>0.187</mn><mi mathvariant="normal">/</mi><mtext>程序</mtext><mo separator="true">,</mo><mspace width="2em"/><mfrac><mrow><mi mathvariant="normal">$</mi><mn>520</mn></mrow><mrow><mn>27.23</mn><mtext> h</mtext></mrow></mfrac><mo>≈</mo><mi mathvariant="normal">$</mi><mn>19.1</mn><mi mathvariant="normal">/</mi><mtext>h</mtext><mo separator="true">,</mo><mspace width="2em"/><mfrac><mrow><mi mathvariant="normal">$</mi><mn>520</mn></mrow><mrow><mn>605</mn><mtext> 死</mtext></mrow></mfrac><mo>≈</mo><mi mathvariant="normal">$</mi><mn>0.86</mn><mi mathvariant="normal">/</mi><mtext>死</mtext></mrow><annotation encoding="application/x-tex">\frac{\$520}{2783\ \text{程序}}\approx \$0.187/\text{程序},\qquad \frac{\$520}{27.23\ \text{h}}\approx \$19.1/\text{h},\qquad \frac{\$520}{605\ \text{死}}\approx \$0.86/\text{死}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2783</span><span class="mspace"> </span><span class="mord text"><span class="mord cjk_fallback">程序</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">$520</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord">$0.187/</span><span class="mord text"><span class="mord cjk_fallback">程序</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">27.23</span><span class="mspace"> </span><span class="mord text"><span class="mord">h</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">$520</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord">$19.1/</span><span class="mord text"><span class="mord">h</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">605</span><span class="mspace"> </span><span class="mord text"><span class="mord cjk_fallback">死</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">$520</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">$0.86/</span><span class="mord text"><span class="mord cjk_fallback">死</span></span></span></span></span></span></div><p>连续自主工作一天的总成本约等于一次人类工程师日的零头，而 91% 缓存命中率是长会话经济上可行的关键（未缓存重放全部上下文的成本会高一个数量级）。<strong>验证侧</strong>（§5）：全部 2,783 程序及输出、全部聊天、完整服务器日志都有记录；胜利在服务器日志的 [Free the End] 成就里；零服务器命令——「取证完备」是这条记录可以被信任的基础。</p>
 <h2 id="section-15">15 / 谱系、局限与诚实边界</h2>
 <p><strong>谱系</strong>（§7）：学习方法一系（VPT 键鼠模仿、DreamerV3 RL 拿钻、STEVE-1 文本指令、SIMA/SIMA2 像素输入）依赖大量游戏数据；LLM 编程一系（Voyager 技能库+自动课程、DEPS/GITM/JARVIS-1/Optimus-1 加 Minecraft 特定规划器/知识/记忆）长程止于钻石工具；社区两例（Claude Opus 5+37 工具 Normal；规划器 Peaceful 固定种子）在工具与难度上均优于本文设定。</p>
@@ -559,7 +634,7 @@ $<span class="inline-math"><span class="katex"><span class="katex-mathml"><math 
 <li>PDF：17 页，6,215,260 字节，SHA-256 <code>58301b5ef5bb5988bb8c…</code>（前 20 位；完整值与 PDF 副本存于 run 目录 assets/）。</li>
 <li>阅读覆盖：正文 §1-§9 全部（含 10 组逐字聊天记录与三角定位源代码逐行核验）与参考文献全部；无附录；覆盖审计表见文首。</li>
 <li>配图：Fig.1（13 步时间线）、Fig.2（架构图）、Fig.7（三角定位图）由本页从论文 PDF 渲染裁剪（600 DPI，4560px 宽，墨投影双阈值粗定界 + 手动精调）；其余图表以文字重述。素材版权注：论文全部游戏视觉素材使用开源 Pixel Perfection 材质包（XSSheep 与 Nova_Wostra，CC BY-SA 4.0），非 Minecraft 原版贴图——本页配图裁自论文 PDF，版权随原论文（© 2026 Google，All rights reserved）。</li>
-<li>数字重算声明：§02（吞吐 102.2/时、周期 140.5s、均值 56.2s、成功率 78%、22.75 行/程序、游戏日 3/时、消息-程序比 1:12.2）、§05（死亡分解 605 闭合、程序数 2783 闭合、消息 8.4/时、死因结构两信号）、§06（并行压缩比 1.83、13 步三段占比）、§07（Enderman 几何 2&lt;2.9）、§08（三角交点误差 43.1m ✓ 独立复算）、§09（despawn 5:00 闭合、34 秒应急链、死线传递设计）、§10（终界效率分解 诊断/执行 1.8 倍、治疗赛跑 10s 抹平、胜利必要条件）、§11（坐标密度 75.5% 及五占比）、§12（helper 引用率 54.5%、三层工具生态）、§13（未防护分支的工程语义）、§14（<span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.187</mn><mi mathvariant="normal">/</mi><mtext>程序、</mtext></mrow><annotation encoding="application/x-tex">0.187/程序、</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.187/</span><span class="mord cjk_fallback">程序、</span></span></span></span></span>19.1/时、$0.86/死、56.25K 输入/调用、缓存经济假设推演）由本页独立完成（共 24 处手算/重算/整理）；缓存折扣率为教学假设值（已标注）。</li>
+<li>数字重算声明：§02（吞吐 102.2/时、周期 140.5s、均值 56.2s、成功率 78%、22.75 行/程序、游戏日 3/时、消息-程序比 1:12.2）、§05（死亡分解 605 闭合、程序数 2783 闭合、消息 8.4/时、死因结构两信号）、§06（并行压缩比 1.83、13 步三段占比）、§07（Enderman 几何 2&lt;2.9）、§08（三角交点误差 43.1m ✓ 独立复算）、§09（despawn 5:00 闭合、34 秒应急链、死线传递设计）、§10（终界效率分解 诊断/执行 1.8 倍、治疗赛跑 10s 抹平、胜利必要条件）、§11（坐标密度 75.5% 及五占比）、§12（helper 引用率 54.5%、三层工具生态）、§13（未防护分支的工程语义）、§14（$0.187/程序、$19.1/时、$0.86/死、56.25K 输入/调用、缓存经济假设推演）由本页独立完成（共 24 处手算/重算/整理）；缓存折扣率为教学假设值（已标注）。</li>
 <li>利益相关：Google DeepMind 用自家 Gemini 4 Argon 完成的自家研究，模型牌价按 Gemini 公开 API 计（无第三方价格核验）；Observer 协议与全量日志是主要的自我治理手段，无第三方复现。单次运行的结论强度已在 §15 如实标注。</li>
 </ul>
 </details>

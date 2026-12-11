@@ -2,18 +2,7 @@
 <!-- paper-reading-mode: deep -->
 <!-- paper-reading-theme: forest -->
 
-# Claude｜开完 PR 之后：把跟进交给 /ship，把重复意见写成规则，再按四步从观察切到强制
-
-一个 PR 开出去，工作并没有结束。CI 挂了，评审回来六条意见，主干合并进来一个冲突。三件事都很小，但每一件都把人从手上的活里拽出来一次。Anthropic 官方博客 2026 年 11 月 24 日的这篇 Playbook 讲的是：把这段跟进交给 Claude Code，让它在作者离开的时候先把能修的修掉，作者回来时 PR 已经更新过一轮。
-
-文章的作者是 Addy Osmani，写给「在 GitHub 上工作、没有管理员权限」的开发者与技术负责人。这个设定决定了全文的写法：不介绍产品架构，只给能照做的命令、该写进哪个文件的规则、以及团队级推广时要向管理员要什么。全文五节，十六分钟读完，没有一张插图。
-
-这篇文章很实用，但几乎没有数据。它给出的数字全是配置阈值：守望七天、每个问题最多推三次、一个模式至少在两个 PR 上重复才考虑成规则、每个 PR 最多报五条 Nit、审批要两席、override 之后一席、切强制后约五分钟重跑一次、观察期一到两周。没有一处报告了测量结果，没有成功率、没有耗时、没有成本、没有缺陷数。所以本页做的事和通常的论文深读不同：不去复算实验，而是把这套规则当成一个可以推演的系统，用文章自己的阈值算出它在什么条件下成立、在哪里会漏。凡是由本页设定的参数，正文都会写明「自设」；凡是文章写了却没有解释的地方，会写成「文章没有说」。
-
-贯穿全文有一条线索。这套做法把一部分判断交给了 agent，也就把一部分信任移到了几个规则文件上：CLAUDE.md、REVIEW.md、两个 SKILL.md，以及 approvals.yml。文章在每一个环节都给这些文件留了例外——`/ship` 不代提交它们，守望的提交绕开它们，本地评审不读 REVIEW.md，被评审的 PR 里的 REVIEW.md 不算数，而任何能合并的人都能改 steward 技能。这些例外单独看都是细节，拼起来就是这套系统的信任边界。本页按这个顺序走：先看三段活怎么分，再看本地三条命令各自交出什么、保留什么，然后看四个规则文件谁读谁不读，最后看团队灰度怎么一步步把权力放出去。
-
-**深读对象**为 Anthropic 官方博客 2026 年 11 月 24 日发布的文章 [A practical guide to shipping with Claude Code](https://claude.dev/blog/the-work-after-you-open-a-pr/)。[点此打开原文 ↗](https://claude.dev/blog/the-work-after-you-open-a-pr/)
-
+<!-- Deep Reading coverage
 | 原文位置 | 内容 | 处理 |
 | --- | --- | --- |
 | 标题、导语 | 开 PR 后的三类碎活；团队里 agent 常做跟进；读者对象与责任 | 01，已讲解 |
@@ -34,6 +23,19 @@
 | THINGS TO TRY THIS WEEK | 责任归属、一周三步 | 16，已讲解 |
 | Related posts | 站点导航 | omission：与论证无关 |
 | 插图 | 页面只有站点 logo，无可提取的位图 | omission：原文无插图，本页不配图 |
+-->
+
+# Claude｜开完 PR 之后：把跟进交给 /ship，把重复意见写成规则，再按四步从观察切到强制
+
+一个 PR 开出去，工作并没有结束。CI 挂了，评审回来六条意见，主干合并进来一个冲突。三件事都很小，但每一件都把人从手上的活里拽出来一次。Anthropic 官方博客 2026 年 11 月 24 日的这篇 Playbook 讲的是：把这段跟进交给 Claude Code，让它在作者离开的时候先把能修的修掉，作者回来时 PR 已经更新过一轮。
+
+文章的作者是 Addy Osmani，写给「在 GitHub 上工作、没有管理员权限」的开发者与技术负责人。这个设定决定了全文的写法：不介绍产品架构，只给能照做的命令、该写进哪个文件的规则、以及团队级推广时要向管理员要什么。全文五节，十六分钟读完，没有一张插图。
+
+这篇文章很实用，但几乎没有数据。它给出的数字全是配置阈值：守望七天、每个问题最多推三次、一个模式至少在两个 PR 上重复才考虑成规则、每个 PR 最多报五条 Nit、审批要两席、override 之后一席、切强制后约五分钟重跑一次、观察期一到两周。没有一处报告了测量结果，没有成功率、没有耗时、没有成本、没有缺陷数。所以本页做的事和通常的论文深读不同：不去复算实验，而是把这套规则当成一个可以推演的系统，用文章自己的阈值算出它在什么条件下成立、在哪里会漏。凡是由本页设定的参数，正文都会写明「自设」；凡是文章写了却没有解释的地方，会写成「文章没有说」。
+
+贯穿全文有一条线索。这套做法把一部分判断交给了 agent，也就把一部分信任移到了几个规则文件上：CLAUDE.md、REVIEW.md、两个 SKILL.md，以及 approvals.yml。文章在每一个环节都给这些文件留了例外——`/ship` 不代提交它们，守望的提交绕开它们，本地评审不读 REVIEW.md，被评审的 PR 里的 REVIEW.md 不算数，而任何能合并的人都能改 steward 技能。这些例外单独看都是细节，拼起来就是这套系统的信任边界。本页按这个顺序走：先看三段活怎么分，再看本地三条命令各自交出什么、保留什么，然后看四个规则文件谁读谁不读，最后看团队灰度怎么一步步把权力放出去。
+
+**深读对象**为 Anthropic 官方博客 2026 年 11 月 24 日发布的文章 [A practical guide to shipping with Claude Code](https://claude.dev/blog/the-work-after-you-open-a-pr/)。[点此打开原文 ↗](https://claude.dev/blog/the-work-after-you-open-a-pr/)
 
 ```paper-map
 {"thesis":"把 PR 之后的跟进交给 agent，代价是把一部分判断移到规则文件上；文章在提交、守望、评审、审批每个环节都为这些文件留了例外，例外拼起来就是这套系统的信任边界。","reader":"适合用 GitHub 协作、写过 CI 与提示词、但还没把 agent 接进 PR 流程的开发者与技术负责人。需要知道 PR、分支保护、批准与 auto-merge 是什么。","goals":["分清找问题、修问题、决定合并三段里哪两段可以交出去","说出 /ship 会提交什么、不提交什么，以及为什么","由文章自己的阈值算出守望、三次推送、两席审批在什么条件下成立","判断 observe 模式跑一两周能得出什么结论、不能得出什么结论"],"outcome":"能照着文章把自己的仓库配起来，并且知道每一步交出去的是什么权力、留在自己手里的是什么。","outcomeSource":"全文五节与四条命令表","items":[{"number":"01","label":"分工","signal":"三段活交出两段","text":"找问题与修问题可以交给 agent，能不能合并是判断，由分支保护与策略文件决定。三个 agent 里两个还是 beta。","source":"THE POST-PR PROCESS"},{"number":"02","label":"本地","signal":"先自己跑一遍","text":"/code-review 有努力档位与三个坑：ultra 在云端单独计费，--fix 的写入不受 /rewind 保护，本地评审不读 REVIEW.md。","source":"Getting started today with /code-review"},{"number":"03","label":"提交","signal":"等于整个工作区","text":"/ship 像 git add -A 一样提交待提交改动，但不碰疑似密钥与四类规则文件；公共仓库一条都不代提交。","source":"Run /ship for your next PR"},{"number":"04","label":"守望","signal":"最长七天","text":"守望在失败检查、冲突、评审意见上工作，PR 合并或关闭即退出；以自己的身份在本机跑，用自己配额。","source":"Letting Claude watch the PR"},{"number":"05","label":"信任","signal":"能合并就能执行","text":"守望会把 base 合进分支再跑测试，所以能往 base 落改动的人就能在机器上执行命令；四道约束挡不住四个绕过向量。","source":"Only run the watch on repos you trust"},{"number":"06","label":"规则","signal":"四个文件十个读取格","text":"CLAUDE.md 四个读者、REVIEW.md 两个、verify 技能一个、steward 技能三个；本地与云端读的不是同一份。","source":"IN YOUR REPO"},{"number":"07","label":"灰度","signal":"先观察再强制","text":"observe 模式只记录本会怎么判；两周十个决策只能把误报率上界压到三成。切强制按四步走。","source":"Monitoring and transitioning to enforcement"},{"number":"08","label":"边界","signal":"零处测量","text":"全部数字都是阈值与条数，没有成功率、耗时、成本或缺陷数；beta 功能的行为会变。","source":"全文"}]}

@@ -6,14 +6,41 @@ const katex = require('katex');
 const { auditHtml, auditCss, createAssets, assertDistinctOutput, assertLocalAnchors, policyMeta, withOfflinePolicy } = require('./lib/offline-assets.cjs');
 const { parseReadingHeader, renderReadingMarkdown, escapeMarkdownText } = require('./lib/reading-markdown.cjs');
 const { estimateReadingMinutes, roundReadingMinutes } = require('./lib/reading-time.cjs');
+const readingSizeWarning = require('./reading-size.cjs');
+
+const usage = `Usage: node scripts/render-reading.cjs <input.md> <output.html> [options]
+
+Render one self-contained offline HTML reading page from a Markdown audit source
+and its local visuals.
+
+Options:
+  --gallery          Include the public gallery links in the topbar and footer.
+  --no-size-warning  Suppress the >5 MiB single-file size advisory.
+  --help             Show this help.
+`;
 
 async function main() {
 // Dynamic import supports Marked's ESM distribution on every supported Node 20.
 const { Marked } = await import('marked');
 
-const [sourceArg, outputArg] = process.argv.slice(2);
-if (!sourceArg || !outputArg) {
-  console.error('Usage: node scripts/render-reading.cjs input.md output.html');
+const rawArgs = process.argv.slice(2);
+if (rawArgs.includes('--help')) {
+  if (rawArgs.length !== 1) { console.error('Use --help on its own.'); process.exit(2); }
+  process.stdout.write(usage);
+  return;
+}
+let includeGallery = false;
+let suppressSizeWarning = false;
+const positional = [];
+for (const arg of rawArgs) {
+  if (arg === '--gallery') includeGallery = true;
+  else if (arg === '--no-size-warning') suppressSizeWarning = true;
+  else if (arg.startsWith('--')) { console.error(`Unknown option: ${arg}. Run with --help.`); process.exit(2); }
+  else positional.push(arg);
+}
+const [sourceArg, outputArg] = positional;
+if (!sourceArg || !outputArg || positional.length > 2) {
+  console.error('Usage: node scripts/render-reading.cjs <input.md> <output.html> [--gallery] [--no-size-warning]');
   process.exit(2);
 }
 const sourcePath = path.resolve(sourceArg);
@@ -30,8 +57,8 @@ const labels = {
     start: '起点', end: '终点', change: '变化', points: '个百分点', chartData: '查看图表数据', item: '项目',
     openDiagram: '展开辅助交互图：', explore: '可选交互', diagramNote: '按图中提示调整控件；本页的机制解释、算例与实验证据不依赖交互。',
     wholeMap: '论文全局图', description: '从全局路径到机制与实验的一体化论文深读。', titleSuffix: '深读图谱',
-    skip: '跳到正文', topbar: '图解阅读 · 机制与证据', showSources: '显示资料标注', startReading: '开始阅读', inspectFigure: '↔ 横向滚动查看图内细节',
-    defaultThesis: '从全局路径到关键机制与实验证据。', enter: '进入论文图谱', nav: '本文目录', route: '阅读路径',
+    skip: '跳到正文', topbar: '图解阅读 · 机制与证据', showSources: '显示资料标注', darkMode: '深色模式', startReading: '开始阅读', inspectFigure: '↔ 横向滚动查看图内细节',
+    defaultThesis: '从全局路径到关键机制与实验证据。', enter: '进入论文图谱', nav: '本文目录', route: '阅读路径', tocToggle: n => `展开目录（${n} 章）`,
     footer: '单文件阅读版', back: '返回顶部', pathKicker: '方法路径', contrastKicker: '机制对照', experimentKicker: '实验图谱', heroKicker: '论文深读图谱 · 中文',
     checkKicker: '理解自测', checkAnswer: '展开参考答案', reader: '适合谁读', goals: '读完可以尝试', readingTime: n => `约 ${n} 分钟`,
   },
@@ -42,8 +69,8 @@ const labels = {
     start: 'Start', end: 'End', change: 'Change', points: 'percentage points', chartData: 'View chart data', item: 'Item',
     openDiagram: 'Explore interactive diagram: ', explore: 'Optional interaction', diagramNote: 'Follow the controls in the view. The mechanism, worked example, and evidence remain readable without interaction.',
     wholeMap: 'Whole-paper map', description: 'A visual deep read from the global path to mechanisms and experiments.', titleSuffix: 'Deep reading atlas',
-    skip: 'Skip to content', topbar: 'An illustrated, standalone reading', showSources: 'Show source locations', startReading: 'Start reading', inspectFigure: '↔ Scroll sideways to read the figure',
-    defaultThesis: 'From the global path to mechanisms and experimental evidence.', enter: 'Enter the reading atlas', nav: 'Contents', route: 'Reading path',
+    skip: 'Skip to content', topbar: 'An illustrated, standalone reading', showSources: 'Show source locations', darkMode: 'Dark mode', startReading: 'Start reading', inspectFigure: '↔ Scroll sideways to read the figure',
+    defaultThesis: 'From the global path to mechanisms and experimental evidence.', enter: 'Enter the reading atlas', nav: 'Contents', route: 'Reading path', tocToggle: n => `All chapters (${n})`,
     footer: 'Single-file reading page', back: 'Back to top', pathKicker: 'METHOD PATH', contrastKicker: 'MECHANISM COMPARISON', experimentKicker: 'EXPERIMENT ATLAS', heroKicker: 'DEEP READING ATLAS · ENGLISH',
     checkKicker: 'CHECK YOUR UNDERSTANDING', checkAnswer: 'Reveal a grounded answer', reader: 'Who this is for', goals: 'After reading, try to', readingTime: n => `${n} min read`,
   },
@@ -57,17 +84,20 @@ if (mode === 'brief') Object.assign(t, lang === 'zh-CN' ? {
   titleSuffix: 'Brief reading atlas', topbar: 'An illustrated, standalone reading', heroKicker: 'BRIEF READING ATLAS · ENGLISH',
 });
 const css = fs.readFileSync(path.resolve(__dirname, '../assets/reading.css'), 'utf8');
-const katexCssFile = require.resolve('katex/dist/katex.min.css');
-let katexCss = fs.readFileSync(katexCssFile, 'utf8');
-let embeddedFonts = 0;
-katexCss = katexCss.replace(/src:url\(fonts\/([^)]*\.woff2)\) format\("woff2"\),url\(fonts\/[^)]*\.woff\) format\("woff"\),url\(fonts\/[^)]*\.ttf\) format\("truetype"\)/g, (_, file) => {
-  embeddedFonts++;
-  const font = fs.readFileSync(path.resolve(path.dirname(katexCssFile), 'fonts', file));
-  return `src:url(data:font/woff2;base64,${font.toString('base64')}) format("woff2")`;
-});
-if (!embeddedFonts || /url\(fonts\//.test(katexCss)) throw new Error('KaTeX fonts were not fully embedded');
-auditCss(katexCss, 'KaTeX stylesheet');
 auditCss(css, 'reading stylesheet');
+function loadKatexCss() {
+  const katexCssFile = require.resolve('katex/dist/katex.min.css');
+  let katexCss = fs.readFileSync(katexCssFile, 'utf8');
+  let embeddedFonts = 0;
+  katexCss = katexCss.replace(/src:url\(fonts\/([^)]*\.woff2)\) format\("woff2"\),url\(fonts\/[^)]*\.woff\) format\("woff"\),url\(fonts\/[^)]*\.ttf\) format\("truetype"\)/g, (_, file) => {
+    embeddedFonts++;
+    const font = fs.readFileSync(path.resolve(path.dirname(katexCssFile), 'fonts', file));
+    return `src:url(data:font/woff2;base64,${font.toString('base64')}) format("woff2")`;
+  });
+  if (!embeddedFonts || /url\(fonts\//.test(katexCss)) throw new Error('KaTeX fonts were not fully embedded');
+  auditCss(katexCss, 'KaTeX stylesheet');
+  return katexCss;
+}
 const esc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sourceBadge = source => {
@@ -146,8 +176,9 @@ function renderChart(data) {
     if (values.some(v => v < 0)) throw new Error(`Invalid segment value for ${data.rows.find((r, i) => values[i] < 0).label}`);
     const sum = values.reduce((n, v) => n + v, 0);
     if (Math.abs(sum - 100) > 0.2) throw new Error(`Segments do not total 100: ${sum}`);
-    const bar = `<div class="segments" role="img" aria-label="${esc(data.rows.map(r => `${r.label} ${r.value}${data.unit || ''}`).join(lang === 'zh-CN' ? '；' : '; '))}">${data.rows.map((r, i) => `<span class="segment s${i}" style="width:${Number(r.value)}%"></span>`).join('')}</div>`;
-    const legend = `<div class="segment-legend">${data.rows.map((r, i) => `<div><span class="swatch s${i}"></span><span>${esc(r.label)}</span><strong>${esc(r.value)}${esc(data.unit || '')}</strong></div>`).join('')}</div>`;
+    const rowUnit = r => r.unit ?? data.unit ?? '';
+    const bar = `<div class="segments" role="img" aria-label="${esc(data.rows.map(r => `${r.label} ${r.value}${rowUnit(r)}`).join(lang === 'zh-CN' ? '；' : '; '))}">${data.rows.map((r, i) => `<span class="segment s${i % 8}" style="width:${Number(r.value)}%"></span>`).join('')}</div>`;
+    const legend = `<div class="segment-legend">${data.rows.map((r, i) => `<div><span class="swatch s${i % 8}"></span><span>${esc(r.label)}</span><strong>${esc(r.value)}${esc(rowUnit(r))}</strong></div>`).join('')}</div>`;
     return `<figure class="data-figure">${header}${bar}${legend}${note}</figure>`;
   }
   if (data.type === 'paired') {
@@ -189,7 +220,8 @@ function renderChart(data) {
       const aria = lang === 'zh-CN' ? `${r.label}：${prefix}${r.value}${unit}` : `${r.label}: ${prefix}${r.value}${unit}`;
       return `<div class="bar-row"><div class="bar-label">${esc(r.label)}</div><div class="bar-track" role="img" aria-label="${esc(aria)}"><span class="bar-fill" style="width:${width}%"></span></div><div class="bar-values"><strong>${prefix}${esc(r.value)}${esc(unit)}</strong></div></div>`;
     }).join('');
-    const tableHead = lang === 'zh-CN' ? `<th>项目</th><th>数值${esc(unit)}</th>` : `<th>${t.item}</th><th>Value${esc(unit)}</th>`;
+    const unitHead = unit ? (lang === 'zh-CN' ? `（${esc(unit)}）` : ` (${esc(unit)})`) : '';
+    const tableHead = lang === 'zh-CN' ? `<th>项目</th><th>数值${unitHead}</th>` : `<th>${t.item}</th><th>Value${unitHead}</th>`;
     const table = `<details class="chart-table"><summary>${t.chartData}</summary><table><thead><tr>${tableHead}</tr></thead><tbody>${rows.map(r => `<tr><th>${esc(r.label)}</th><td>${r.approx ? '≈' : ''}${esc(r.value)}</td></tr>`).join('')}</tbody></table></details>`;
     return `<figure class="data-figure">${header}<div class="bars-chart">${bars}<div class="bar-axis" aria-hidden="true"><span>0</span><span>${esc(domain)}${esc(unit)}</span></div></div>${table}${note}</figure>`;
   }
@@ -221,16 +253,28 @@ const nav = sections.map(s => `<a href="#${s.id}">${escapeMarkdownText(s.heading
 const GALLERY_URL = `https://xiaofengshi.github.io/paper-reading-skill/${lang === 'zh-CN' ? 'readings-zh.html' : 'readings.html'}`;
 const galleryLabel = lang === 'zh-CN' ? '阅读目录' : 'Gallery';
 const galleryAllLabel = lang === 'zh-CN' ? '全部阅读' : 'All readings';
+const galleryTopbarLink = includeGallery ? `<a class="gallery-link" href="${GALLERY_URL}">${galleryLabel} <span aria-hidden="true">↗</span></a>` : '';
+const galleryFooterLink = includeGallery ? ` · <a href="${GALLERY_URL}">${galleryAllLabel}</a>` : '';
+const katexCss = body.includes('class="katex"') ? `${loadKatexCss()}\n` : '';
 const heroVisual = heroMap ? `<div class="hero-map"><p class="hero-map-title">${t.wholeMap} <span>01 — ${String(heroMap.items.length).padStart(2, '0')}</span></p><ol>${heroMap.items.map(x => `<li><span class="hero-map-index">${esc(x.number)}</span><div><div class="hero-map-heading"><strong>${esc(x.label)}</strong>${x.signal ? `<b>${esc(x.signal)}</b>` : ''}</div><p>${esc(x.text)}</p>${sourceBadge(x.source)}</div></li>`).join('')}</ol>${heroMap.outcome ? `<div class="hero-map-outcome"><span aria-hidden="true">↳</span><div><strong>${esc(heroMap.outcome)}</strong>${heroMap.outcomeSource ? sourceBadge(heroMap.outcomeSource) : ''}</div></div>` : ''}</div>` : '';
 const readerGuide = `${heroMap?.reader ? `<p class="hero-reader"><strong>${t.reader}</strong> · ${esc(heroMap.reader)}</p>` : ''}${heroMap?.goals ? `<div class="hero-goals"><p>${t.goals}</p><ul>${heroMap.goals.map(goal => `<li>${esc(goal)}</li>`).join('')}</ul></div>` : ''}`;
 // The estimate covers the prose a reader sees, plus a fixed allowance per visual, formula and table.
 const minutes = declaredMinutes ?? roundReadingMinutes(estimateReadingMinutes([title, heroMap?.thesis || t.defaultThesis, readerGuide, heroVisual, body], { visuals: visualCount, tables: (body.match(/<table\b/g) || []).length, inlineMath: (body.match(/<span class="inline-math">/g) || []).length }));
+const tocToggle = sections.length > 0 ? `<input class="toc-toggle" id="toc-open" type="checkbox"><div class="toc-head"><div class="toc-title">${t.route}</div><label class="toc-toggle-label" for="toc-open">${t.tocToggle(sections.length)}</label></div><div class="toc-links">${nav}</div>` : `<div class="toc-title">${t.route}</div>`;
 const output = `<!doctype html>
-<html lang="${lang}"><head><meta charset="utf-8">${policyMeta}<meta name="paper-reading-mode" content="${mode}"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeMarkdownText(title, esc)}${lang === 'zh-CN' ? '：' : ': '}${t.description}"><title>${escapeMarkdownText(title, esc)} · ${t.titleSuffix}</title><style>${katexCss}\n${css}</style></head>
-<body data-theme="${theme}"><a class="skip-link" href="#content">${t.skip}</a><input class="source-toggle" id="show-sources" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>${t.topbar}</span><label class="source-toggle-label" for="show-sources">${t.showSources}</label><a class="gallery-link" href="${GALLERY_URL}">${galleryLabel} <span aria-hidden="true">↗</span></a><a href="#content">${t.startReading} ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">${t.heroKicker}</p><p class="eyebrow-time">${t.readingTime(minutes)}</p></div><h1>${escapeMarkdownText(title, esc)}</h1><p class="hero-sub">${esc(heroMap?.thesis || t.defaultThesis)}</p>${readerGuide}<a class="hero-link" href="#${sections[0]?.id ?? 'content'}">${t.enter} <span aria-hidden="true">↘</span></a></div>${heroVisual}</div></div><div class="reading-shell"><nav class="toc" aria-label="${t.nav}"><div class="toc-title">${t.route}</div>${nav}</nav><main id="content" class="article"><div class="article-inner">${body}</div></main></div><footer class="page-footer"><span><a href="https://github.com/xiaofengShi/paper-reading-skill">Paper Reading Skill</a> · <a href="${GALLERY_URL}">${galleryAllLabel}</a> · ${t.footer}</span><a href="#top">${t.back} ↑</a></footer></body></html>`;
+<html lang="${lang}"><head><meta charset="utf-8">${policyMeta}<meta name="paper-reading-mode" content="${mode}"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeMarkdownText(title, esc)}${lang === 'zh-CN' ? '：' : ': '}${t.description}"><title>${escapeMarkdownText(title, esc)} · ${t.titleSuffix}</title><style>${katexCss}${css}</style></head>
+<body data-theme="${theme}"><a class="skip-link" href="#content">${t.skip}</a><input class="source-toggle" id="show-sources" type="checkbox"><input class="theme-toggle" id="dark-mode" type="checkbox"><header class="topbar"><a class="brand" href="#top">PAPER / READING</a><span>${t.topbar}</span><label class="source-toggle-label" for="show-sources">${t.showSources}</label><label class="theme-toggle-label" for="dark-mode">${t.darkMode}</label>${galleryTopbarLink}<a href="#content">${t.startReading} ↘</a></header><div id="top" class="hero"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><p class="eyebrow">${t.heroKicker}</p><p class="eyebrow-time">${t.readingTime(minutes)}</p></div><h1>${escapeMarkdownText(title, esc)}</h1><p class="hero-sub">${esc(heroMap?.thesis || t.defaultThesis)}</p>${readerGuide}<a class="hero-link" href="#${sections[0]?.id ?? 'content'}">${t.enter} <span aria-hidden="true">↘</span></a></div>${heroVisual}</div></div><div class="reading-shell"><nav class="toc" aria-label="${t.nav}">${tocToggle}</nav><main id="content" class="article"><div class="article-inner">${body}</div></main></div><footer class="page-footer"><span><a href="https://github.com/xiaofengShi/paper-reading-skill">Paper Reading Skill</a>${galleryFooterLink} · ${t.footer}</span><a href="#top">${t.back} ↑</a></footer></body></html>`;
 const cleanOutput = output.replace(/[ \t]+$/gm, '');
 assertLocalAnchors(cleanOutput);
+fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, cleanOutput);
+if (/\bUNFINISHED DRAFT\b|未完成草稿/.test(source)) {
+  console.warn(`Note: ${sourcePath} is marked as an unfinished draft.`);
+}
+if (!suppressSizeWarning) {
+  const warning = readingSizeWarning(outputPath, cleanOutput);
+  if (warning) console.warn(warning);
+}
 console.log(`Built ${outputPath} (${Buffer.byteLength(cleanOutput)} bytes, ${sections.length} sections, ${visualCount} visuals, ~${minutes} min)`);
 }
 
