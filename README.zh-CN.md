@@ -30,7 +30,7 @@ Agent 完成阅读后，预期得到 `paper-readings/lora/reading.html` 及 Mark
 | 模式 | 交付内容 | 怎么提出请求 | 样例 |
 |---|---|---|---|
 | **Brief Reading 导读**（默认） | 聚焦问题、主路径、关键机制与公式、决定性证据及限制 | “读这篇论文”或“用 Brief Reading” | [LoRA · 中文](https://xiaofengshi.github.io/paper-reading-skill/lora-deep-read.html) |
-| **Deep Reading 深读** | 逐步重建正文与重要附录的技术内容，展开关键推导与算例，逐组解读主实验和消融 | “用 Deep Reading”或“深入阅读这篇论文” | [Rollback · 中文](https://xiaofengshi.github.io/paper-reading-skill/rollback-deep-read.html) |
+| **Deep Reading 深读** | 逐步重建正文与重要附录的技术内容，展开关键推导与算例，逐组解读主实验和消融 | “用 Deep Reading”或“深入阅读这篇论文” | [Rollback · 中文](https://xiaofengshi.github.io/paper-reading-skill/rollback-deep-read.html) · [DPO · English](https://xiaofengshi.github.io/paper-reading-skill/dpo-deep-read.html) |
 
 两种模式都交付离线 HTML 和 Markdown 审计源，并在页面显示模式。Deep 的篇幅随论文复杂度增长，必须满足核心内容覆盖与可重建的解释要求；字数本身不能证明深度。详见[模式对照](references/reading-modes.md)与[Deep Reading 协议](references/deep-reading.md)。
 
@@ -45,7 +45,7 @@ Agent 完成阅读后，预期得到 `paper-readings/lora/reading.html` 及 Mark
 
 ## 阅读完整样例
 
-目录同时提供 **Brief Reading 导读**与 **Deep Reading 深读**，每篇标明模式和语言。Brief 可从 [LoRA](docs/lora-deep-read.html) 或 [ResNet](docs/resnet-deep-read.html) 开始。[Rollback](docs/rollback-deep-read.html) 是 Deep 样例，16 个连贯章节展开搜索、公式、训练系统、实验及附录 A–G。阅读文档将图和证据放在相关解释旁，按需加入理解题。
+目录同时提供 **Brief Reading 导读**与 **Deep Reading 深读**，每篇标明模式和语言。Brief 可从 [LoRA](docs/lora-deep-read.html) 或 [ResNet](docs/resnet-deep-read.html) 开始。Deep 可参考中文样例 [Rollback](docs/rollback-deep-read.html)（16 章重建回退搜索、真机实验与附录 A–G）或英文样例 [DPO](docs/dpo-deep-read.html)（11 章重建闭式重参数化、等价类证明、梯度机制、全套实验与附录 A–D）。阅读文档将图和证据放在相关解释旁，按需加入理解题。
 
 两种深度都默认面向具备相关领域基础、尚未读过这篇论文的科研工作者。按读者背景补必要的知识桥梁；面向初学者时再展开基础教学。算例、图示与 `paper-lab` 交互实验按解释需要选择，不强制固定顺序。交付前同时检查必要解释缺口与冗余背景；教程须通读全文并走一遍推荐路线。详见[读者校准规则](references/learner-experience.md)。
 
@@ -55,11 +55,11 @@ Agent 完成阅读后，预期得到 `paper-readings/lora/reading.html` 及 Mark
 - **Attention Is All You Need** · English · Brief Reading · `Architecture` — 沿编码器与解码器追踪 token，算清注意力公式，再读翻译实验、消融和句法分析。 依据 [arXiv:1706.03762v7](https://arxiv.org/abs/1706.03762v7)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/attention-is-all-you-need-deep-read.html)
 - **MiMo-V2.6** · 中文 · Brief Reading · `Post-training` `RL` — 从训练主线读到 RL 目标、GRS/GAR、运行系统、MOPD2 与实验。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/mimo-v2.6-deep-read.html)
 - **LoRA** · 中文 · Brief Reading · `Post-training` — 改变输入，跟算低秩修正，再核对合并权重的输出。从初始化梯度读到二维子空间例子，完整实验与协议按需展开。附四道自测，包含换预算的迁移题。 依据 [arXiv:2106.09685v2](https://arxiv.org/abs/2106.09685v2)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/lora-deep-read.html)
+- **Direct Preference Optimization (DPO)** · English · Deep Reading · `Post-training` `RL` — 11 章英文深读 DPO：从吉布斯不等式推导 KL 约束最优策略与配分函数 Z(x) 在 Bradley-Terry / Plackett-Luce 中的抵消，手算梯度权重并指出附录 A.4 符号笔误，逐步重建定理 1 与命题 1 唯一性证明，并连同缺失基线与裁判提示词敏感边界拆解 IMDb、6B TL;DR、2.8B Anthropic-HH、OOD 迁移与 24 人验证实验。 依据 [arXiv:2305.18290v3](https://arxiv.org/abs/2305.18290v3)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/dpo-deep-read.html)
 - **Claude｜为什么 agent 的输出该用 HTML：100 行上限、8 类信息与一条导出闭环** · 中文 · Deep Reading · ZCode · `Agent` `Claude` — Claude Code 团队为什么让 agent 写 HTML 而不是 Markdown：一个文件能装八类信息（版式、图表、交互、状态），超过人们读Markdown 时的一百行上限仍然可读，还能形成「表单导出→回填提示词」的闭环。本页跟着这条论证走，复算原文给出的少数几个数（100 行可读上限、240 行的产物、八类信息、1M token 窗口），其余定量内容一律标明是本页构造。 来源：[原文](https://claude.dev/blog/using-claude-code-the-unreasonable-effectiveness-of-html/)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/claude-html-not-markdown-deep-read.html)
 - **Claude｜像智能体那样看：Claude Code 怎么加工具，又怎么把旧工具换掉** · 中文 · Deep Reading · ZCode · `Agent` `Claude` — Claude Code 团队怎么设计工具：先问「模型实际看得见什么」。做法是渐进披露的工具集而不是一张大清单、能扛住上下文改写的任务列表，以及把搜索工具改了三次才找到模型用得动的形态。本页跟着每个设计决定与它的失败模式走，只在原文有数的地方给数（约 20 个工具、每 5 轮提醒、三次尝试），其余一律标明是本页对机制的建模。 来源：[原文](https://claude.dev/blog/seeing-like-an-agent/)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/claude-tool-design-deep-read.html)
-- **Claude｜别再写「仔细思考」：Opus 5.5 长任务手册里的完成线、停靠规则与验收顺序** · 中文 · Deep Reading · ZCode · `Agent` `Claude` — 这是一份与「想得更久、跑得更远」的模型协作的手册：使用者的角色从逐步发指令变成定义完成线、预设停靠点、验收结果。本页把具体做法逐条拆开——删掉「仔细思考」、说目标加约束、把任务清单落盘、用子代理分派、先读「需要你什么」再读总结——并把结构性的部分写成轻量形式化。原文没有任何基准数据，本页如实说明，参数逐处标明自设。 来源：[原文](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/)。[打开阅读文档 →](https://xiaofengshi.github.io/paper-reading-skill/claude-opus55-playbook-deep-read.html)
 
-目前已发布 **72** 篇阅读文档——[浏览完整画廊 →](https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html)
+目前已发布 **73** 篇阅读文档——[浏览完整画廊 →](https://xiaofengshi.github.io/paper-reading-skill/readings-zh.html)
 <!-- readings-index:end -->
 
 重构记录涵盖的 LoRA、ResNet 等本轮 11 篇样例已于 2026-10-27 按更新后的 Skill 重构。[重构与验证记录](docs/examples-rebuild-20261027.html)列出来源版本、教学算例、修正的主张和验证边界。
@@ -134,7 +134,7 @@ node .agents/skills/paper-reading/scripts/init-reading.cjs \
 
 ### 本地构建轻量包
 
-需要当前两种模式的轻量包时，从仓库最新 checkout 构建。[v0.2.0 release 归档](https://github.com/xiaofengShi/paper-reading-skill/releases/tag/v0.2.0)采用区分 Brief/Deep 之前的阅读规则。当前运行包的构建命令：
+可从 [v0.3.0 release](https://github.com/xiaofengShi/paper-reading-skill/releases/tag/v0.3.0) 直接下载带 `SHA256SUMS` 校验的 `paper-reading.tar.gz`，或从仓库最新 checkout 构建不含公开画廊和官网的轻量运行包：
 
 ```bash
 npm ci

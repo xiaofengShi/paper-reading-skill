@@ -35,7 +35,7 @@
       <figure class="hero-visual"><div class="preview-toolbar"><span>Brief Reading</span><span>MiMo-V2.6 · 中文</span></div><p><img src="assets/atlas-preview.svg" alt="MiMo-V2.6 Brief Reading preview connecting the training map, RL mechanism, and experiment evidence."></p>
 <figcaption>One connected view of the question, mechanism, and evidence.</figcaption></figure>
     </section>
-    <dl class="site-facts" aria-label="At a glance"><div><dt>72</dt><dd>Published readings</dd></div><div><dt>Brief / Deep</dt><dd>Choose your reading depth</dd></div><div><dt>HTML + Markdown</dt><dd>Read offline, check the sources</dd></div></dl>
+    <dl class="site-facts" aria-label="At a glance"><div><dt>73</dt><dd>Published readings</dd></div><div><dt>Brief / Deep</dt><dd>Choose your reading depth</dd></div><div><dt>HTML + Markdown</dt><dd>Read offline, check the sources</dd></div></dl>
     <div class="content-wrap"><section class="content-section start" id="start">
 <h2>Start with one paper</h2>
 <p><strong>Already use Codex?</strong> Run these in your project (Node.js 20+):</p>
@@ -70,7 +70,7 @@ in paper-readings/lora/. Check the full paper before writing.
 <td><strong>Deep Reading</strong></td>
 <td>Step-by-step technical reconstruction across substantive sections and relevant appendices, with key derivations, worked examples, and each major experiment and ablation</td>
 <td>“Use Deep Reading” or “Read this paper deeply”</td>
-<td><a href="rollback-deep-read.html">Rollback · 中文</a></td>
+<td><a href="dpo-deep-read.html">DPO · English</a> · <a href="rollback-deep-read.html">Rollback · 中文</a></td>
 </tr>
 </tbody></table></div>
 <p>Both deliver one offline HTML and its Markdown audit source, with a visible mode label. Deep grows with the paper&#39;s complexity and requires complete core coverage and reconstructable explanations; word count alone cannot qualify it. See the <a href="https://github.com/xiaofengShi/paper-reading-skill/blob/main/references/reading-modes.md">mode comparison</a> and <a href="https://github.com/xiaofengShi/paper-reading-skill/blob/main/references/deep-reading.md">Deep Reading protocol</a>.</p>
@@ -154,7 +154,7 @@ git clone --depth 1 https://github.com/xiaofengShi/paper-reading-skill.git &quot
 </code></pre><span class="copy-status" role="status"></span></div>
 <p>This creates <code>reading.md</code>, <code>brief.md</code>, and an <code>assets/</code> directory. Use <code>--mode deep</code> to prepare a Deep Reading task. <code>brief.md</code> is the task brief in either mode. The Markdown is visibly marked <strong>unfinished</strong>. The command does not fetch the paper, author an explanation, or generate HTML; the agent must complete and check the draft before rendering. An existing destination is refused. Use <code>--lang zh-CN</code> for a Chinese draft, or run <code>npm run init:reading -- --help</code> inside the installed skill for all options.</p>
 <h3>Build a lightweight local package</h3>
-<p>Build the current two-mode runtime from a repository checkout to install without the public gallery and website. The <a href="https://github.com/xiaofengShi/paper-reading-skill/releases/tag/v0.2.0">v0.2.0 release archive</a> predates the Brief/Deep distinction. For the current package:</p>
+<p>Download <code>paper-reading.tar.gz</code> (verified by <code>SHA256SUMS</code>) from the <a href="https://github.com/xiaofengShi/paper-reading-skill/releases/tag/v0.3.0">v0.3.0 release</a>, or build the current two-mode runtime from a repository checkout to install without the public gallery and website:</p>
 <div class="copy-block"><button type="button" class="inline-flex items-center justify-center gap-0.5 whitespace-nowrap overflow-hidden font-sans select-none cursor-pointer button-press-motion outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-focus-ring disabled:cursor-not-allowed aria-disabled:cursor-not-allowed h-9 rounded-2lg p-2 text-body-medium bg-background-primary-default text-text-primary border border-border-button-default shadow-xs hover:bg-background-primary-hover hover:border-border-button-hover active:bg-background-primary-active active:border-border-button-active disabled:bg-background-primary-disabled disabled:border-border-button-default disabled:text-text-tertiary disabled:shadow-none aria-disabled:bg-background-primary-disabled aria-disabled:border-border-button-default aria-disabled:text-text-tertiary aria-disabled:shadow-none copy-code" hidden=""><span class="inline-flex items-center justify-center px-1 shrink-0">Copy</span></button><pre><code class="language-bash">npm ci
 npm run pack:skill
 </code></pre><span class="copy-status" role="status"></span></div>

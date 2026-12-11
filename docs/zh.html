@@ -35,7 +35,7 @@
       <figure class="hero-visual"><div class="preview-toolbar"><span>导读</span><span>MiMo-V2.6 · 中文</span></div><p><img src="assets/atlas-preview.svg" alt="MiMo-V2.6 导读预览，串起训练主线、RL 机制和实验证据。"></p>
 <figcaption>把研究问题、方法机制与实验证据连接起来。</figcaption></figure>
     </section>
-    <dl class="site-facts" aria-label="项目概览"><div><dt>72</dt><dd>篇已发布阅读文档</dd></div><div><dt>Brief / Deep</dt><dd>按需选择阅读深度</dd></div><div><dt>HTML + Markdown</dt><dd>离线阅读，保留可核查的来源</dd></div></dl>
+    <dl class="site-facts" aria-label="项目概览"><div><dt>73</dt><dd>篇已发布阅读文档</dd></div><div><dt>Brief / Deep</dt><dd>按需选择阅读深度</dd></div><div><dt>HTML + Markdown</dt><dd>离线阅读，保留可核查的来源</dd></div></dl>
     <div class="content-wrap"><section class="content-section start" id="start">
 <h2>从一篇论文开始</h2>
 <p><strong>已经使用 Codex？</strong> 在你的项目目录运行（需要 Node.js 20+）：</p>
@@ -69,7 +69,7 @@
 <td><strong>Deep Reading 深读</strong></td>
 <td>逐步重建正文与重要附录的技术内容，展开关键推导与算例，逐组解读主实验和消融</td>
 <td>“用 Deep Reading”或“深入阅读这篇论文”</td>
-<td><a href="rollback-deep-read.html">Rollback · 中文</a></td>
+<td><a href="rollback-deep-read.html">Rollback · 中文</a> · <a href="dpo-deep-read.html">DPO · English</a></td>
 </tr>
 </tbody></table></div>
 <p>两种模式都交付离线 HTML 和 Markdown 审计源，并在页面显示模式。Deep 的篇幅随论文复杂度增长，必须满足核心内容覆盖与可重建的解释要求；字数本身不能证明深度。详见<a href="https://github.com/xiaofengShi/paper-reading-skill/blob/main/references/reading-modes.md">模式对照</a>与<a href="https://github.com/xiaofengShi/paper-reading-skill/blob/main/references/deep-reading.md">Deep Reading 协议</a>。</p>
@@ -152,7 +152,7 @@ git clone --depth 1 https://github.com/xiaofengShi/paper-reading-skill.git &quot
 </code></pre><span class="copy-status" role="status"></span></div>
 <p>它创建 <code>reading.md</code>、<code>brief.md</code> 和 <code>assets/</code> 目录。使用 <code>--mode deep</code> 准备深读任务；两种模式中的 <code>brief.md</code> 都是给 Agent 的任务说明。Markdown 会明确标为<strong>未完成草稿</strong>；命令不获取论文、不撰写解读，也不生成 HTML。Agent 需要完成草稿并核对来源后再渲染。已有目标目录会被拒绝，避免覆盖文件。英文草稿使用 <code>--lang en</code>；在安装目录运行 <code>npm run init:reading -- --help</code> 查看全部参数。</p>
 <h3>本地构建轻量包</h3>
-<p>需要当前两种模式的轻量包时，从仓库最新 checkout 构建。<a href="https://github.com/xiaofengShi/paper-reading-skill/releases/tag/v0.2.0">v0.2.0 release 归档</a>采用区分 Brief/Deep 之前的阅读规则。当前运行包的构建命令：</p>
+<p>可从 <a href="https://github.com/xiaofengShi/paper-reading-skill/releases/tag/v0.3.0">v0.3.0 release</a> 直接下载带 <code>SHA256SUMS</code> 校验的 <code>paper-reading.tar.gz</code>，或从仓库最新 checkout 构建不含公开画廊和官网的轻量运行包：</p>
 <div class="copy-block"><button type="button" class="inline-flex items-center justify-center gap-0.5 whitespace-nowrap overflow-hidden font-sans select-none cursor-pointer button-press-motion outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-border-focus-ring disabled:cursor-not-allowed aria-disabled:cursor-not-allowed h-9 rounded-2lg p-2 text-body-medium bg-background-primary-default text-text-primary border border-border-button-default shadow-xs hover:bg-background-primary-hover hover:border-border-button-hover active:bg-background-primary-active active:border-border-button-active disabled:bg-background-primary-disabled disabled:border-border-button-default disabled:text-text-tertiary disabled:shadow-none aria-disabled:bg-background-primary-disabled aria-disabled:border-border-button-default aria-disabled:text-text-tertiary aria-disabled:shadow-none copy-code" hidden=""><span class="inline-flex items-center justify-center px-1 shrink-0">复制</span></button><pre><code class="language-bash">npm ci
 npm run pack:skill
 </code></pre><span class="copy-status" role="status"></span></div>

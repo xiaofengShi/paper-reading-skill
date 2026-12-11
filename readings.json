@@ -1152,6 +1152,22 @@
    ],
    "summaryEn": "Why the Claude Code team has agents write HTML instead of Markdown: one file can carry eight kinds of information (layout, charts, interaction, state), it stays readable past the hundred-line limit people hit with Markdown, and it can close an export loop where a form feeds structure back into the next prompt. The page follows the argument, rebuilds the few numbers the article gives (a 100-line readability ceiling, a 240-line artifact, eight categories, a 1M-token window), and marks every other quantity as its own construction.",
    "summaryZh": "Claude Code 团队为什么让 agent 写 HTML 而不是 Markdown：一个文件能装八类信息（版式、图表、交互、状态），超过人们读Markdown 时的一百行上限仍然可读，还能形成「表单导出→回填提示词」的闭环。本页跟着这条论证走，复算原文给出的少数几个数（100 行可读上限、240 行的产物、八类信息、1M token 窗口），其余定量内容一律标明是本页构造。"
+  },
+  {
+   "slug": "dpo",
+   "title": "Direct Preference Optimization (DPO)",
+   "lang": "en",
+   "mode": "deep",
+   "tool": null,
+   "arxiv": "2305.18290v3",
+   "date": "2026-12-11",
+   "pinned": true,
+   "tags": [
+    "Post-training",
+    "RL"
+   ],
+   "summaryEn": "An 11-chapter English Deep Reading of DPO: derive the KL-optimal Gibbs policy and partition-function cancellation in Bradley-Terry and Plackett-Luce, compute a worked gradient trace (and flag the Appendix A.4 sign-flip typo), trace Theorem 1 and Proposition 1 uniqueness, and evaluate IMDb, 6B TL;DR, 2.8B Anthropic-HH, OOD transfer, and the 24-rater human study alongside their missing-comparator and prompt-sensitivity limits.",
+   "summaryZh": "11 章英文深读 DPO：从吉布斯不等式推导 KL 约束最优策略与配分函数 Z(x) 在 Bradley-Terry / Plackett-Luce 中的抵消，手算梯度权重并指出附录 A.4 符号笔误，逐步重建定理 1 与命题 1 唯一性证明，并连同缺失基线与裁判提示词敏感边界拆解 IMDb、6B TL;DR、2.8B Anthropic-HH、OOD 迁移与 24 人验证实验。"
   }
  ]
 }

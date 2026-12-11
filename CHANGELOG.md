@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased — 2026-12-11
+## 0.3.0 — 2026-12-11
 
+### Renderer, linter, runtime package, and flagship English Deep Reading (2026-12-11)
+
+- Publish an 11-chapter English Deep Reading of **Direct Preference Optimization (DPO)** (`arXiv:2305.18290v3`) with 4 cropped original figures, full Gibbs-inequality and Plackett-Luce derivations, worked gradient trace (flagging the Appendix A.4 sign-flip typo), Theorem 1 / Proposition 1 uniqueness proofs, complete empirical atlas, and reader tasks.
 - Tighten inline math (`$...$`) boundary rules in `scripts/lib/reading-markdown.cjs` (Pandoc-style whitespace and trailing-digit checks plus CJK-currency guard) so unescaped dollar prices stay literal instead of corrupting prose into KaTeX spans.
 - Extend `paper-chart` `segments` palette in `assets/reading.css` from 3 shades to 8 theme-aware shades (`.s0`–`.s7`, cycling automatically), honor both chart-level and row-level `unit`, and format `bars` data table unit headers cleanly with parentheses.
 - Add `scripts/lint-reading.cjs` (`npm run lint:reading`) to catch draft markers, visible audit coverage tables, heading punctuation, narrow-screen math risks, invalid JSON blocks, and oversized local image inputs before rendering.
@@ -12,7 +15,7 @@
 - Upgrade reading catalogues with a Papers vs Engineering posts source-type filter, filter counts, 12 readings per page, numbered page-jump buttons, and URL query state persistence across browser Back navigation.
 - Clean affected gallery readings: move 13 leaked coverage tables into audit comments, repair 2 stray math typos, deduplicate `evals/reader-tasks.md` and add the missing `claude-task-cost-opus-5-5` tasks (with an automated 1-to-1 coverage test), and optimize oversized >5 MiB gallery figures per `references/figure-extraction.md`.
 
-## Unreleased — 2026-12-09
+### Reading time and narrow-screen layout (2026-12-09)
 
 - Show an estimated reading time beside the hero kicker on every reading page (“约 N 分钟” / “N min read”). The renderer counts the visible prose and adds a fixed allowance per figure, display equation, custom card, inline expression and table; an optional `paper-reading-minutes` header marker overrides the estimate. The rates live in `scripts/lib/reading-time.cjs`.
 - Narrow three- and four-column tables on phones so that most fit without sideways scrolling: at 390px, 45 of the 48 three-column and 35 of the 48 four-column tables in the gallery fit, where none did before. A table with long names in several columns keeps its scroll frame rather than breaking a name. An over-long token in the article now breaks instead of widening the page. Wider tables and figures keep their scroll frames.
@@ -20,7 +23,7 @@
 - Document figure encoding and size, the Deep Reading floor for Chinese readings, a worked default for understanding checks, and the `tags` and `url` fields of `readings.json`.
 - Rebuild all 48 readings and the tutorial with the new hero. Apart from the label, its wrapper and the narrow-screen rules, each page is byte-identical to its previous build.
 
-## Unreleased — 2026-10-29
+### Two-mode depth split: Brief and Deep Reading (2026-10-29)
 
 - Split reading depth into Brief Reading (default, preserving the existing examples' format) and Deep Reading (full technical reconstruction on request).
 - Add a Deep Reading protocol for source coverage, core mechanisms, key derivations, experiment families, and important appendices; require 3 in every applicable depth dimension before delivering a completed Deep.
