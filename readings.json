@@ -1184,6 +1184,22 @@
    ],
    "summaryEn": "SearchEvo asks how much of a search agent's open-web capability lives outside the model weights. It splits the harness into four evolvable execution layers (retrieval tools, evidence memory, loop control, research planning) ordered along upward evidence flow, and three locked evaluation layers (sandbox, zero-cache gateway, version-pinned judge) that the optimizer cannot touch. An outer Evolver runs a Diagnose-Edit-Run-Gate loop only on a 25% practice split, making single-layer edits, filtering candidates through a three-state gate (Accept/Reject/Invalidate), logging to a ledger, and escalating prompt stalls to executable loop control. With DeepSeek-V4.1-Flash-1017 (552B), Qwen3.8-27B and Qwen3.5-9B frozen, it beats six external harnesses on DRACO, ResearchRubrics, BrowseComp100 and WideSearch; the evolved 27B surpasses all 552B external combinations on the two report-generation benchmarks only. This reading reconstructs the gate and stall logic, and recomputes Table 1 column deltas, BrowseComp100 integer counts, the case-study weighted total, evolution-curve increments, and efficiency reductions, keeping the two judge protocols separate.",
    "summaryZh": "SearchEvo 追问搜索智能体的开放网页能力有多少住在权重之外。它把 harness 拆成四层可进化执行层（检索工具、证据记忆、循环控制、研究规划，按证据流自底向上）与三层锁定评估层（沙箱、零缓存网关、固定 judge），外层优化器只在 25% 练习集上跑诊断—编辑—运行—门控循环，单层编辑、三态门过滤、账本记录、停滞升级到循环控制。三个冻结骨干（552B/27B/9B）在四个基准上超过六个外部 harness；进化 27B 仅在报告生成两个基准上反超全部 552B 外部组合。本页重构三态门与停滞逻辑，复算表 1 逐列差值、BrowseComp100 整数计数、案例加权总分、进化曲线增量与效率降幅，并分开两套 judge 口径。"
+  },
+  {
+   "slug": "claude-defenders-advantage",
+   "title": "Claude｜AI 时代防守方的优势：六步立即防御清单与七个关键数字",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "url": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition",
+   "date": "2026-12-14",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Anthropic cybersecurity lead Michael Moore argues that AI accelerates attackers and defenders alike, but that defenders hold structural advantages and will be favored in the long run. This first post in a Best practices series gives six immediate steps: reduce internet exposure, patch internet-facing critical flaws within 24 hours, require phishing-resistant authentication and lock down help-desk recovery, cut standing application and key access, deploy and pre-authorize EDR response, and collect tamper-proof logs that agents can read. The page recomputes the reported arithmetic: 8 of 18 Firefox JS patches weaponized (44.4%), the 72.4% versus under-1% exploit gap (a lower bound of 72.4x, with the nearly-100-times caption treated as approximate), Verizon's 31% versus 20% breach share (+11 percentage points, 1.55x relative), 493 attack-surface issues over 25 projects (19.7 per project), and eSentire's 120,000 investigations at six minutes (10,000 per month, about 1,000 hours). All exploit figures are bounded to the JS-shell test condition without full browser defenses; third-party statistics and the long-run forecast are labeled by evidence grade.",
+   "summaryZh": "Anthropic 安全负责人 Michael Moore 认为 AI 同时加速攻防，但防守方有结构优势、长期将被利好。这篇 Best practices 系列第一篇给出六步立即动作：减少互联网暴露、面向互联网关键缺陷 24 小时内修补、强制抗钓鱼认证并锁死帮助台恢复、削减应用与密钥常设访问、EDR 全覆盖并预先授权响应、收集不可篡改日志供智能体读取。本页复算报告数字：18 个 Firefox JS 补丁中 8 个被武器化（44.4%）、72.4% 对不足 1% 的能力倍数下限 72.4 倍（图注「近 100 倍」按约数处理）、Verizon 31% 对 20%（+11 个百分点、相对 1.55 倍）、25 项目 493 个攻击面问题（均值 19.7）、eSentire 120,000 次调查平均 6 分钟（月均万次、约千小时）。所有 exploit 数字限定去掉浏览器完整防御的 JS shell 条件；第三方统计与长期预测按证据等级标注。"
   }
  ]
 }
