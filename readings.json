@@ -1200,6 +1200,22 @@
    ],
    "summaryEn": "Anthropic cybersecurity lead Michael Moore argues that AI accelerates attackers and defenders alike, but that defenders hold structural advantages and will be favored in the long run. This first post in a Best practices series gives six immediate steps: reduce internet exposure, patch internet-facing critical flaws within 24 hours, require phishing-resistant authentication and lock down help-desk recovery, cut standing application and key access, deploy and pre-authorize EDR response, and collect tamper-proof logs that agents can read. The page recomputes the reported arithmetic: 8 of 18 Firefox JS patches weaponized (44.4%), the 72.4% versus under-1% exploit gap (a lower bound of 72.4x, with the nearly-100-times caption treated as approximate), Verizon's 31% versus 20% breach share (+11 percentage points, 1.55x relative), 493 attack-surface issues over 25 projects (19.7 per project), and eSentire's 120,000 investigations at six minutes (10,000 per month, about 1,000 hours). All exploit figures are bounded to the JS-shell test condition without full browser defenses; third-party statistics and the long-run forecast are labeled by evidence grade.",
    "summaryZh": "Anthropic 安全负责人 Michael Moore 认为 AI 同时加速攻防，但防守方有结构优势、长期将被利好。这篇 Best practices 系列第一篇给出六步立即动作：减少互联网暴露、面向互联网关键缺陷 24 小时内修补、强制抗钓鱼认证并锁死帮助台恢复、削减应用与密钥常设访问、EDR 全覆盖并预先授权响应、收集不可篡改日志供智能体读取。本页复算报告数字：18 个 Firefox JS 补丁中 8 个被武器化（44.4%）、72.4% 对不足 1% 的能力倍数下限 72.4 倍（图注「近 100 倍」按约数处理）、Verizon 31% 对 20%（+11 个百分点、相对 1.55 倍）、25 项目 493 个攻击面问题（均值 19.7）、eSentire 120,000 次调查平均 6 分钟（月均万次、约千小时）。所有 exploit 数字限定去掉浏览器完整防御的 JS shell 条件；第三方统计与长期预测按证据等级标注。"
+  },
+  {
+   "slug": "cowise",
+   "title": "世界模型不必复现环境：CoWISE 让任务结果挑选表达，7B/9B 智能体四基准平均 73.78 与 78.55",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "arxiv": "2612.18226v1",
+   "date": "2026-12-15",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "World-Model"
+   ],
+   "summaryEn": "CoWISE asks whether a world model that guides an LLM agent should be trained to reproduce the real next observation at all. Instead, it lets the agent's task outcome select both the content and the form of world-model predictions. A cold start teaches five text forms plus executable-code predictions; during joint GRPO training the agent proposes an action, the world model predicts its outcome, and the agent keeps or revises it (up to three revisions per step), so reviewed predictions receive a scaled trajectory advantage (lambda 0.25) plus four rollout penalties. Both roles share one backbone, letting the agent internalize which world information matters. With Qwen2.5-7B-Instruct and Qwen3.5-9B, CoWISE averages 73.78 and 78.55 across ALFWorld, ScienceWorld, WebShop and HotpotQA, beating all trainable baselines and most frontier API models except on ScienceWorld. This reading reconstructs the credit and penalty arithmetic and the token-averaged joint objective, and recomputes Table 1 averages, integer task counts, noise drops, ablation deltas, and training/inference costs, preserving the ScienceWorld shortfall and the WebShop-7B code exception.",
+   "summaryZh": "CoWISE 追问：用来指导决策的世界模型，该不该被训练成复现真实下一观测。它的答案是让智能体的任务结果来挑选预测的内容与形式：冷启动教会五种文本形式与代码预测，联合 GRPO 训练里智能体提议动作、世界模型预测后果、智能体保留或修订（每步至多三次），被复核的预测拿 λ=0.25 缩放的轨迹优势并叠加四种惩罚；两角色共享一个骨干，智能体因此内化哪些信息重要。仅 7B/9B 骨干在四个基准平均 73.78/78.55，超全部可训练基线与多数前沿 API 模型（ScienceWorld 除外）。本页重构信用与惩罚算术、逐角色 token 平均的联合目标，复算主表 Avg、整数任务数、噪声跌幅、消融降幅与训练推理成本，保留 SW 落后与 WebShop-7B 代码不塌缩两处例外。"
   }
  ]
 }
