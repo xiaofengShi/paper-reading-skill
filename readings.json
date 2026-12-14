@@ -1216,6 +1216,22 @@
    ],
    "summaryEn": "CoWISE asks whether a world model that guides an LLM agent should be trained to reproduce the real next observation at all. Instead, it lets the agent's task outcome select both the content and the form of world-model predictions. A cold start teaches five text forms plus executable-code predictions; during joint GRPO training the agent proposes an action, the world model predicts its outcome, and the agent keeps or revises it (up to three revisions per step), so reviewed predictions receive a scaled trajectory advantage (lambda 0.25) plus four rollout penalties. Both roles share one backbone, letting the agent internalize which world information matters. With Qwen2.5-7B-Instruct and Qwen3.5-9B, CoWISE averages 73.78 and 78.55 across ALFWorld, ScienceWorld, WebShop and HotpotQA, beating all trainable baselines and most frontier API models except on ScienceWorld. This reading reconstructs the credit and penalty arithmetic and the token-averaged joint objective, and recomputes Table 1 averages, integer task counts, noise drops, ablation deltas, and training/inference costs, preserving the ScienceWorld shortfall and the WebShop-7B code exception.",
    "summaryZh": "CoWISE 追问：用来指导决策的世界模型，该不该被训练成复现真实下一观测。它的答案是让智能体的任务结果来挑选预测的内容与形式：冷启动教会五种文本形式与代码预测，联合 GRPO 训练里智能体提议动作、世界模型预测后果、智能体保留或修订（每步至多三次），被复核的预测拿 λ=0.25 缩放的轨迹优势并叠加四种惩罚；两角色共享一个骨干，智能体因此内化哪些信息重要。仅 7B/9B 骨干在四个基准平均 73.78/78.55，超全部可训练基线与多数前沿 API 模型（ScienceWorld 除外）。本页重构信用与惩罚算术、逐角色 token 平均的联合目标，复算主表 Avg、整数任务数、噪声跌幅、消融降幅与训练推理成本，保留 SW 落后与 WebShop-7B 代码不塌缩两处例外。"
+  },
+  {
+   "slug": "claude-agent-infrastructure",
+   "title": "Claude｜企业 agent 延期卡在基础设施：Anthropic 的生产就绪七件套与第一周清单",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+   "date": "2026-12-15",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Anthropic's Notes from the Field article by Alexander Bricken (2026-12-14) argues that enterprise agent projects are rarely delayed by the agent itself: in a self-reported survey, 14 of 15 forward deployed engineers said the required infrastructure was not in place when work began, with data access taking about five months on one project and production MCP servers about two on another. It defines production readiness as one governed route to systems, a transcript of every run, and quality evals on realistic business data, then unpacks a seven-piece stack: backend access and capacity, test case schema and data intake, an MCP gateway, an agent runtime, an observability platform, an evaluation harness, and a release CI/CD gate. A week-one request table, nine diagnostic questions, an ownership split, and four exemptions complete the playbook. This deep reading verifies the article's own arithmetic (14/15, 100 times 5 equals 500, 38/50 equals 76%, 48,385 minus 48,200 equals 185), labels one teaching reconstruction with self-set parameters, and grades every claim as self-reported survey, project anecdote, cited analysis, or mock-up.",
+   "summaryZh": "Anthropic 前线部署团队的文章指出：企业 agent 项目很少卡在 agent 本身，15 位工程师中 14 位自述开工时基础设施未就位，数据访问等过约五个月。生产就绪定义为一条受治理路由、每次运行有 transcript、真实业务数据上有评测结果；据此展开七件套：后端访问与容量、测试 schema 与数据接入、MCP 网关、运行时、可观测性、评测 harness、发布 CI/CD，并配第一周请求表、九问、所有权拆分与四种豁免。本页复算 14/15、100×5=500、38/50=76% 与金额差 185 美元，标明一处教学重建，并按自述、轶事、引用分析、mock 四级标注证据。"
   }
  ]
 }
