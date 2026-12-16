@@ -1248,6 +1248,22 @@
    ],
    "summaryEn": "CoGrow is a self-evolving framework for long-horizon embodied tasks in which a high-level planner and low-level controllers co-evolve through closed-loop execution. The planner is an executable skill tree, with SeqAnd sequential decomposition and Xor conditional routing, proposed and revised by a frozen vision-language model; controllers are action policies trained with online PPO. Execution feedback identifies bottleneck skills; CoGrow first trains the bottleneck controller from replayed entry states, and only when local learning plateaus while failures persist does the planner revise the tree, with affected controllers relearning and a paired 256-start, non-decreasing acceptance test deciding promotion or rollback. Across Minecraft, Craftax and RoboCasa it reports relative gains of 9.3%, 76.9% and 21.4% over the strongest baselines. This Chinese deep reading reconstructs the objective, tree semantics, bottleneck evidence, depth-dependent patience and acceptance rule, and recomputes the main tables, per-seed means, ablations and per-task regressions, keeping the single-layout RoboCasa and low Language-Table caveats visible.",
    "summaryZh": "CoGrow 让高层规划器与低层控制器在闭环执行中共同进化：规划器是冻结视觉语言模型维护的可执行技能树（SeqAnd 顺序分解、Xor 条件路由），控制器用在线 PPO 训练。执行反馈定位瓶颈技能，先从入口状态回放定向训练瓶颈控制器；局部学习平台且失败持续时才修订技能树，受影响控制器重学，再以 256 个配对新鲜起点、不降即接受的准则决定提升或回滚。在 Minecraft、Craftax、RoboCasa 上相对最强基线分别提升 9.3%、76.9%、21.4%。本页重构目标函数、树执行语义、瓶颈证据、深度相关耐心与接受准则，并逐表复算主结果、逐种子均值、消融与逐任务退步，保留 RoboCasa 单布局与 Language Table 低成功率等例外。"
+  },
+  {
+   "slug": "jitworlds",
+   "title": "走到哪建到哪：JiT-World 用 2D 盒把按需世界构建从 14.09 秒压到 1.52 秒",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "arxiv": "2612.22951v1",
+   "date": "2026-12-17",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "World-Model",
+    "Agent"
+   ],
+   "summaryEn": "Just-in-Time Worlds (JiT-World) is an agentic world model that builds an explorable world on demand as a user explores, rather than authoring it in advance. Coding agents specify object-level spatial intent through persistent 3D bounding boxes and write NPC behavior programs; a world engine executes them, preserves consequences outside the current view, and projects the boxes into 2D under the user's camera. A streaming video model, built on MiniMax-H3 with LoRA adapters and trained in three stages on about 100,000 real-video clips with tracked 2D boxes, renders each block from the projected boxes, text, and pose-retrieved visual history. Because 2D boxes can be tracked from in-the-wild videos, no paired 3D annotations are needed. On 30 scenes JiT-World attains the highest IoU (0.691), action-completion (3.80) and visual-quality (3.53) ratings; boxes cut construction latency from 14.09 s to 1.52 s per chunk and output tokens by about 95% versus coarse meshes. This Chinese deep reading reconstructs the box interface, regional attention, and persistence mechanism, and recomputes the token ratios, latency speedups, ablation deltas, and per-block inference time from the reported tables.",
+   "summaryZh": "JiT-World 是一个按需生长的 agentic 世界模型：编码智能体用持久 3D 盒写物体级空间意图并编写 NPC 行为程序，世界引擎执行它们、在视野之外保留后果，并把盒投影成用户相机下的 2D 盒；建在 MiniMax-H3 上、经三阶段训练的流式视频模型据投影盒、文本与按位姿检索的视觉历史渲染每个块。2D 盒可从真实视频跟踪，无需配对 3D 标注。30 场景上 IoU 0.691、动作完成 3.80、视觉质量 3.53 均最高；盒把单 chunk 构建延迟从 14.09 秒降到 1.52 秒、输出 token 省约 95%。本中文深读重构盒接口、区域注意力与持久机制，并用报告表复算 token 倍数、延迟加速、消融差值与每块推理时间。"
   }
  ]
 }
