@@ -1264,6 +1264,22 @@
    ],
    "summaryEn": "Just-in-Time Worlds (JiT-World) is an agentic world model that builds an explorable world on demand as a user explores, rather than authoring it in advance. Coding agents specify object-level spatial intent through persistent 3D bounding boxes and write NPC behavior programs; a world engine executes them, preserves consequences outside the current view, and projects the boxes into 2D under the user's camera. A streaming video model, built on MiniMax-H3 with LoRA adapters and trained in three stages on about 100,000 real-video clips with tracked 2D boxes, renders each block from the projected boxes, text, and pose-retrieved visual history. Because 2D boxes can be tracked from in-the-wild videos, no paired 3D annotations are needed. On 30 scenes JiT-World attains the highest IoU (0.691), action-completion (3.80) and visual-quality (3.53) ratings; boxes cut construction latency from 14.09 s to 1.52 s per chunk and output tokens by about 95% versus coarse meshes. This Chinese deep reading reconstructs the box interface, regional attention, and persistence mechanism, and recomputes the token ratios, latency speedups, ablation deltas, and per-block inference time from the reported tables.",
    "summaryZh": "JiT-World 是一个按需生长的 agentic 世界模型：编码智能体用持久 3D 盒写物体级空间意图并编写 NPC 行为程序，世界引擎执行它们、在视野之外保留后果，并把盒投影成用户相机下的 2D 盒；建在 MiniMax-H3 上、经三阶段训练的流式视频模型据投影盒、文本与按位姿检索的视觉历史渲染每个块。2D 盒可从真实视频跟踪，无需配对 3D 标注。30 场景上 IoU 0.691、动作完成 3.80、视觉质量 3.53 均最高；盒把单 chunk 构建延迟从 14.09 秒降到 1.52 秒、输出 token 省约 95%。本中文深读重构盒接口、区域注意力与持久机制，并用报告表复算 token 倍数、延迟加速、消融差值与每块推理时间。"
+  },
+  {
+   "slug": "claude-rethinking-best-practices",
+   "title": "Claude｜最佳实践从提示词搬到环境：长会话的四层交接与验收",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+   "date": "2026-12-17",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "This claude.dev playbook by Lydia Hallie argues that Claude Code best practices have shifted from the prompt to the setup: now that models run for hours, every step where a human leaves the loop must be taken over by the model, the harness, or the environment. It walks four parts, steering, approving, checking and orchestrating, covering CLAUDE.md cleanup and /doctor prompt-audit, auto mode's classifier with its 3-consecutive or 20-total escalation, deny rules judged by whether a mistake can be undone, OS-level sandboxes, disposable cloud sessions, acceptance tests locked against editing, Stop hooks whose exit codes gate stopping, identical CI on every PR with CODEOWNERS, fresh-context Claude review with a nit cap, and a coordinator session that starts threads. The only measured evidence is an August study: 1,053 paid testers caught about 14% of planted dangerous commands while auto mode blocked 89%. This reading reconstructs the rules, workflows and failure modes, and recomputes the catch counts (about 147 of 1,053), the 6.4x ratio, the hook's three-send-back and four-run counter, and the 2/50 rule-mining threshold, while flagging the cost and frequency numbers the article never reports.",
+   "summaryZh": "这篇 claude.dev 的 playbook 主张 Claude Code 最佳实践已从提示词移到环境：模型能连跑几小时后，人退出循环的每一步都要由模型、harness 或环境接手。全文按引导、批准、验收、编排四部分给出设置：清理 CLAUDE.md、auto mode 分类器与升级阈值、按「能否撤销」判定的 deny 规则、OS 层沙箱、一次性云端会话、锁住的验收测试、以退出码把关的 Stop 钩子、每个 PR 同一套 CI 与新上下文评审、以及开线程的协调器。唯一实测是八月研究：1053 名测试者约 14% 抓到种入的危险命令，auto mode 拦下 89%。本页重构规则与失败模式，并复算抓捕人数约 147、倍数约 6.4、钩子三次送回四次运行、挖规则 2/50=4%，同时标明原文未给的成本与频率缺口。"
   }
  ]
 }
