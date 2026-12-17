@@ -1311,6 +1311,22 @@
    ],
    "summaryEn": "AuraWorld is an agent harness that places the video renderer inside the feedback loop of code-driven world models. Coding agents build an executable Three.js world from a single reference image, compile validated proxy videos across five task categories, and review candidate videos produced by a frozen MiniMax-H3 backbone. A Reviewer and a Proposer repair generation conditions over up to three attempts; accepted proxy-video pairs train a world-specific rank-128 LoRA adapter with category-stratified replay at a two-to-one ratio. Diagnosed weaknesses (internal score below 85) and harder multi-stage tasks steer the next round. Across three worlds and 150 unseen cases judged by three model evaluators, AuraWorld leads the strongest baseline by 2.49 to 5.14 overall points and 3.99 to 6.77 control points; on Sunlit Kitchen, control fidelity rises from 81.30 to 95.95 over two rounds. The reading recomputes training-set composition, the 40/20/20/20 overall recipe, cumulative acceptance rates, and harness cost ratios, while preserving the visual-quality trade-off and per-world exceptions.",
    "summaryZh": "AuraWorld 把视频渲染器拉进代码驱动世界模型的智能体反馈环：从单张参考图建可执行 Three.js 世界，编译五类任务的经校验代理，审查员与提议者在最多三次尝试内修复生成条件，通过的代理–视频对以 2:1 分层回放训练世界专属 rank-128 LoRA，内部评分低于 85 的弱点与更难任务引导下一轮。三世界 150 未见案例、三模型评审下，总分比最强基线高 2.49–5.14、控制高 3.99–6.77；Sunlit Kitchen 控制两轮从 81.30 升到 95.95。本页复算训练集构成、40/20/20/20 总分配方、累计通过率与 harness 成本倍数，并保留视觉质量权衡与逐世界例外。"
+  },
+  {
+   "slug": "claude-teams-evaluate-models",
+   "title": "Claude｜把评测建在真实工作上：六支团队评测新模型的四条最佳实践",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+   "date": "2026-12-18",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Eval",
+    "Claude"
+   ],
+   "summaryEn": "This Anthropic best-practices article by Sara Mote (December 17, 2026) distills how six teams, Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box, evaluate new models against their real work. It organizes their practices into four rules: build evals from real tasks and expert-written rubrics; re-test every effort level when a new model lands; score speed, cost, and consistency alongside accuracy; and keep maintaining the eval itself. Reported numbers include Rogo's BigFinance Bench with 928 tasks and 15,656 grading criteria, Optiver's Opus 5.5 scoring 75.7% at medium effort versus Opus 5's 75.0% at extra-high with 53% fewer output tokens, Deloitte's 72% versus 56% known-bug catch rate, and Box's one-third token usage at equal quality. This deep reading walks through every section, recomputes the per-task criteria average, the exam run count, effort-level score gaps, and token-saving ratios, and adds a labeled teaching model of total cost including human rework. All figures are self-reported internal evaluations; the article gives no formulas or confidence intervals.",
+   "summaryZh": "Anthropic 的 Sara Mote 于 2026 年 12 月 17 日发布的最佳实践文章，归纳 Optiver、Rogo、Deloitte、Walleye、Factory、Box 六支团队评测新模型的四条做法：从真实工作建评测、新模型落地重扫每个 effort 档位、计分不止通过率、持续维护评测本身。文中数字均为团队自报内部评测，如 Rogo 的 928 题与 15,656 条标准、Optiver 中档 75.7% 追平旧旗舰最高档 75.0% 且省 53% token、Deloitte 捕获率 72% 对 56%、Box 同质量只用三分之一 token。本页逐节走查，复算每题平均标准数、考试运行次数、档位分数差与 token 节省比值，并给出明标教学自设的含人工返工总成本式子；原文无公式与置信区间。"
   }
  ]
 }
