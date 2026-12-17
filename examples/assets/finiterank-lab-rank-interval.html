@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三值秩区间与精确有理数判定实验台</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --accent: #1d4ed8;
+    --accent-soft: #dbeafe;
+    --pass: #15803d;
+    --pass-bg: #dcfce7;
+    --rej: #b91c1c;
+    --rej-bg: #fee2e2;
+    --abs: #b45309;
+    --abs-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .shell {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .head h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  button {
+    font: inherit;
+    font-size: 12px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover { background: #f1f5f9; }
+  button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #1e3a8a;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  label.field strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  input[type="number"], select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+  }
+  .checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .bar-wrap {
+    margin: 12px 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+  }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .track {
+    position: relative;
+    height: 24px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: rgba(185, 28, 28, 0.22);
+  }
+  .interval {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    min-width: 3px;
+    border-radius: 4px;
+    background: var(--accent);
+    border: 1px solid #1e3a8a;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .stat {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+  }
+  .stat .k {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .stat .v {
+    font-size: 13px;
+    font-weight: 700;
+    word-break: break-word;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge.pass { background: var(--pass-bg); color: var(--pass); }
+  .badge.reject { background: var(--rej-bg); color: var(--rej); }
+  .badge.abstain { background: var(--abs-bg); color: var(--abs); }
+  .note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  noscript .ns {
+    display: block;
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 6px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="head">
+    <h1>精确有理数三值秩区间计算器（纯 BigInt 精确分数）</h1>
+    <button type="button" id="resetBtn">重置为教学默认值</button>
+  </div>
+
+  <div class="presets" role="group" aria-label="典型场景预设">
+    <button type="button" data-preset="teach" class="active">教学默认（m=39, b=0, e=0）</button>
+    <button type="button" data-preset="italy5019">意大利 5019 日边界（m=39, 严格 vs 包含）</button>
+    <button type="button" data-preset="underpowered">小分层不可判（m=12, Bayliss 案例）</button>
+    <button type="button" data-preset="tied">大面积结值弃权（m=50, b=0, e=8）</button>
+    <button type="button" data-preset="bayliss">Bayliss SRMSNK（m=10000, b=627）</button>
+  </div>
+
+  <div class="grid">
+    <label class="field">
+      <strong>有效参考数 m</strong>
+      <input type="number" id="mIn" min="0" max="100000" step="1" value="39">
+    </label>
+    <label class="field">
+      <strong>严格更低数 b</strong>
+      <input type="number" id="bIn" min="0" max="100000" step="1" value="0">
+    </label>
+    <label class="field">
+      <strong>平局结值数 e</strong>
+      <input type="number" id="eIn" min="0" max="100000" step="1" value="0">
+    </label>
+    <label class="field">
+      <strong>单尾阈值 a</strong>
+      <select id="aIn">
+        <option value="1/40" selected>0.025 (1/40，双尾 5%)</option>
+        <option value="1/20">0.05 (1/20，单尾 5%)</option>
+        <option value="1/100">0.01 (1/100)</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="checks">
+    <label><input type="checkbox" id="twoSided" checked> 双尾检验（总水平 2a）</label>
+    <label><input type="checkbox" id="inclusive" checked> 包含边界（&le; a 拒绝；取消为 &lt; a 严格）</label>
+  </div>
+
+  <div class="bar-wrap" aria-live="polite">
+    <div class="bar-label">
+      <span>0</span>
+      <span id="axisMid">下尾区间 [L-, H-] 在 [0, 1] 中的位置（红区为拒绝域）</span>
+      <span>1</span>
+    </div>
+    <div class="track" id="track">
+      <div class="zone" id="lowZone"></div>
+      <div class="zone" id="highZone"></div>
+      <div class="interval" id="intBar"></div>
+    </div>
+  </div>
+
+  <div class="results" aria-live="polite">
+    <div class="stat"><div class="k">精确下尾区间 [L-, H-]</div><div class="v" id="lowOut">—</div></div>
+    <div class="stat"><div class="k">精确上尾区间 [L+, H+]</div><div class="v" id="highOut">—</div></div>
+    <div class="stat"><div class="k">三值确定判定</div><div class="v" id="verdictOut">—</div></div>
+    <div class="stat"><div class="k">弃权归因 / 最小参考门槛</div><div class="v" id="causeOut">—</div></div>
+    <div class="stat"><div class="k">随机化拒绝概率 P(U)</div><div class="v" id="randOut">—</div></div>
+  </div>
+
+  <p class="note" id="explainNote">提示：先试着取消“包含边界”，观察 m=39, b=0, e=0, a=1/40 时精确边界 [0, 1/40] 如何从 REJECT 跳变为 ABSTAIN（对应论文意大利 5019 日案例）。本实验台仅演示精确分数规则，非实测数据。</p>
+
+  <noscript>
+    <div class="ns">未启用脚本时无法动态调整参数；默认算例（m=39, b=0, e=0, a=1/40, 双尾含边界）对应精确区间 [0, 1/40]，判定为确定拒绝（REJECT），最小参考门槛 m_req = 39；改为严格边界 &lt; 1/40 则变为边界弃权（ABSTAIN）。完整推导见相邻正文。</div>
+  </noscript>
+</div>
+
+<script>
+(function () {
+  function gcd(a, b) {
+    a = a < 0n ? -a : a;
+    b = b < 0n ? -b : b;
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a === 0n ? 1n : a;
+  }
+  function frac(n, d) {
+    if (d === 0n) return { n: 0n, d: 1n };
+    if (d < 0n) { n = -n; d = -d; }
+    const g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+  function cmp(x, y) {
+    const lhs = x.n * y.d, rhs = y.n * x.d;
+    return lhs < rhs ? -1 : (lhs > rhs ? 1 : 0);
+  }
+  function fmt(f) {
+    const dec = Number(f.n) / Number(f.d);
+    const s = f.d === 1n ? String(f.n) : `${f.n}/${f.d}`;
+    return `${s} (${dec.toFixed(4)})`;
+  }
+  function parseA(str) {
+    const parts = str.split("/");
+    return frac(BigInt(parts[0]), BigInt(parts[1]));
+  }
+  function clampInt(el, min, max) {
+    let v = parseInt(el.value, 10);
+    if (Number.isNaN(v)) v = min;
+    if (v < min) v = min;
+    if (v > max) v = max;
+    return v;
+  }
+
+  const mIn = document.getElementById("mIn");
+  const bIn = document.getElementById("bIn");
+  const eIn = document.getElementById("eIn");
+  const aIn = document.getElementById("aIn");
+  const twoSided = document.getElementById("twoSided");
+  const inclusive = document.getElementById("inclusive");
+  const lowOut = document.getElementById("lowOut");
+  const highOut = document.getElementById("highOut");
+  const verdictOut = document.getElementById("verdictOut");
+  const causeOut = document.getElementById("causeOut");
+  const randOut = document.getElementById("randOut");
+  const lowZone = document.getElementById("lowZone");
+  const highZone = document.getElementById("highZone");
+  const intBar = document.getElementById("intBar");
+  const explainNote = document.getElementById("explainNote");
+  const presetBtns = Array.from(document.querySelectorAll("[data-preset]"));
+
+  const PRESETS = {
+    teach: { m: 39, b: 0, e: 0, a: "1/40", two: true, inc: true, note: "教学默认：m=39 恰好达到含边界双尾 a=1/40 的门槛 m_req=39，精确区间 [0, 1/40] 满足 H- <= 1/40，确定拒绝。" },
+    italy5019: { m: 39, b: 0, e: 0, a: "1/40", two: true, inc: false, note: "意大利 5019 日边界对照：精确区间 [0, 1/40] 在严格规则 (< 1/40) 下门槛升至 m_req=40，无法确定拒绝，转为 underpowered_stratum 弃权。" },
+    underpowered: { m: 12, b: 0, e: 0, a: "1/20", two: false, inc: false, note: "Bayliss 2006–2011 FDSRMSMs 小分层案例（m_n=12, 单尾 5% 严格）：最小门槛 m_req=20，此时最低可能区间为 [0, 1/13 ≈ 0.0769]，必然因分层过小弃权（underpowered_stratum）。" },
+    tied: { m: 50, b: 0, e: 8, a: "1/20", two: false, inc: true, note: "大面积结值（e=8）：即便 m=50 >= 19，区间 [0, 9/51 ≈ 0.1765] 横跨 0.05 阈值，因结值跨界弃权（boundary_tie），随机化拒绝概率为 28.33%。" },
+    bayliss: { m: 10000, b: 627, e: 0, a: "1/20", two: false, inc: false, note: "Bayliss SRMSNK 2011–2016 实测回放：原生 pyCSEP 给出 p=0.0358（拒绝），对称 LOO 精确区间为 [627/10001, 628/10001] = [0.06269, 0.06279]，转为确定通过（PASS）。" }
+  };
+
+  function update() {
+    let m = clampInt(mIn, 0, 100000);
+    let b = clampInt(bIn, 0, m);
+    let e = clampInt(eIn, 0, Math.max(0, m - b));
+    if (b + e > m) { e = Math.max(0, m - b); eIn.value = String(e); }
+    const a = parseA(aIn.value);
+    const two = twoSided.checked;
+    const inc = inclusive.checked;
+
+    const aNum = Number(a.n) / Number(a.d);
+    const ceilInv = (a.d + a.n - 1n) / a.n;
+    const floorInv = a.d / a.n;
+    const mReq = inc ? (ceilInv > 1n ? ceilInv - 1n : 1n) : (floorInv > 1n ? floorInv : 1n);
+
+    lowZone.style.left = "0%";
+    lowZone.style.width = `${Math.min(100, aNum * 100)}%`;
+    if (two) {
+      highZone.style.display = "block";
+      highZone.style.left = `${Math.max(0, (1 - aNum) * 100)}%`;
+      highZone.style.width = `${Math.min(100, aNum * 100)}%`;
+    } else {
+      highZone.style.display = "none";
+    }
+
+    if (m === 0) {
+      lowOut.textContent = "未定义（空分层）";
+      highOut.textContent = "未定义（空分层）";
+      verdictOut.innerHTML = '<span class="badge abstain">ABSTAIN</span>';
+      causeOut.textContent = `empty_stratum（门槛 m_req = ${mReq}）`;
+      randOut.textContent = "未定义";
+      intBar.style.left = "0%";
+      intBar.style.width = "0%";
+      return;
+    }
+
+    const M1 = BigInt(m + 1);
+    const B = BigInt(b), E = BigInt(e);
+    const Lm = frac(B, M1);
+    const Hm = frac(B + E + 1n, M1);
+    const Lp = frac(BigInt(m) - B - E, M1);
+    const Hp = frac(BigInt(m) - B + 1n, M1);
+
+    lowOut.textContent = `[${fmt(Lm)}, ${fmt(Hm)}]`;
+    highOut.textContent = `[${fmt(Lp)}, ${fmt(Hp)}]`;
+
+    const lPct = (Number(Lm.n) / Number(Lm.d)) * 100;
+    const hPct = (Number(Hm.n) / Number(Hm.d)) * 100;
+    intBar.style.left = `${lPct}%`;
+    intBar.style.width = `${Math.max(0.6, hPct - lPct)}%`;
+
+    function rejCheck(H) { return inc ? cmp(H, a) <= 0 : cmp(H, a) < 0; }
+    function passCheck(L) { return inc ? cmp(L, a) > 0 : cmp(L, a) >= 0; }
+
+    let verdict = "abstain";
+    if (two) {
+      if (rejCheck(Hm) || rejCheck(Hp)) verdict = "reject";
+      else if (passCheck(Lm) && passCheck(Lp)) verdict = "pass";
+    } else {
+      if (rejCheck(Hm)) verdict = "reject";
+      else if (passCheck(Lm)) verdict = "pass";
+    }
+
+    const labels = { pass: "PASS（确定通过）", reject: "REJECT（确定拒绝）", abstain: "ABSTAIN（弃权）" };
+    verdictOut.innerHTML = `<span class="badge ${verdict}">${labels[verdict]}</span>`;
+
+    if (verdict !== "abstain") {
+      causeOut.textContent = `确定判定（最小拒绝门槛 m_req = ${mReq}）`;
+    } else if (BigInt(m) < mReq) {
+      causeOut.textContent = `underpowered_stratum（m=${m} < m_req=${mReq}）`;
+    } else {
+      causeOut.textContent = `boundary_tie（区间跨过阈值；m_req=${mReq}）`;
+    }
+
+    // Randomized probability: overlap of [Lm, Hm] with [0, a] (+ [1-a, 1] if two-sided)
+    const width = Number(E + 1n) / Number(M1);
+    const lowStart = Number(Lm.n) / Number(Lm.d);
+    const lowEnd = Number(Hm.n) / Number(Hm.d);
+    const lowOv = Math.max(0, Math.min(lowEnd, aNum) - lowStart);
+    let highOv = 0;
+    if (two) {
+      highOv = Math.max(0, lowEnd - Math.max(lowStart, 1 - aNum));
+    }
+    const prob = Math.min(1, (lowOv + highOv) / width);
+    randOut.textContent = `${(prob * 100).toFixed(2)}%`;
+  }
+
+  function applyPreset(key) {
+    const p = PRESETS[key];
+    mIn.value = String(p.m);
+    bIn.value = String(p.b);
+    eIn.value = String(p.e);
+    aIn.value = p.a;
+    twoSided.checked = p.two;
+    inclusive.checked = p.inc;
+    explainNote.textContent = p.note + "（本实验台仅演示精确分数规则，非实测统计实验。）";
+    presetBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.preset === key));
+    update();
+  }
+
+  presetBtns.forEach(btn => btn.addEventListener("click", () => applyPreset(btn.dataset.preset)));
+  document.getElementById("resetBtn").addEventListener("click", () => applyPreset("teach"));
+  [mIn, bIn, eIn, aIn, twoSided, inclusive].forEach(el => {
+    el.addEventListener("input", () => {
+      presetBtns.forEach(btn => btn.classList.remove("active"));
+      update();
+    });
+    el.addEventListener("change", update);
+  });
+
+  applyPreset("teach");
+})();
+</script>
+</body>
+</html>

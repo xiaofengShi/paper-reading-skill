@@ -1280,6 +1280,21 @@
    ],
    "summaryEn": "This claude.dev playbook by Lydia Hallie argues that Claude Code best practices have shifted from the prompt to the setup: now that models run for hours, every step where a human leaves the loop must be taken over by the model, the harness, or the environment. It walks four parts, steering, approving, checking and orchestrating, covering CLAUDE.md cleanup and /doctor prompt-audit, auto mode's classifier with its 3-consecutive or 20-total escalation, deny rules judged by whether a mistake can be undone, OS-level sandboxes, disposable cloud sessions, acceptance tests locked against editing, Stop hooks whose exit codes gate stopping, identical CI on every PR with CODEOWNERS, fresh-context Claude review with a nit cap, and a coordinator session that starts threads. The only measured evidence is an August study: 1,053 paid testers caught about 14% of planted dangerous commands while auto mode blocked 89%. This reading reconstructs the rules, workflows and failure modes, and recomputes the catch counts (about 147 of 1,053), the 6.4x ratio, the hook's three-send-back and four-run counter, and the 2/50 rule-mining threshold, while flagging the cost and frequency numbers the article never reports.",
    "summaryZh": "这篇 claude.dev 的 playbook 主张 Claude Code 最佳实践已从提示词移到环境：模型能连跑几小时后，人退出循环的每一步都要由模型、harness 或环境接手。全文按引导、批准、验收、编排四部分给出设置：清理 CLAUDE.md、auto mode 分类器与升级阈值、按「能否撤销」判定的 deny 规则、OS 层沙箱、一次性云端会话、锁住的验收测试、以退出码把关的 Stop 钩子、每个 PR 同一套 CI 与新上下文评审、以及开线程的协调器。唯一实测是八月研究：1053 名测试者约 14% 抓到种入的危险命令，auto mode 拦下 89%。本页重构规则与失败模式，并复算抓捕人数约 147、倍数约 6.4、钩子三次送回四次运行、挖规则 2/50=4%，同时标明原文未给的成本与频率缺口。"
+  },
+  {
+   "slug": "finiterank",
+   "title": "FiniteRank｜有限参考库秩检验的系统审计",
+   "lang": "zh-CN",
+   "mode": "deep",
+   "tool": null,
+   "arxiv": "2612.21959v2",
+   "date": "2026-12-17",
+   "pinned": false,
+   "tags": [
+    "Eval"
+   ],
+   "summaryEn": "A 13-chapter Chinese Deep Reading of FiniteRank (arXiv:2612.21959v2 & companion 47-page streamlined preprint): unify in-sample reuse (Mode I), asymmetric support filtering (Mode II), PyOD 3.6.9 query-batch coupling (Mode IIIa), and neural SBI cross-standardization / discrete-null Talts SBC (Mode IIIb) under rank symmetry (Prop. 1). Includes a worked 3-cell 4-catalog trace, Theorem 1–2 and Eq. (2) private-slot separation, an offline BigInt exact-rational three-valued rank lab, and full seismic/PyOD/SBI evidence alongside negative results (Italy -2.64 pp prespecified miss, Bike DIF 0.10% detection, co-varying SBI recipes).",
+   "summaryZh": "13 章中文深读 FiniteRank（依据 arXiv:2612.21959v2 及配套 47 页精简预印本）：以秩对称性（Prop. 1）统一解剖样本内复用（Mode I）、不对称支集删除（Mode II）、PyOD 3.6.9 查询批耦合（Mode IIIa）与神经 SBI 跨标准化及离散零分布 Talts SBC（Mode IIIb）。含 3 格 4 目录手工算例、Theorem 1–2 与 Eq. (2) 私有槽位分离证明、离线精确有理数三值秩区间交互实验台，以及完整地震/PyOD/SBI 实证与未达标负结果（意大利预注册 -2.64 pp、Bike DIF 0.10% 检出等）。"
   }
  ]
 }
