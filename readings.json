@@ -1343,6 +1343,22 @@
    ],
    "summaryEn": "SMAT (Self-Managing Agent Teams) gives every team member equal authority to organize the team: members can recruit, wait, wake, and retire peers, and can post, search, edit, and delete notes on a shared board. The paper evaluates SMAT on ProgramBench, SWE-sweep, and Terminal-Bench 4.1, and on building an SMT solver from scratch. Within budget on ProgramBench, SMAT averages 71.40% versus 63.04% for Union@16 at 35.1% lower total cost, and its three-hour average is 73.05%; it reaches 52.32% on FFmpeg versus 18.68% for Union@16. On SWE-sweep it reports an 11.60% pooled fix rate and on Terminal-Bench 68.45% average accuracy, above pass@k at 65.48% and 12.6% lower cost. In three hours the SMT team grows from one to 150 members and locally outscores the 2026 winners on all five tracks. This Chinese deep read reconstructs the four structure and four context operations, the pass@k and Union@k criteria, and recomputes the main tables, ablations, team-size and shared-context statistics, SMT track scores, and the SMT team timeline, while separating local from official comparisons and matched-cost claims from final-cost results.",
    "summaryZh": "SMAT 把组织权下放给每个成员：成员可招募、等待、唤醒、退休，也可发帖、检索、编辑、删除共享板，新成员与招募者同权。论文在三个耦合程度不同的基准与从零构建 SMT 求解器上检验这套机制：ProgramBench 预算内平均 71.40%，对 Union@16 的 63.04% 高 8.36 点，成本低 35.1%；SWE-sweep 汇总修复率 11.60%；Terminal-Bench 68.45%，高于 pass@k 的 65.48% 且成本低 12.6%；SMT 团队三小时从 1 人长到 150 人，本地五赛道领先。本页复算主结果、消融、团队规模与共享上下文统计、SMT 赛道分数与时间线，并区分本地与官方对照、匹配成本与最终成本。"
+  },
+  {
+   "slug": "claude-seven-security-projects",
+   "title": "Claude｜防守方的七个长期工程：从可观测性到后量子迁移",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now",
+   "date": "2026-12-23",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Claude"
+   ],
+   "summaryEn": "Anthropic cybersecurity lead Michael Moore lays out seven longer-term security projects for defenders in the AI transition: agent-usable observability, an evergreen estate map, resilient and flexible infrastructure, shorter vulnerability and patch timelines, mandatory AI security review and threat modeling on every change, planning for faster and overlapping incidents, and an accelerated post-quantum cryptography migration. Each project comes with a concrete first step and a metric, and the article argues that the ideas are not new; what changed is how little time defenders have once something goes wrong. This Chinese deep read reconstructs each project's first step, mechanism, failure modes and metric, separates Anthropic operational data from third-party statistics and author recommendations, and recomputes the reported arithmetic: roughly three hours from a stolen developer token to cloud administrator; 26% versus 38% full remediation of KEV findings and 32 to 43 days median resolution; the 60,727 candidate findings, 5,279 reported and 1,424 patched funnel (8.69%, 2.34% and 26.97% under stated denominators); nearly 29% of vulnerabilities first known exploited in 2025 attacked on or before CVE publication; and 72 minutes, 29 minutes and 27 seconds as distinct speed statistics. Cross-source time comparisons and figure content are bounded to the article's stated conditions.",
+   "summaryZh": "Anthropic 网络安全负责人 Michael Moore 给出防守方在 AI 时代的七项长期工程：智能体可用的可观测性、常青资产地图、韧性与灵活的基础设施、更短的漏洞与补丁周期、每次变更强制 AI 安全审查与威胁建模、为更快且重叠的事件做准备、加速后量子密码迁移。每项都配一个现在就能做的第一步和一条指标；作者认为这些想法并不新，变的是攻击压缩后的时间。本页逐项重构第一步、机制、失败模式与指标，区分 Anthropic 运营数据、第三方统计与作者建议，并复算文中数字：约三小时从被盗开发者令牌到云管理员；26% 对 38%、中位修复 32 到 43 天；60,727 个候选、5,279 个已报告、1,424 个已修补；近 29% 的 2025 年首次已知被利用漏洞在 CVE 公布当天或之前已遭攻击；以及 72 分钟、29 分钟与 27 秒三个不同口径的速度数字。"
   }
  ]
 }
