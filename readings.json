@@ -1327,6 +1327,22 @@
    ],
    "summaryEn": "This Anthropic best-practices article by Sara Mote (December 17, 2026) distills how six teams, Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box, evaluate new models against their real work. It organizes their practices into four rules: build evals from real tasks and expert-written rubrics; re-test every effort level when a new model lands; score speed, cost, and consistency alongside accuracy; and keep maintaining the eval itself. Reported numbers include Rogo's BigFinance Bench with 928 tasks and 15,656 grading criteria, Optiver's Opus 5.5 scoring 75.7% at medium effort versus Opus 5's 75.0% at extra-high with 53% fewer output tokens, Deloitte's 72% versus 56% known-bug catch rate, and Box's one-third token usage at equal quality. This deep reading walks through every section, recomputes the per-task criteria average, the exam run count, effort-level score gaps, and token-saving ratios, and adds a labeled teaching model of total cost including human rework. All figures are self-reported internal evaluations; the article gives no formulas or confidence intervals.",
    "summaryZh": "Anthropic 的 Sara Mote 于 2026 年 12 月 17 日发布的最佳实践文章，归纳 Optiver、Rogo、Deloitte、Walleye、Factory、Box 六支团队评测新模型的四条做法：从真实工作建评测、新模型落地重扫每个 effort 档位、计分不止通过率、持续维护评测本身。文中数字均为团队自报内部评测，如 Rogo 的 928 题与 15,656 条标准、Optiver 中档 75.7% 追平旧旗舰最高档 75.0% 且省 53% token、Deloitte 捕获率 72% 对 56%、Box 同质量只用三分之一 token。本页逐节走查，复算每题平均标准数、考试运行次数、档位分数差与 token 节省比值，并给出明标教学自设的含人工返工总成本式子；原文无公式与置信区间。"
+  },
+  {
+   "slug": "smat",
+   "title": "SMAT：把组织权下放给每个成员，让智能体团队在同等成本下超过独立运行的并集",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "arxiv": "2612.34628v1",
+   "date": "2026-12-23",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Eval"
+   ],
+   "summaryEn": "SMAT (Self-Managing Agent Teams) gives every team member equal authority to organize the team: members can recruit, wait, wake, and retire peers, and can post, search, edit, and delete notes on a shared board. The paper evaluates SMAT on ProgramBench, SWE-sweep, and Terminal-Bench 4.1, and on building an SMT solver from scratch. Within budget on ProgramBench, SMAT averages 71.40% versus 63.04% for Union@16 at 35.1% lower total cost, and its three-hour average is 73.05%; it reaches 52.32% on FFmpeg versus 18.68% for Union@16. On SWE-sweep it reports an 11.60% pooled fix rate and on Terminal-Bench 68.45% average accuracy, above pass@k at 65.48% and 12.6% lower cost. In three hours the SMT team grows from one to 150 members and locally outscores the 2026 winners on all five tracks. This Chinese deep read reconstructs the four structure and four context operations, the pass@k and Union@k criteria, and recomputes the main tables, ablations, team-size and shared-context statistics, SMT track scores, and the SMT team timeline, while separating local from official comparisons and matched-cost claims from final-cost results.",
+   "summaryZh": "SMAT 把组织权下放给每个成员：成员可招募、等待、唤醒、退休，也可发帖、检索、编辑、删除共享板，新成员与招募者同权。论文在三个耦合程度不同的基准与从零构建 SMT 求解器上检验这套机制：ProgramBench 预算内平均 71.40%，对 Union@16 的 63.04% 高 8.36 点，成本低 35.1%；SWE-sweep 汇总修复率 11.60%；Terminal-Bench 68.45%，高于 pass@k 的 65.48% 且成本低 12.6%；SMT 团队三小时从 1 人长到 150 人，本地五赛道领先。本页复算主结果、消融、团队规模与共享上下文统计、SMT 赛道分数与时间线，并区分本地与官方对照、匹配成本与最终成本。"
   }
  ]
 }
