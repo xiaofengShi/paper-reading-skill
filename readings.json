@@ -1375,6 +1375,22 @@
    ],
    "summaryEn": "Anthropic's Opus 5.6 playbook compares Opus 5.6 with Opus 5.5, and on a few tasks Fable 5.2, using the same prompts: a chess engine, a 29-class image classifier, a Python-Markdown optimization, repair drawings, a circuit-board requirement change, a 144-piece on-screen jigsaw, animations, a garden planner and robot soccer. It reports demo outcomes such as 98 wins, 2 draws and 0 losses against Opus 5.5 in 100 chess games; 50% versus 28% classifier accuracy over ten runs; 3.96 seconds versus 0.03 seconds on Markdown; a board passing 70 checks in 3 of 5 runs and then 4 of 5; and a jigsaw solved 5 times out of 5. The advice is to give the full problem plus a scoring method, supply drawings and screenshots directly, plan follow-ups, set a self-check budget in CLAUDE.md, and use Fable 5.2 for multi-agent orchestration. This page reconstructs those rules, failure modes and evidence grades, and recomputes the reported ratios and counts without inventing formulas. The numbers come from demos, not a systematic benchmark.",
    "summaryZh": "Anthropic 的 Opus 5.6 使用手册用同一批提示词对比 Opus 5.6、Opus 5.5 与部分任务中的 Fable 5.2：象棋引擎、29 类图像分类器、Python-Markdown 优化、维修图纸、电路板需求变更、144 块屏幕拼图、动画、花园计划表与机器人足球。原文报告了 100 局棋 98 胜 2 和 0 负、分类器十轮平均 50% 对 28%、Markdown 3.96 秒对 0.03 秒、电路板 70 项检查 3/5 到 4/5、拼图五局全成等结果，并建议给完整问题与评分方式、直接给图纸截图、准备追问、用 CLAUDE.md 设自检预算、用 Fable 5.2 指挥多代理。本页重构这些规则、失败模式与证据等级，复算比例和计数，不造公式；所有数字都是演示，不是系统基准。"
+  },
+  {
+   "slug": "miniskydive",
+   "title": "MiniSkydive：用三项调度让现成 VLM 具备实时全双工桌面协作",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "arxiv": "2612.35593v1",
+   "date": "2026-12-24",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Multimodal"
+   ],
+   "summaryEn": "MiniSkydive is a training-free full-duplex computer-use agent built on an off-the-shelf vision-language model. It decouples continuous audio-visual perception from action execution, coordinates a fast System 1 executor with a slow post-action System 2 verifier over a shared context, and pairs a bounded rolling context with on-demand recall of archived raw interaction history. On OSWorld-Verified it reaches 47.5% average score with 18.4% fewer steps than a shared-backbone deliberative baseline, on the new 13-task Skydive-Arena benchmark it scores 453.0 versus 342.8 for the baseline and 226.8 for Open-Skydive, and on OmniInteract it reaches 0.4940 Global IA-QTF1 with 0.5309 NCCS at 865 ms latency. This Chinese deep read reconstructs the three designs and their equations, the OSWorld per-domain exceptions, the task-weighted Skydive-Arena average, the ablations and their non-monotonic cases, the post-reasoning efficiency accounting, the rolling-window and silent-tick sensitivity analysis, the backbone transfer results including a Qwen3-Omni counterexample, and the remaining failure modes in formula planning, musical cues, and unprompted coaching.",
+   "summaryZh": "MiniSkydive 在现成视觉语言模型上做训练无关的实时全双工桌面 agent：解耦连续音视频感知与动作执行，让快执行 System 1 与动作后验证 System 2 共享上下文，并用有界滚动上下文加外部原始记忆按需召回支撑长程任务。论文在 OSWorld-Verified 得 47.5% 平均分、比同主干回合制基线少 18.4% 步数；在自建 13 题 Skydive-Arena 得 453.0，高于 Baseline CUA 342.8 与 Open-Skydive 226.8，但闭源 Skydive 仍为 814.7；在 OmniInteract 得 Global 0.4940、NCCS 0.5309、延迟 865 毫秒。本页复算主表与逐域/逐题例外、13 题总均分与五类均值差异、消融反例、20 题子集效率、窗口 W 与静默 tick 的辛普森悖论、跨主干迁移的 Qwen3-Omni 反例，以及格式公式、音乐线索与无提示辅导三类失效。"
   }
  ]
 }
