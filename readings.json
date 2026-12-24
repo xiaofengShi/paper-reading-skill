@@ -1391,6 +1391,22 @@
    ],
    "summaryEn": "MiniSkydive is a training-free full-duplex computer-use agent built on an off-the-shelf vision-language model. It decouples continuous audio-visual perception from action execution, coordinates a fast System 1 executor with a slow post-action System 2 verifier over a shared context, and pairs a bounded rolling context with on-demand recall of archived raw interaction history. On OSWorld-Verified it reaches 47.5% average score with 18.4% fewer steps than a shared-backbone deliberative baseline, on the new 13-task Skydive-Arena benchmark it scores 453.0 versus 342.8 for the baseline and 226.8 for Open-Skydive, and on OmniInteract it reaches 0.4940 Global IA-QTF1 with 0.5309 NCCS at 865 ms latency. This Chinese deep read reconstructs the three designs and their equations, the OSWorld per-domain exceptions, the task-weighted Skydive-Arena average, the ablations and their non-monotonic cases, the post-reasoning efficiency accounting, the rolling-window and silent-tick sensitivity analysis, the backbone transfer results including a Qwen3-Omni counterexample, and the remaining failure modes in formula planning, musical cues, and unprompted coaching.",
    "summaryZh": "MiniSkydive 在现成视觉语言模型上做训练无关的实时全双工桌面 agent：解耦连续音视频感知与动作执行，让快执行 System 1 与动作后验证 System 2 共享上下文，并用有界滚动上下文加外部原始记忆按需召回支撑长程任务。论文在 OSWorld-Verified 得 47.5% 平均分、比同主干回合制基线少 18.4% 步数；在自建 13 题 Skydive-Arena 得 453.0，高于 Baseline CUA 342.8 与 Open-Skydive 226.8，但闭源 Skydive 仍为 814.7；在 OmniInteract 得 Global 0.4940、NCCS 0.5309、延迟 865 毫秒。本页复算主表与逐域/逐题例外、13 题总均分与五类均值差异、消融反例、20 题子集效率、窗口 W 与静默 tick 的辛普森悖论、跨主干迁移的 Qwen3-Omni 反例，以及格式公式、音乐线索与无提示辅导三类失效。"
+  },
+  {
+   "slug": "websitebench",
+   "title": "WebsiteBench：只靠浏览器探索重建整站，46,916 条隐藏测试揭示了什么",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "arxiv": "2612.39766v1",
+   "date": "2026-12-25",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Eval"
+   ],
+   "summaryEn": "WebsiteBench is a benchmark of 70 local full-stack websites in which an agent has 16 hours to explore a sealed reference site through a browser gateway and rebuild an offline replica, with no source code, HTML, CSS, JavaScript, or API access. Grading uses 46,916 hidden tests across Request (2,841), Browser (39,765), and System (4,310) tiers, including 9,792 visual checkpoints evaluated with baseline-normalized SSIM at a 0.99 threshold. Across eight frontier models, pooled scores range from 7.3% to 26.1%; Claude Opus 5.5 passes 71.2% of Request tests but only 21.8% of Browser tests. This Chinese deep read reconstructs the isolated task pipeline, binary functional-and-visual scoring, test-pooled aggregation and failure accounting, the main leaderboard and cost data, site-clustered paired comparisons, trajectory analyses of exploration and implementation gaps, the human-trace experiment, early stopping, structural correlates, and the test suite's own validation, while marking derived numbers and limits.",
+   "summaryZh": "WebsiteBench 让 agent 在 16 小时内只通过浏览器探索一个封存的本地参考网站，再重建可离线运行的全栈应用，并用 46,916 条隐藏测试评测页面响应、交互工作流、视觉检查点与跨重启持久化。八个前沿模型整体通过率仅 7.3%–26.1%，Claude Opus 5.5 的 Request 通过率 71.2%、Browser 仅 21.8%；状态工作流探索覆盖率 8.8%–36.5%，89.7% 被观察过的状态工作流仍失败；人类探索轨迹把 18 站均值从 2.8% 提到 9.8%。本页复算测试构成、评分公式、分层加权整体分、成本—性能关系、逐站配对、符号检验与测试套件验证，并标注证据边界。"
   }
  ]
 }
