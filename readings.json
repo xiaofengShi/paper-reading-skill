@@ -1423,6 +1423,22 @@
    ],
    "summaryEn": "RSIBench is a benchmark of 100 verifier-backed tasks across Terminal, Environment Learning, SWE, and Science, split into 50 training and 50 held-out tasks, in which a fixed-weight agent revises its own open-source Pi harness over five rounds. Eighteen harness modules (six shared-resource modules and twelve source-code modules) are editable, a training-side gate accepts a candidate only if it raises the training mean, improves at least two tasks, and triggers no severe regression, and the final harness is evaluated on held-out tasks using task-count-weighted RSI lift. Across 28 single-search five-round runs with seven models, overall held-out lift ranges from +0.55 to +8.33 pp (mean +3.75); Claude Opus 5 gains +8.33 pp with positive lifts in all four domains, while GPT-5.5 gains only +0.55 pp and loses 8.33 pp on held-out Science. This Chinese deep read reconstructs the recursive protocol, scoring and cost aggregation, gate rules, main results, initial-score correlation, cross-domain transfer, module analyses, single-surface experiments, 30-round collapse, and cost estimates, while marking derived numbers and limits.",
    "summaryZh": "RSIBench 在 Terminal、Environment Learning、SWE、Science 四个域上构建 100 道带验证器的任务，各半切分为 50 道训练与 50 道隐藏测试，让七个冻结权重的模型用五轮递归搜索修改自己使用的 Pi harness，并只在隐藏任务上测量 RSI lift。28 次单次五轮搜索的总体提升为 +0.55 到 +8.33 个百分点，均值 +3.75；Claude Opus 5 以 +8.33 居首且四域全正，GPT-5.5 只有 +0.55 且 Science 下降 8.33。本页复算训练门控三条规则、任务加权总体分、初始能力相关性与留一域敏感性、跨域迁移的方向与基线依赖、模块编辑率、单表面实验、30 轮停滞与成本估算，并用两个失败案例说明训练门控通过不等于机制被触发或隐藏任务提升。"
+  },
+  {
+   "slug": "steergen",
+   "title": "SteerGen：不只拦截错误，把可恢复的下一步告诉智能体",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "arxiv": "2612.39241v1",
+   "date": "2026-12-29",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Eval"
+   ],
+   "summaryEn": "SteerGen is a runtime monitor for tool-calling LLM agents whose policy language, WO-TDL, combines write-once data registers with LTL_f temporal formulas. Because a shortest compliant continuation never revisits a symbolic state (q,B), extendability is decidable with the bound |Q|(|R|-|B|+1); policies compile offline into symbolic DFAs and precomputed tables, so online checks need no solver when the theory admits quantifier elimination. On rejection SteerGen returns actionable feedback: alternative arguments for the same call, impossibility under any future binding, and shortest prerequisite sequences for a desired call, plus a blocking clause. Evaluated on tau2-bench and MANTRA with one open-weight and five closed models, it achieves zero encoded-policy violations and improves task-completion accuracy over the strongest baseline by up to 18.42 and 17.02 percentage points, with online extendability checks in 1.6-4.2 ms. This Chinese deep read reconstructs WO-TDL, the bounded-witness proof, offline/online tables, feedback algorithms, adversarial-environment extension, and the full experiment family, and audits arithmetic including the gap between the reported 4.81 average feedback gain and the 5.11 recomputed from Tables 1-2.",
+   "summaryZh": "SteerGen 把工具调用策略写成「只写一次寄存器 + 字母集上的 LTL_f 公式」，编译成符号 DFA 并预计算延伸性与反馈表：在线按标识符切片查表，拒绝时返回替代参数、不可能性或最短前置动作。论文证明 extendability 可判定，在 τ²-bench 与 MANTRA 的 30 个域—模型配对中把已编码策略违规率降到零，对最强基线最高提升 18.42 与 17.02 个百分点，有反馈比只有布尔拒绝最高提升 16.28 个百分点。本页复算有界见证、表规模、设备预订与运费游戏的手算、主结果与运行时间，并核对出按表复算的 30 对平均反馈增益为 5.11 个百分点，与原文报告的 4.81 相差 0.30。"
   }
  ]
 }
