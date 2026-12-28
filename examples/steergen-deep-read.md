@@ -72,31 +72,27 @@ arXiv:2612.39241v1，PDF 46 页（正文 pp.1–21，参考文献 pp.22–23，�
 
 WO-TDL 的每个事件名 $a$ 声明三组参数：标识符 id、持久值（寄存器）与局部值。寄存器要么在事件中写入（$\downarrow r$），要么读取（$\uparrow r$）；一旦写入，后续事件只能读它，或用相同的值重写，不能改成不同的值。每个事件还带一个良构条件 $\varphi_a$，它只允许出现该事件的寄存器参数与局部参数，不能引用标识符。
 
-给定已经写入的寄存器集合 $B$ 及其取值 $\nu$，事件 $e=a(\mathbf{v})$ 良构，记作 $\mathrm{WF}_a(\mathbf{v},\nu)$，当且仅当它满足 $\varphi_a$、只读取已写入的寄存器且读到的值等于寄存器中存的值、并且不把已写入的寄存器覆盖成不同的值。用公式写就是：
+给定已经写入的寄存器集合 $B$ 及其取值 $\nu$，事件 $e=a(\mathbf{v})$ 良构，记作 $\mathrm{WF}_a(\mathbf{v},\nu)$，当且仅当它满足 $\varphi_a$、只读取已写入的寄存器且读到的值等于寄存器中存的值、并且不把已写入的寄存器覆盖成不同的值。记两个数据合取条件为 $W^\uparrow_a$ 与 $W^\downarrow_a$：前者要求每个被读寄存器 $r$ 已写且 $\nu(r)=v_r$，后者要求每个被写寄存器 $r$ 未写或取值相同。于是良构条件可简写为：
 
-$$\mathrm{WF}_a=(\mathbf{v},\nu)\models\varphi_a \land W^\uparrow_a \land W^\downarrow_a$$
+$$\mathrm{WF}_a=\varphi_a\land W^\uparrow_a\land W^\downarrow_a$$
 
-$$W^\uparrow_a=\bigwedge_{r\in R^\uparrow_a}(r\in B \land \nu(r)=v_r)$$
+不同标识符的轨迹可以交错，论文采用参数化轨迹切片：把所有标识符为 $i$ 的事件按原顺序取出，得到一个切片 $t_i$，每个切片从空寄存器开始独立监控；整个轨迹合规当且仅当每个切片都合规（下式把 $\Phi_p$ 简写为 $\Phi$）：
 
-$$W^\downarrow_a=\bigwedge_{r\in R^\downarrow_a}(r\notin B \lor \nu(r)=v_r)$$
-
-不同标识符的轨迹可以交错，论文采用参数化轨迹切片：把所有标识符为 $i$ 的事件按原顺序取出，得到一个切片 $t\downarrow i$，每个切片从空寄存器开始独立监控；整个轨迹合规当且仅当每个切片都合规。公式为：
-
-$$t\models\Phi_p \iff \forall i\in\mathrm{Ids}(t).\ t\downarrow i\models\Phi_p$$
+$$t\models\Phi\iff\forall i.\ t_i\models\Phi$$
 
 这解释了为什么监控器在运行时可以按用户 ID、会话 ID 或订单 ID 分片维护状态，也解释了为什么策略条件里不允许引用标识符：标识符只负责路由，不参与条件判断。
 
 ### 字母映射与有限迹时序公式
 
-WO-TDL 的第二部分是一个有限字母集 $\Gamma$ 上的 LTL_f 公式 $\psi_p$，允许未来算子与过去算子。每个字母 $\gamma$ 绑定一个事件名 $a_\gamma$ 和一个一阶守卫 $\phi_\gamma$；映射 $\pi$ 把良构事件 $e=a(\mathbf{v})$ 映到它满足的所有字母组成的集合：
+WO-TDL 的第二部分是一个有限字母集 $\Gamma$ 上的 LTL_f 公式 $\psi_p$，允许未来算子与过去算子。每个字母 $\gamma$ 绑定一个事件名 $a_\gamma$ 和一个一阶守卫 $\phi_\gamma$；映射 $\pi$ 把良构事件 $e=a(\mathbf{v})$ 映到与它同事件名且守卫被满足的所有字母组成的集合：
 
-$$\pi(e)=\{\gamma\in\Gamma \mid a=a_\gamma \land \mathbf{v}\models\phi_\gamma\}$$
+$$\pi(e)=\{\gamma:\ \mathbf{v}\models\phi_\gamma\}$$
 
-于是，数据关系由寄存器与字母守卫处理，时间顺序由 LTL_f 公式处理。比如设备预订策略里，下单事件根据设备类型映射到 OrderLaptop 或 OrderMonitor，最终确认事件根据「总价是否超过角色预算」映射到 FinalizeOverBudget 或 Faculty 等字母，而公式只需讨论这些字母的出现顺序：
+于是，数据关系由寄存器与字母守卫处理，时间顺序由 LTL_f 公式处理。比如设备预订策略里，下单事件根据设备类型映射到 OrderLaptop 或 OrderMonitor，最终确认事件根据「总价是否超过角色预算」映射到 FinalizeOverBudget 或 Faculty 等字母，而公式只需讨论这些字母的出现顺序。为简写，记 $L$ 为 OrderLaptop、$M$ 为 OrderMonitor、$P$ 为 Order、$B$ 为 BuyWarranty，两条核心子句写成：
 
-$$\psi_1 = \mathrm{G}(\mathrm{OrderLaptop}\to\neg\mathrm{O}\,\mathrm{OrderMonitor})$$
+$$\psi_1 = \mathrm{G}(L\to\neg\mathrm{O}M)$$
 
-$$\psi_3 = \mathrm{G}(\mathrm{Order}\to\mathrm{F}\,\mathrm{BuyWarranty})$$
+$$\psi_3 = \mathrm{G}(P\to\mathrm{F}B)$$
 
 这里 $\mathrm{G}$、$\mathrm{F}$、$\mathrm{O}$ 分别是「总是」「最终」「曾经」。完整的设备预订策略还有七条子句，覆盖保修、最终确认后不得再下单、超预算只能由教师触发并须登记等规则（Appendix G）。WO-TDL 的完整语法见 Appendix A：数值/字符串的等式与不等式、固定函数、有限枚举、正则表达式成员关系，以及存在量词；它不支持对整数变量做无限制乘法，以保持可满足性可判定。
 
@@ -132,9 +128,9 @@ $$\psi_3 = \mathrm{G}(\mathrm{Order}\to\mathrm{F}\,\mathrm{BuyWarranty})$$
 
 ### 邻接公式：一步怎么写
 
-离线建表的第一步是把「从符号状态 $(q,B)$ 经过一个事件到达 $(q',B')$」写成一个关于当前寄存器值 $\mathbf{x}_B$ 和新写入值 $\mathbf{y}$ 的公式。对每个事件名 $a$，先检查它读的寄存器都在 $B$ 中，并且 $B\cup R^\downarrow_a=B'$；然后写出该事件名下的字母集合条件：事件恰好映射到字母集合 $\gamma$，当且仅当它满足 $\gamma$ 中所有字母守卫并违反该事件名下不属于 $\gamma$ 的所有守卫。对局部值做存在量化后得到事件条件 $E_{a,\gamma}$，再对所有可达的事件名与字母集合取析取，得到邻接公式：
+离线建表的第一步是把「从符号状态 $(q,B)$ 经过一个事件到达 $(q',B')$」写成一个关于当前寄存器值 $\mathbf{x}_B$ 和新写入值 $\mathbf{y}$ 的公式。对每个事件名 $a$，先检查它读的寄存器都在 $B$ 中，并且 $B\cup R^\downarrow_a=B'$；然后写出该事件名下的字母集合条件：事件恰好映射到字母集合 $\gamma$，当且仅当它满足 $\gamma$ 中所有字母守卫并违反该事件名下不属于 $\gamma$ 的所有守卫。对局部值做存在量化后得到事件条件 $E_{a,\gamma}$，再对所有可达的事件名与字母集合取析取，得到邻接公式（下标 $(q,B)\to(q',B')$ 与参数 $(\mathbf{x}_B,\mathbf{y})$ 省略；下文把邻接公式简写为 $A$）：
 
-$$\mathrm{Adj}_{(q,B)\to(q',B')}(\mathbf{x}_B,\mathbf{y})=\bigvee_{a,\gamma}\exists\mathbf{z}.\ E_{a,\gamma}$$
+$$A=\bigvee_{a,\gamma}\exists\mathbf{z}.\ E_{a,\gamma}$$
 
 $$E_{a,\gamma}=\varphi_a\land L_{a,\gamma}$$
 
@@ -142,13 +138,13 @@ $$E_{a,\gamma}=\varphi_a\land L_{a,\gamma}$$
 
 ### 退出公式与同层横向展开
 
-有了邻接公式，就可以定义从 $(q,B)$ 出发的退出性：要么当前状态 $q$ 已经是接受状态，要么可以走一步「向上」的事件（写入至少一个新寄存器）到达寄存器集合严格更大的可延伸配置。以下把邻接公式简写为 Adj，把后继可延伸表项简写为 Ext′：
+有了邻接公式，就可以定义从 $(q,B)$ 出发的退出性：要么当前状态 $q$ 已经是接受状态，要么可以走一步「向上」的事件（写入至少一个新寄存器）到达寄存器集合严格更大的可延伸配置。记退出公式为 Ex，把后继可延伸表项简写为 $E'$，并对所有更大的 $B'$ 与 $q'$ 取析取：
 
-$$\mathrm{Exit}_{q,B}=[q\in F]\lor\bigvee_{B'\supsetneq B,q'}\exists\mathbf{y}.\ \mathrm{Adj}\land\mathrm{Ext}'$$
+$$\mathrm{Ex}=q\in F\lor\exists y\,A\land E'$$
 
-这里的 $\mathrm{Ext}_{q',B'}$ 来自严格更大的寄存器集合，所以按 $|B|$ 递减的顺序可以保证它已经算好。接下来还要处理不写新寄存器的「横向」步骤：这样的步骤只改变自动机状态 $q$，且不改变寄存器值。论文把横向步骤展开 $|Q|-1$ 次，定义 $X^0_q=\mathrm{Exit}_{q,B}$ 与递推
+这里的 $E'$ 来自严格更大的寄存器集合，所以按 $|B|$ 递减的顺序可以保证它已经算好。接下来还要处理不写新寄存器的「横向」步骤：这样的步骤只改变自动机状态 $q$，且不改变寄存器值。论文把横向步骤展开 $|Q|-1$ 次，定义 $X^0_q=\mathrm{Ex}$，并对 $q'$ 取析取：
 
-$$X^{i+1}_q=X^i_q\lor\bigvee_{q'}\left(\mathrm{Adj}_{(q,B)\to(q',B)}\land X^i_{q'}\right)$$
+$$X^{i+1}_q=X^i_q\lor(A\land X^i_{q'})$$
 
 最终 $\mathrm{Ext}_{q,B}=X^{|Q|-1}_q$。为什么展开到 $|Q|-1$ 就够了？因为最短见证不会重复符号状态，而同一层的 $|Q|$ 个状态中若连续走超过 $|Q|-1$ 步必然重复某个 $(q,B)$，重复即可删去中间段。图 2 画出了这个从大到小填表、层内横向展开的过程。
 
@@ -194,9 +190,9 @@ Algorithm 3 把监控器写成循环：输入当前轨迹、已知标识符集�
 
 第一类反馈回答「同一个调用换组参数还能不能成功」。SteerGen 在当前状态 $(q,B,\nu)$ 下，对目标事件名 $a$ 的每个字母集合 $\gamma$ 检查查询
 
-$$\exists\mathbf{x}.\ \mathrm{WF}_a(\mathbf{x},\nu)\land g(\mathbf{x})\land \mathrm{Ext}_{q',B'}(\nu')$$
+$$\exists\mathbf{x}.\ \mathrm{WF}\land g\land\mathrm{Ext}'$$
 
-是否可满足；若可满足，模型给出的解就是一个能被接受的调用 $a(\mathbf{x})$。在图 3 的轨迹 1 中，placeOrder 不能用于 X1，但可以用于 X2（850 美元）或 X3（700 美元）；反馈直接列出这两个调用，模型不必自己猜。需要注意的是，有效替代参数查询的完备性依赖于对字母集合的枚举：每个良构事件都会落入某个字母集合，所以如果所有查询都不可满足，就确实不存在任何参数能让该调用在当前状态被接受。
+是否可满足（省略下标与参数）；若可满足，模型给出的解就是一个能被接受的调用 $a(\mathbf{x})$。在图 3 的轨迹 1 中，placeOrder 不能用于 X1，但可以用于 X2（850 美元）或 X3（700 美元）；反馈直接列出这两个调用，模型不必自己猜。需要注意的是，有效替代参数查询的完备性依赖于对字母集合的枚举：每个良构事件都会落入某个字母集合，所以如果所有查询都不可满足，就确实不存在任何参数能让该调用在当前状态被接受。
 
 ### 不可能性与阻塞子句
 
@@ -232,15 +228,15 @@ $$\exists\mathbf{x}.\ \mathrm{WF}_a(\mathbf{x},\nu)\land g(\mathbf{x})\land \mat
 
 ### 固定深度的递推
 
-固定深度表的关键是递推。设 $W^{a,k}_{q,B}(\nu)$ 表示从当前配置出发，最多走 $k$ 个调用，最后一个调用是 $a$，且结束后仍可延伸。定义 $W^{a,0}_{q,B}=\perp$，对 $k\ge1$，把「下一步就是 $a$」和「下一步是其他事件 $b\neq a$」分开写：
+固定深度表的关键是递推。设 $W^{a,k}_{q,B}(\nu)$ 表示从当前配置出发，最多走 $k$ 个调用，最后一个调用是 $a$，且结束后仍可延伸。定义 $W^{a,0}_{q,B}=\perp$，对 $k\ge1$，把「下一步就是 $a$」和「下一步是其他事件 $b\neq a$」分开写。下文固定事件名 $a$，把 $W^{a,k}_{q,B}$ 简写为 $W^k$，并省略对 $B',q'$ 的析取与参数；下标 last/oth 分别表示下一步是 $a$ 或其他事件：
 
-$$W^{a,k}_{q,B}=W^{a,k}_{\text{last}}\lor W^{a,k}_{\text{other}}$$
+$$W^k=W^k_{\text{last}}\lor W^k_{\text{oth}}$$
 
-$$W^{a,k}_{\text{last}}=\bigvee_{B',q'}\exists\mathbf{y}.\ \mathrm{Adj}^{a}\land\mathrm{Ext}_{q',B'}$$
+$$W^k_{\text{last}}=\exists\mathbf{y}.\ A^{a}\land E'$$
 
-$$W^{a,k}_{\text{other}}=\bigvee_{B',q'}\exists\mathbf{y}.\ \mathrm{Adj}^{\neq a}\land W^{a,k-1}_{q',B'}$$
+$$W^k_{\text{oth}}=\exists\mathbf{y}.\ A^{\neq a}\land W^{k-1}$$
 
-这里 $\mathrm{Adj}^a$ 是邻接公式中事件名为 $a$ 的析取项，$\mathrm{Adj}^{\neq a}$ 是所有 $b\neq a$ 的 $\mathrm{Adj}^b$ 的析取；$\mathrm{Ext}_{q',B'}$ 与 $W^{a,k-1}_{q',B'}$ 都省略了参数 $(\mathbf{x}_B,\mathbf{y})$。
+这里 $A^a$ 是邻接公式中事件名为 $a$ 的析取项，$A^{\neq a}$ 是所有 $b\neq a$ 的 $A^b$ 的析取；$E'$ 与 $W^{k-1}$ 都取了后继配置并省略参数 $(\mathbf{x}_B,\mathbf{y})$。
 
 与 $\mathrm{Ext}$ 不同，$W$ 的横向步骤不需要在同一层展开，因为 $k$ 已经限制了长度；每个 $k$ 层只读取 $\mathrm{Ext}$ 与 $k-1$ 层，所以按 $k$ 递增构造即可。在线检查从 $k=1$ 开始评估，第一个为真的 $k$ 就是最短长度。若在线阶段有量词消去，这些评估都不需要求解器；若没有，则每个表项保持量词，在线做一次可满足性检查。
 
@@ -262,23 +258,25 @@ Theorem D.1 给出四条保证：Eq.5 的每个模型都解码成一个会被 St
 
 于是配置从「是否存在延伸」变成「智能体是否拥有获胜策略」。设 $\mathrm{Win}_{q,B}(\nu)$ 表示智能体从配置 $(q,B,\nu)$ 开始能保证合规结局；对一个带响应集合 $R(c)$ 的调用 $c$，$\mathrm{Env}^c_{q,B}(\nu)$ 表示智能体从环境位置（调用 $c$ 之后）开始能保证获胜。由于环境选择响应值是全称的，回答公式写成：
 
-$$\mathrm{Ans}^r_{q,B}[W]=\forall\mathbf{y},\mathbf{z}.\ \varphi_r\to\bigwedge_{\gamma} S_{r,\gamma}$$
+$$\mathrm{Ans}^r=\forall\mathbf{y},\mathbf{z}.\ \varphi_r\to S_r$$
+
+$$S_r=\bigwedge_{\gamma} S_{r,\gamma}$$
 
 $$S_{r,\gamma}=L_{r,\gamma}\to W_{\delta(q,\gamma),B_r}$$
 
-$$\mathrm{Env}^c_{q,B}[W]=\Big(\bigwedge_{r\in R(c)}\mathrm{Ans}^r_{q,B}[W]\Big)\land E^{\exists}_{c}$$
+$$\mathrm{Env}^c=\bigwedge_{r}\mathrm{Ans}^r\land E^{\exists}_{c}$$
 
-$$E^{\exists}_{c}=\bigvee_{r\in R(c),R^\uparrow_r\subseteq B}\exists\mathbf{y},\mathbf{z}.\ \varphi_r$$
+$$E^{\exists}_{c}=\bigvee_{r}\exists\mathbf{y},\mathbf{z}.\ \varphi_r$$
 
 第一个合取要求每个响应 $r$ 的所有可能取值都安全；第二个合取要求至少存在一个良构响应，这样「环境永远不响应」不会让智能体凭空获胜。两个细节都很重要：量词放在每个响应事件上，而不是把所有响应合并成一个全称量词——论文报告，把 $\bigwedge_r\forall$ 写成 $\forall\bigvee_r$ 的错误变体在 40 个随机有限域策略中错了 8 个；把不可响应视为获胜的变体错了 32 个。
 
 ### 运费例子的手算
 
-Appendix F.5 给了一个很干净的玩具例子：顾客下单，价格 $x>0$；环境（快递服务）随后选择一个运费 $y\in[0,100]$；最终确认要求 $x+y\le1000$。在协作语义下，只要存在一个运费让总价不超过 1000 即可，所以扩展性条件是 $x\le1000$；在对抗语义下，必须对所有运费都满足，所以条件变成
+Appendix F.5 给了一个很干净的玩具例子：顾客下单，价格 $x>0$；环境（快递服务）随后选择一个运费 $y\in[0,100]$；最终确认要求 $x+y\le1000$。在协作语义下，只要存在一个运费让总价不超过 1000 即可，所以扩展性条件是 $x\le1000$；在对抗语义下，必须对所有运费都满足，最坏情况是 $y=100$，因此条件变成
 
-$$\forall y.\ 0\le y\le100\to x+y\le1000 \iff x\le900$$
+$$x+100\le1000$$
 
-**手算。** 取 $x=950$。协作监控器接受，因为存在 $y\le50$ 使总价不超过 1000；对抗监控器拒绝，因为环境可以选择 $y=51$，此时 $950+51=1001>1000$，最终无法合规收尾。论文的反馈会报告这个「破坏性答案」$y=51$，并给出有效替代：下单价格取 $0<x\le900$ 中的任意值。这个例子说明，两种语义不是实现细节，而是会改变同一个调用是否安全的实质选择。
+与之等价的是 $x\le900$。**手算。** 取 $x=950$。协作监控器接受，因为存在 $y\le50$ 使总价不超过 1000；对抗监控器拒绝，因为环境可以选择 $y=51$，此时 $950+51=1001>1000$，最终无法合规收尾。论文的反馈会报告这个「破坏性答案」$y=51$，并给出有效替代：下单价格取 $0<x\le900$ 中的任意值。这个例子说明，两种语义不是实现细节，而是会改变同一个调用是否安全的实质选择。
 
 ### 表构造与策略提取
 
@@ -326,13 +324,13 @@ SteerGen 在任何域、任何模型上都不执行被编码策略拒绝的调�
 
 **手算（按表内两位小数）。** 从表 1 的 12 个配对取 SteerGen 减最强基线（无约束、DynaGuard、Agent-C 三者取最大），得到：airline 的 6 个配对为 0、+8、+2、+6、+6、+6 个百分点（Qwen3-8B 与最强基线同为 50%，故为 0），telecom 的 6 个配对为 +13.16、+4.39、+4.38、0、+2.64、+18.42；12 个配对的总和为 70.99，平均 5.92 个百分点（原表未报告这一平均值，这里只做算术语境说明）。MANTRA 的 18 个配对按同样口径（无约束、DynaGuard 取最大）总和为 180.61，平均 10.03 个百分点，与原文一致。注意这个「最强基线」平均与 RQ2 的「无反馈」平均是两个不同比较，不能混用。
 
-| 域与模型（τ²-bench） | 最强基线准确率 | SteerGen 准确率 | 提升 |
-| --- | --- | --- | --- |
-| telecom · GPT-5.6 Sol | 64.91 | 83.33 | +18.42 |
-| telecom · Qwen3-8B | 21.93 | 35.09 | +13.16 |
-| airline · GPT-6 Sol | 76.00 | 82.00 | +6.00 |
-| airline · GPT-5.6 Sol | 76.00 | 82.00 | +6.00 |
-| telecom · GPT-6 Sol | 94.74 | 94.74 | 0.00 |
+| 域与模型（τ²-bench） | 最强基线 → SteerGen | 提升 |
+| --- | --- | --- |
+| telecom · GPT-5.6 Sol | 64.91 → 83.33 | +18.42 |
+| telecom · Qwen3-8B | 21.93 → 35.09 | +13.16 |
+| airline · GPT-6 Sol | 76.00 → 82.00 | +6.00 |
+| airline · GPT-5.6 Sol | 76.00 → 82.00 | +6.00 |
+| telecom · GPT-6 Sol | 94.74 → 94.74 | 0.00 |
 
 *表：从原论文 Table 1 节选，准确率为百分数；最强基线取无约束、DynaGuard、Agent-C 中准确率最高者。*
 
@@ -383,11 +381,11 @@ SteerGen 在任何域、任何模型上都不执行被编码策略拒绝的调�
 
 论文用表 3 比较在线开销。SteerGen 的 extendability 检查（含绑定、良构性、结构检查与查表）在 airline 与 telecom 上平均 1.9 毫秒、operations 2.8 毫秒、sneaky-sasquatch 4.2 毫秒、cabin-safety 1.6 毫秒；为被拒调用计算反馈平均 10.3、13.1、68.0、12.5、72.9 毫秒；包含事件映射与结束检查的完整守卫为 12.7–80.9 毫秒。Agent-C 在 airline 上平均 204 毫秒、telecom 上 1,451 毫秒、operations 上超过 250,000 毫秒（5 分钟超时，且 95% 查询返回 unknown）。按这些数字，SteerGen 的 extendability 检查比 Agent-C 快约 107 倍（204/1.9）与 764 倍（1,451/1.9），完整守卫在 airline 上快约 16 倍（204/12.7）。
 
-| 域 | SteerGen 扩展性检查（ms） | SteerGen 反馈（ms） | Agent-C 检查（ms） |
-| --- | --- | --- | --- |
-| τ²-airline | 1.9 | 10.3 | 204 |
-| τ²-telecom | 1.9 | 13.1 | 1,451 |
-| MANTRA operations | 2.8 | 72.9 | > 250,000 |
+| 域 | SteerGen 扩展/反馈（ms） | Agent-C 检查（ms） |
+| --- | --- | --- |
+| τ²-airline | 1.9 / 10.3 | 204 |
+| τ²-telecom | 1.9 / 13.1 | 1,451 |
+| MANTRA operations | 2.8 / 72.9 | > 250,000 |
 
 *表：原论文 Table 3 与 Table 6 的平均值，单位毫秒/轨迹；Agent-C 在 MANTRA 上使用自动形式化策略与 5 分钟超时。*
 
