@@ -1439,6 +1439,22 @@
    ],
    "summaryEn": "SteerGen is a runtime monitor for tool-calling LLM agents whose policy language, WO-TDL, combines write-once data registers with LTL_f temporal formulas. Because a shortest compliant continuation never revisits a symbolic state (q,B), extendability is decidable with the bound |Q|(|R|-|B|+1); policies compile offline into symbolic DFAs and precomputed tables, so online checks need no solver when the theory admits quantifier elimination. On rejection SteerGen returns actionable feedback: alternative arguments for the same call, impossibility under any future binding, and shortest prerequisite sequences for a desired call, plus a blocking clause. Evaluated on tau2-bench and MANTRA with one open-weight and five closed models, it achieves zero encoded-policy violations and improves task-completion accuracy over the strongest baseline by up to 18.42 and 17.02 percentage points, with online extendability checks in 1.6-4.2 ms. This Chinese deep read reconstructs WO-TDL, the bounded-witness proof, offline/online tables, feedback algorithms, adversarial-environment extension, and the full experiment family, and audits arithmetic including the gap between the reported 4.81 average feedback gain and the 5.11 recomputed from Tables 1-2.",
    "summaryZh": "SteerGen 把工具调用策略写成「只写一次寄存器 + 字母集上的 LTL_f 公式」，编译成符号 DFA 并预计算延伸性与反馈表：在线按标识符切片查表，拒绝时返回替代参数、不可能性或最短前置动作。论文证明 extendability 可判定，在 τ²-bench 与 MANTRA 的 30 个域—模型配对中把已编码策略违规率降到零，对最强基线最高提升 18.42 与 17.02 个百分点，有反馈比只有布尔拒绝最高提升 16.28 个百分点。本页复算有界见证、表规模、设备预订与运费游戏的手算、主结果与运行时间，并核对出按表复算的 30 对平均反馈增益为 5.11 个百分点，与原文报告的 4.81 相差 0.30。"
+  },
+  {
+   "slug": "redapt",
+   "title": "ReDAPT：把已后训练的推理模型改造成三遍循环 Transformer",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "arxiv": "2612.44397v1",
+   "date": "2026-12-30",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Post-training",
+    "Architecture"
+   ],
+   "summaryEn": "ReDAPT converts a fully post-trained non-recurrent Transformer into a looped model that applies its middle layers three times with shared weights. A two-stage recipe first uses supervised fine-tuning on 96,000 mixed math, code, and tool-use demonstrations so the model learns to use all three passes, then applies on-policy distillation with a tilted target built from the log-probability ratio of two frozen teacher anchors. Across six post-trained models from 1.7B to 30B-A3B and 34 model-benchmark pairs, the converted models outperform both their starting models and matched non-recurrent baselines; competition math gains average 13.4 points, BFCL multi-turn tool use 17.1 points, and code generation 19.3 points as reported (19.0 recomputed from Table 1). This Chinese deep read reconstructs the LoopRes readout, SFT and DOPD objectives, the recurrence-depth and generation-budget ablations, activation and difficulty analyses, and the appendix gradient decomposition. It audits arithmetic including layer-evaluation counts, weighted pass@32 gains, the per-pass lambda-min loss share, and a 0.3-point code-gain discrepancy between the abstract and Table 1.",
+   "summaryZh": "ReDAPT 把已后训练的非循环 Transformer 中间核心改成三遍共享权重的循环块：先用 96,000 条混合演示做 SFT 教会模型使用三遍计算，再用两个冻结锚点的对数比构造 17 类倾斜目标做在线蒸馏。六个 1.7B–30B-A3B 模型、34 个模型—基准配对均超过起始模型与匹配非循环基线，数学平均 +13.4、BFCL +17.1，代码摘要 +19.3（按表复算 +19.0）。本页复算层计算量、难度加权、pass@32、oracle、λmin 与逐遍贡献。"
   }
  ]
 }
