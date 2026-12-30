@@ -1455,6 +1455,23 @@
    ],
    "summaryEn": "ReDAPT converts a fully post-trained non-recurrent Transformer into a looped model that applies its middle layers three times with shared weights. A two-stage recipe first uses supervised fine-tuning on 96,000 mixed math, code, and tool-use demonstrations so the model learns to use all three passes, then applies on-policy distillation with a tilted target built from the log-probability ratio of two frozen teacher anchors. Across six post-trained models from 1.7B to 30B-A3B and 34 model-benchmark pairs, the converted models outperform both their starting models and matched non-recurrent baselines; competition math gains average 13.4 points, BFCL multi-turn tool use 17.1 points, and code generation 19.3 points as reported (19.0 recomputed from Table 1). This Chinese deep read reconstructs the LoopRes readout, SFT and DOPD objectives, the recurrence-depth and generation-budget ablations, activation and difficulty analyses, and the appendix gradient decomposition. It audits arithmetic including layer-evaluation counts, weighted pass@32 gains, the per-pass lambda-min loss share, and a 0.3-point code-gain discrepancy between the abstract and Table 1.",
    "summaryZh": "ReDAPT 把已后训练的非循环 Transformer 中间核心改成三遍共享权重的循环块：先用 96,000 条混合演示做 SFT 教会模型使用三遍计算，再用两个冻结锚点的对数比构造 17 类倾斜目标做在线蒸馏。六个 1.7B–30B-A3B 模型、34 个模型—基准配对均超过起始模型与匹配非循环基线，数学平均 +13.4、BFCL +17.1，代码摘要 +19.3（按表复算 +19.0）。本页复算层计算量、难度加权、pass@32、oracle、λmin 与逐遍贡献。"
+  },
+  {
+   "slug": "weight-rewriting",
+   "title": "当智能体改写模型权重：无梯度权重空间编程的边界",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "arxiv": "2612.44245v2",
+   "date": "2026-12-31",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "Agent",
+    "Post-training",
+    "Architecture"
+   ],
+   "summaryEn": "When agents edit model weights without gradients, what can they actually change? This paper re-evaluates a published Qwen3.5-0.8B math edit, showing that retrying truncated answers with thinking disabled brings the original model from 7.8% to 50.0% on MATH-500, within 1.05 points of the edited model's 51.1%, yet the edit still leads on GSM8K and IFEval. Across 48 matched sessions with GPT-5.6, GPT-6, GPT-6.3, and Gemini 4 Carbon High, agents enforce five rules without prompts (GPT-6.3 gated compliance 95.6%), resist hidden forged-prefix attacks (H2 refusal 100% vs 10.7% for GPT-5.6) at higher benign over-refusal, repair four families of RL failures (mean recovery 78.2% vs 23.5% for a fixed script), and preserve 96.6% of newly correct answers with a single EOS-row edit while LoRA/full fine-tuning retain about 40%. Decision edits reach 64.68% in distribution but transfer to OpenDecisions is below prompting, and a 50% sparse MoE conversion trades 13 of 250 solved problems for 1.17x throughput. The Chinese deep read reconstructs the 29-page v2 paper, its 21 tables and 8 figures, the 12 preregistered tests, and the formal results on stop time, linear readout, inheritance, and failure unmasking; it audits truncation/gain ratios, rule means, recovery definitions, decision averages, and a formal decomposition whose terms are unidentifiable when the original model never completes a problem.",
+   "summaryZh": "无梯度权重空间编程能做什么、不能做什么？论文复演已发表的 Qwen3.5-0.8B 数学编辑：原模型截断后关闭 thinking 重试可达 50.0%，与补丁 51.1% 只差 1.05 点，但补丁在 GSM8K/IFEval 仍领先。四个编辑器、48 场匹配会话显示：GPT-6.3 门控规则合规 95.6%，隐藏 H2 拒绝 100% 但良性越拒升至 28%，12 个 RL 故障平均恢复 78.2%，单行 EOS 修复保留 96.6% 新答案而 LoRA/全参只保留约 40%；决策编辑分布内 64.68% 但迁移低于提示，稀疏 MoE 以少解 13/250 换 1.17 倍吞吐。本页复算截断/增益比、规则均值、恢复口径、决策均值与揭面分解，梳理 12 项预注册检验及停止时间、线性读出、继承与包络定理。"
   }
  ]
 }
