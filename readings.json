@@ -1489,6 +1489,23 @@
    ],
    "summaryEn": "Youtu-VL-GUI is an open GUI-only computer-use agent with 35B total and 3B active parameters that controls macOS, Windows, and Ubuntu from screenshots and mouse/keyboard actions alone. Its pipeline builds verifiable tasks from application APIs, validates judges with single-property perturbations, selectively supervises only useful turns in 10-turn blocks with screenshot folding, and trains in two SFT stages up to 256K tokens before interpolating with the base model. Online RL runs asynchronously across sandbox, inference, and training pools; fine-grained rule rewards raise the share of rollout groups with distinguishable scores from 34.6% to 87.4% across 8,390 groups, and a prefix-tree judge assigns turn-level credit, improving offline Hit@1 from 26.7% to 39.3%. The released checkpoint reaches 75.0 on MacAgentBench, 89.6 on MacArena, 67.5 on Windows Agent Arena, 83.1 on OSWorld-Verified, and 56.1 GUI-only (62.8 Hybrid) on OSWorld 2.1. The Chinese deep read reconstructs the 31-page paper, its 8 tables and 11 figures, and audits the GIMP API catalog, SFT schedule, reward-density buckets, binary-reward collapse, group advantage, prefix-tree example, OSWorld threshold counts, and token costs; it also flags the unreported merge coefficient alpha and missing ablations.",
    "summaryZh": "Youtu-VL-GUI 是一个总参数 35B、每 token 激活 3B 的纯 GUI 计算机使用智能体，只靠截图与鼠标键盘操作 macOS、Windows、Ubuntu。它用应用 API 目录构造可验证任务，以单属性扰动校验判官，用十轮块与截图折叠做选轮 SFT，再与基座插值合并，随后在活桌面上做异步 RL；细粒度奖励把可区分组占比从 34.6% 提到 87.4%，前缀树让 judge 定位首错的离线 Hit@1 从 26.7% 提到 39.3%。最终在 MacAgentBench 75.0、MacArena 89.6、Windows Agent Arena 67.5、OSWorld-Verified 83.1、OSWorld 2.1 56.1（Hybrid 62.8）。本页复算 GIMP 目录、两阶段 SFT 账本、奖励密度分桶、二值塌缩、组内优势、前缀树算例、OSWorld 分档与 token 成本，并指出合并系数 α 未报告等缺口。"
+  },
+  {
+   "slug": "dreamone",
+   "title": "DreamOne：只靠视频做梦，让世界-动作模型自我提升",
+   "lang": "zh-CN",
+   "tool": "DSH",
+   "arxiv": "2612.51192v1",
+   "date": "2027-01-02",
+   "pinned": false,
+   "mode": "deep",
+   "tags": [
+    "World-Model",
+    "Agent",
+    "Post-training"
+   ],
+   "summaryEn": "DreamOne is a test-time self-improvement framework for unified world-action models (WAMs) that improves generalization to unseen robotic tasks without additional expert demonstrations, action labels, or real-world interaction. Given an initial observation and a language instruction, it augments the instruction into K=2 detailed descriptions, samples 50 candidate future videos with a LoRA-adapted video generator, and filters them with the model's own video understanding using a five-condition binary reward. The filtered videos supervise test-time finetuning: action loss is computed only on source demonstrations while video loss is computed on both source and filtered dreamed videos at a 5:1 sampling ratio, with an optional iterative self-distillation loop. On LIBERO with Cosmos3-Nano, average out-of-distribution success rises from 5.0% to 25.1% after one iteration and 38.3% after two, while in-distribution performance stays near 94.5-95.6%. On 11 unseen real-world Franka tasks, average success rises from 29.1% to 69.1%, with gains on every unseen task. The Chinese deep read reconstructs the full 22-page paper, its appendix, tables, and figures, audits every reported average, and flags the unreported lambda, missing reward-accuracy and variance measurements, and the held-out task plateau.",
+   "summaryZh": "DreamOne 是统一世界-动作模型的测试时自我提升框架：不用新示范、动作标签或真机交互，只用首帧与指令，让模型扩写指令、用 LoRA 视频生成器为每个未见任务采样 50 个未来视频，再按五条件自筛选；筛选视频与专家视频按 5:1 混合做视频损失，动作损失只来自专家数据。LIBERO 上 Cosmos3-Nano 平均 OOD 从 5.0% 升到 25.1%，两轮 38.3%；真实 Franka 11 个未见任务从 29.1% 升到 69.1%。本页复算主结果、消融、预算、缩放与架构迁移，并指出 λ 未报告、奖励准确率与方差缺失、留出任务平台等边界。"
   }
  ]
 }
